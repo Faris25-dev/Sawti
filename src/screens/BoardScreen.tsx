@@ -1,6 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import * as Speech from 'expo-speech';
 
 import SymbolCard from '../components/SymbolCard';
 import { categories, childProfiles, symbolCards } from '../data';
@@ -23,6 +24,16 @@ export default function BoardScreen({ navigation, route }: Props) {
       ? selectedSymbols.map((symbol) => symbol.wordArabic).join(' ')
       : 'الجملة ستظهر هنا';
 
+  const handleSpeak = () => {
+    if (selectedSymbols.length === 0) {
+      return;
+    }
+
+    Speech.speak(selectedSymbols.map((symbol) => symbol.wordArabic).join(' '), {
+      language: 'ar',
+    });
+  };
+
   return (
     <View style={styles.screen}>
       <ScrollView
@@ -43,6 +54,20 @@ export default function BoardScreen({ navigation, route }: Props) {
               <Text style={styles.sentenceText}>{sentenceText}</Text>
             </View>
             <View style={styles.controlsRow}>
+              <Pressable
+                style={styles.speakButton}
+                onPress={handleSpeak}
+                disabled={selectedSymbols.length === 0}
+              >
+                <Text style={styles.speakButtonText}>Speak</Text>
+              </Pressable>
+              <Pressable
+                style={styles.undoButton}
+                onPress={() => setSelectedSymbols((current) => current.slice(0, -1))}
+                disabled={selectedSymbols.length === 0}
+              >
+                <Text style={styles.undoButtonText}>Undo</Text>
+              </Pressable>
               <Pressable
                 style={styles.clearButton}
                 onPress={() => setSelectedSymbols([])}
@@ -171,6 +196,29 @@ const styles = StyleSheet.create({
   controlsRow: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    gap: 10,
+  },
+  speakButton: {
+    backgroundColor: '#dbeafe',
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  speakButtonText: {
+    color: '#1d4ed8',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  undoButton: {
+    backgroundColor: '#e5e7eb',
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  undoButtonText: {
+    color: '#111827',
+    fontSize: 14,
+    fontWeight: '700',
   },
   clearButton: {
     backgroundColor: '#e5e7eb',
