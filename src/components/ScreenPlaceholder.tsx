@@ -37,6 +37,8 @@ const styles = StyleSheet.create({
     marginTop: 24,
     gap: 12,
     width: '100%',
-    maxWidth: 280,
+    maxWidth: 420,
+    flex: 1,
+    alignSelf: 'stretch',
   },
 });

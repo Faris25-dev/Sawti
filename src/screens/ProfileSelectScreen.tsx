@@ -31,7 +31,8 @@ const styles = StyleSheet.create({
   list: {
     gap: 12,
     width: '100%',
-    maxWidth: 320,
+    maxWidth: 420,
+    alignSelf: 'center',
   },
   card: {
     backgroundColor: '#f3f4f6',
@@ -40,15 +41,22 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     borderColor: '#e5e7eb',
+    alignSelf: 'stretch',
+    alignItems: 'flex-end',
+    writingDirection: 'rtl',
   },
   cardTitle: {
     color: '#111827',
     fontSize: 16,
     fontWeight: '600',
     marginBottom: 4,
+    textAlign: 'right',
+    writingDirection: 'rtl',
   },
   cardMeta: {
     color: '#6b7280',
     fontSize: 14,
+    textAlign: 'right',
+    writingDirection: 'rtl',
   },
 });

@@ -2,9 +2,10 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import ScreenPlaceholder from '../components/ScreenPlaceholder';
+import SymbolCard from '../components/SymbolCard';
 import { categories, childProfiles, symbolCards } from '../data';
 import { RootStackParamList } from '../navigation';
+import type { SymbolCard as SymbolCardType } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Board'>;
 
@@ -12,102 +13,142 @@ export default function BoardScreen({ navigation, route }: Props) {
   const selectedChild = childProfiles.find((child) => child.id === route.params.childId);
   const gridColumns = selectedChild?.gridColumns ?? 3;
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [selectedSymbols, setSelectedSymbols] = useState<SymbolCardType[]>([]);
   const childSymbols = symbolCards
     .filter((symbol) => symbol.childId === route.params.childId)
     .filter((symbol) => selectedCategoryId === null || symbol.categoryId === selectedCategoryId)
     .sort((first, second) => first.order - second.order);
+  const sentenceText =
+    selectedSymbols.length > 0
+      ? selectedSymbols.map((symbol) => symbol.wordArabic).join(' ')
+      : 'الجملة ستظهر هنا';
 
   return (
-    <ScreenPlaceholder title="Board">
-      <View style={styles.topSection}>
-        <View style={styles.headerRow}>
-          <Text style={styles.childName}>{selectedChild ? selectedChild.name : 'الطفل غير موجود'}</Text>
-          <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-            <Text style={styles.backButtonText}>Back</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.sentenceBar}>
-          <Text style={styles.sentenceText}>الجملة ستظهر هنا</Text>
-        </View>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Categories</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pills}>
-          <Pressable
-            style={[styles.pill, selectedCategoryId === null && styles.pillSelected]}
-            onPress={() => setSelectedCategoryId(null)}
-          >
-            <Text style={[styles.pillText, selectedCategoryId === null && styles.pillTextSelected]}>
-              الكل
+    <View style={styles.screen}>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.content}>
+          <View style={styles.childInfoCard}>
+            <Text style={styles.childInfoText}>
+              الطفل: {selectedChild ? selectedChild.name : 'غير موجود'}
             </Text>
-          </Pressable>
-          {categories.map((category) => (
-            <Pressable
-              key={category.id}
-              style={[styles.pill, selectedCategoryId === category.id && styles.pillSelected]}
-              onPress={() => setSelectedCategoryId(category.id)}
-            >
-              <Text
-                style={[
-                  styles.pillText,
-                  selectedCategoryId === category.id && styles.pillTextSelected,
-                ]}
-              >
-                {category.nameArabic}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </View>
+            <Text style={styles.childInfoText}>الأعمدة: {gridColumns}</Text>
+          </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Symbols</Text>
-        <View style={styles.symbolGrid}>
-          {childSymbols.map((symbol) => (
-            <Pressable
-              key={symbol.id}
-              style={[styles.symbolCard, { width: `${100 / gridColumns}%` }]}
-              onPress={() => console.log(symbol.wordArabic)}
+          <View style={styles.sentenceSection}>
+            <View style={styles.sentenceBar}>
+              <Text style={styles.sentenceText}>{sentenceText}</Text>
+            </View>
+            <View style={styles.controlsRow}>
+              <Pressable
+                style={styles.clearButton}
+                onPress={() => setSelectedSymbols([])}
+                disabled={selectedSymbols.length === 0}
+              >
+                <Text style={styles.clearButtonText}>Clear</Text>
+              </Pressable>
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>التصنيفات</Text>
+            <Text style={styles.categoryHint}>اسحب لاختيار التصنيف</Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.pills}
             >
-              <View style={styles.symbolSquare} />
-              <Text style={styles.symbolArabic}>{symbol.wordArabic}</Text>
-            </Pressable>
-          ))}
+              <Pressable
+                style={[styles.pill, selectedCategoryId === null && styles.pillSelected]}
+                onPress={() => setSelectedCategoryId(null)}
+              >
+                <Text
+                  style={[styles.pillText, selectedCategoryId === null && styles.pillTextSelected]}
+                >
+                  الكل
+                </Text>
+              </Pressable>
+              {categories.map((category) => (
+                <Pressable
+                  key={category.id}
+                  style={[styles.pill, selectedCategoryId === category.id && styles.pillSelected]}
+                  onPress={() => setSelectedCategoryId(category.id)}
+                >
+                  <Text
+                    style={[
+                      styles.pillText,
+                      selectedCategoryId === category.id && styles.pillTextSelected,
+                    ]}
+                  >
+                    {category.nameArabic}
+                  </Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>الرموز</Text>
+            <View style={styles.symbolGrid}>
+              {childSymbols.map((symbol) => (
+                <View
+                  key={symbol.id}
+                  style={[styles.symbolCard, { width: `${100 / gridColumns}%` }]}
+                >
+                  <SymbolCard
+                    symbol={symbol}
+                    onPress={() => setSelectedSymbols((current) => [...current, symbol])}
+                  />
+                </View>
+              ))}
+            </View>
+          </View>
         </View>
-      </View>
-    </ScreenPlaceholder>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  topSection: {
+  screen: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  scrollView: {
     width: '100%',
-    maxWidth: 360,
-    gap: 12,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-  },
-  childName: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#111827',
     flex: 1,
   },
-  backButton: {
-    backgroundColor: '#e5e7eb',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 10,
+  scrollContent: {
+    paddingVertical: 16,
   },
-  backButtonText: {
+  content: {
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
+    paddingHorizontal: 16,
+    gap: 18,
+  },
+  childInfoCard: {
+    backgroundColor: '#f3f4f6',
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    gap: 6,
+  },
+  childInfoText: {
     color: '#111827',
+    fontSize: 16,
     fontWeight: '600',
+    textAlign: 'right',
+    writingDirection: 'rtl',
+  },
+  sentenceSection: {
+    gap: 10,
   },
   sentenceBar: {
     backgroundColor: '#111827',
@@ -119,31 +160,55 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 18,
     fontWeight: '700',
-    textAlign: 'center',
+    textAlign: 'right',
+    writingDirection: 'rtl',
+  },
+  sentenceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  controlsRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  },
+  clearButton: {
+    backgroundColor: '#e5e7eb',
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  clearButtonText: {
+    color: '#111827',
+    fontSize: 14,
+    fontWeight: '700',
   },
   section: {
     width: '100%',
-    maxWidth: 360,
-    marginTop: 18,
+    gap: 10,
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
     color: '#111827',
-    marginBottom: 10,
+    textAlign: 'right',
+    writingDirection: 'rtl',
   },
   pills: {
     flexDirection: 'row',
     gap: 8,
-    paddingRight: 8,
+    paddingHorizontal: 4,
+    paddingVertical: 4,
   },
   pill: {
     backgroundColor: '#f3f4f6',
     borderWidth: 1,
     borderColor: '#e5e7eb',
     borderRadius: 999,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    flexShrink: 0,
+    alignSelf: 'flex-start',
   },
   pillSelected: {
     backgroundColor: '#111827',
@@ -153,9 +218,17 @@ const styles = StyleSheet.create({
     color: '#111827',
     fontSize: 14,
     fontWeight: '600',
+    includeFontPadding: false,
   },
   pillTextSelected: {
     color: '#fff',
+  },
+  categoryHint: {
+    marginTop: 0,
+    color: '#6b7280',
+    fontSize: 12,
+    textAlign: 'right',
+    writingDirection: 'rtl',
   },
   symbolGrid: {
     flexDirection: 'row',
@@ -163,22 +236,6 @@ const styles = StyleSheet.create({
     marginHorizontal: -6,
   },
   symbolCard: {
-    paddingHorizontal: 6,
     marginBottom: 12,
-  },
-  symbolSquare: {
-    aspectRatio: 1,
-    width: '100%',
-    backgroundColor: '#e5e7eb',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#d1d5db',
-    marginBottom: 8,
-  },
-  symbolArabic: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-    textAlign: 'center',
   },
 });
