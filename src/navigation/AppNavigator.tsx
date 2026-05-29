@@ -8,7 +8,7 @@ import SettingsScreen from '../screens/SettingsScreen';
 
 export type RootStackParamList = {
   ProfileSelect: undefined;
-  Board: undefined;
+  Board: { childId: string };
   Settings: undefined;
   ManageSymbols: undefined;
   AddEditSymbol: { symbolId?: string } | undefined;
