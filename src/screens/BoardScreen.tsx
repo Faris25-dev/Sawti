@@ -76,6 +76,12 @@ export default function BoardScreen({ navigation, route }: Props) {
                 <Text style={styles.clearButtonText}>Clear</Text>
               </Pressable>
             </View>
+            <Pressable
+              style={styles.manageButton}
+              onPress={() => navigation.navigate('ManageSymbols', { childId: route.params.childId })}
+            >
+              <Text style={styles.manageButtonText}>إدارة الرموز</Text>
+            </Pressable>
           </View>
 
           <View style={styles.section}>
@@ -206,6 +212,20 @@ const styles = StyleSheet.create({
   },
   speakButtonText: {
     color: '#1d4ed8',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  manageButton: {
+    alignSelf: 'flex-end',
+    backgroundColor: '#f3f4f6',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+  },
+  manageButtonText: {
+    color: '#111827',
     fontSize: 14,
     fontWeight: '700',
   },

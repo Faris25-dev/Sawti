@@ -125,3 +125,35 @@ export const symbolCards: SymbolCard[] = [
     order: 3,
   },
 ];
+
+export function getSymbolsForChild(childId: string): SymbolCard[] {
+  return symbolCards.filter((symbol) => symbol.childId === childId);
+}
+
+export function getSymbolById(symbolId: string): SymbolCard | undefined {
+  return symbolCards.find((symbol) => symbol.id === symbolId);
+}
+
+export function addSymbolCard(symbol: SymbolCard) {
+  symbolCards.push(symbol);
+}
+
+export function updateSymbolCard(symbolId: string, updatedSymbol: SymbolCard) {
+  const index = symbolCards.findIndex((symbol) => symbol.id === symbolId);
+
+  if (index === -1) {
+    return;
+  }
+
+  symbolCards[index] = updatedSymbol;
+}
+
+export function deleteSymbolCard(symbolId: string) {
+  const index = symbolCards.findIndex((symbol) => symbol.id === symbolId);
+
+  if (index === -1) {
+    return;
+  }
+
+  symbolCards.splice(index, 1);
+}

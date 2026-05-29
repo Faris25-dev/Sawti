@@ -10,8 +10,8 @@ export type RootStackParamList = {
   ProfileSelect: undefined;
   Board: { childId: string };
   Settings: undefined;
-  ManageSymbols: undefined;
-  AddEditSymbol: { symbolId?: string } | undefined;
+  ManageSymbols: { childId: string };
+  AddEditSymbol: { childId: string; symbolId?: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
