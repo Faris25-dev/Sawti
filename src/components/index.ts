@@ -1,1 +1,0 @@
-export { default as ScreenPlaceholder } from './ScreenPlaceholder';
