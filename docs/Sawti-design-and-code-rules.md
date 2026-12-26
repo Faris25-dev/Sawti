@@ -1,6 +1,6 @@
 # Sawti (صوتي): design, user-needs and code rules
 
-Version 0.4, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Those comments are early input on a draft, not an endorsement of Sawti.
+Version 0.5, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Version 0.5 adds voice-note feedback that Faris passed on. All of it is early input on a draft, not an endorsement of Sawti.
 
 Use this file when building Sawti, and give it to your coding assistant at the start of each session. If a rule and a feature idea conflict, follow the rule or change it here first.
 
@@ -13,6 +13,7 @@ Use this file when building Sawti, and give it to your coding assistant at the s
 | **[Video]** | Seen in one of the two videos the speech therapist sent. A good example, not clinical proof. |
 | **[Proposal]** | Our suggestion. The team can change it. |
 | **[Therapist]** | From the therapist's comments on version 0.3, which were written with AI help. Input, not approval. |
+| **[Voice notes]** | From voice notes Faris passed on, 26 December. We read a dictated transcript, and the speaker is not confirmed. Newer than the written comments, so they win where the two differ. |
 | **[Ask therapist]** | Needs a speech therapist's answer before we treat it as final. |
 
 "Medical criteria" here means what the app must respect for the people who use it. It is not a diagnosis tool or a clinical protocol.
@@ -34,7 +35,7 @@ Use this file when building Sawti, and give it to your coding assistant at the s
 | Adults with aphasia, such as after a stroke | Ready phrases, personal photos, topics, written keywords | First version has a small phrases page and photos. A full adult setup comes later. |
 | People with significant motor difficulties | Switch or scanning access | Later. Say clearly that the first version needs touch. |
 
-**Sprint version [Proposal]:** one core board, 4 topic folders including feelings, a quick phrases page, a body picture for pain, speech, a sentence bar, typing, symbol editing, saving on the device.
+**Sprint version [Proposal]:** one core board, 6 topic pages (verbs, food, drinks, feelings and describing, people, places), a page for questions and quick phrases, a body picture for pain, speech, a sentence bar, typing, symbol editing, saving on the device.
 
 **Not in the sprint [Proposal]:** switch or scanning access, accounts, cloud sync, therapist dashboard, payments, other dialects.
 
@@ -88,9 +89,10 @@ Right to left, top to bottom:
 
 1. **Sentence bar:** the chosen symbols, plus **انطق** (speak), **تراجع** (undo last) and **مسح** (clear).
 2. **Core board:** the same words in the same places.
-3. **Folder row:** feelings and describing words, food, people, places, quick phrases. Then typing. Six buttons fit at 48 dp each on a 360 dp phone, so do not add a seventh.
+3. **Folder row:** verbs, feelings and describing words, people, places, questions and quick phrases. Then typing. Six buttons fit at 48 dp each on a 360 dp phone, so do not add a seventh.
 
 - Every topic page keeps the sentence bar and a **رجوع للوحة** button in the same place. **[Proposal]**
+- **Some words open their own page. [Voice notes]** "آكل" speaks, joins the sentence, then opens food. "أشرب" does the same and opens drinks. These squares carry a small folder mark, so the change is expected. An adult can turn the opening off. **[Mark and setting: Proposal]**
 - Any word is at most **2 taps** from the main board: folder, then word. **[Proposal; Source 2 supports few levels]**
 - After choosing a topic word, stay on that page by default. A setting returns to the main board automatically. **[Therapist]**
 
@@ -187,23 +189,53 @@ Short, in the adult area only, never over the board. **[Video, Proposal, Ask the
 
 ### 5.1 First core board (draft)
 
-Changed after the therapist's comments. This exact layout has **not** been reviewed or tested. **[Proposal, Ask therapist]** Read each row right to left.
+**What it is based on.** The feedback asked for a core board approved by ASHA. **We found none.** ASHA's page on communication aids links to boards made by others, and says that listing them does not imply endorsement. **[Source 19]** So never write "ASHA-approved". We use:
+
+- **ASHA and National Joint Committee guidance** for how the app behaves: the right to refuse and give opinions, no entry requirements, and no choosing for the user. **[Source 1, 6, 20]**
+- **The Universal Core** as the reference word list. It has 36 words, chosen by a University of North Carolina centre from existing core lists, AAC devices and word frequency. Its licence (CC BY 4.0) allows commercial use with credit. **[Source 21]**
+- **Jordanian speech and the feedback** for everything an English list misses.
+
+No study we found shows that one board is best for everyone. One review warns that core lists can leave out many words young children use early. **[Source 22]** That supports keeping everyday words such as آكل and أشرب, which the Universal Core does not have. In a study of 16 mothers talking to young children, "eat" and "drink" were both on the list of 267 frequent words. **[Source 23]**
+
+This exact layout has **not** been reviewed or tested. **[Proposal, Ask therapist]** Read each row right to left.
 
 | 4 (left) | 3 | 2 | 1 (right) |
 | --- | --- | --- | --- |
 | شو | هاد | إنت | أنا |
 | وين | أروح | بحب | بدي |
-| هون | شوف | ألعب | أعمل |
-| كمان | استنى | تعال | افتح |
-| بوجعني | آه | حمّام | ساعدني |
-| خلص | مش | ما | لا |
+| كمان | ألعب | أشرب 📁 | آكل 📁 |
+| تعال | افتح | شوف | أعمل |
+| آه | حمّام | استنى | ساعدني |
+| بوجعني 📁 | خلص | ما | لا |
 
-**What changed from the 20-word draft**
+📁 = speaks first, then opens a page.
 
-- **Added:** حمّام، استنى، تعال، شوف، افتح، أعمل، هون، مش. **[Therapist]**
-- **Added "ما":** in Jordanian, "مش" does not go before a verb. People say "ما بحب" and "ما بدي", but "مش هون". With "ما" on the board, both can be built, so the ready-made "ما بحب" and "ما بدي" are no longer needed. **[Proposal]**
-- **Moved to folders:** آكل and أشرب are first in the food folder. كبير and صغير are in the describing folder. "أعطيني" and "وقف" are not on the main board; "خلص" covers stopping. **[Proposal, Ask therapist]**
-- Words of one colour now sit together.
+**How it compares with the Universal Core**
+
+| | Words |
+|---|---|
+| In both | أنا، إنت، هاد، شو، وين، بدي، بحب، أروح، أعمل، شوف، افتح، ساعدني، كمان، ما، خلص |
+| Added for daily life | آكل، أشرب، ألعب، تعال، استنى، حمّام، لا، آه، بوجعني |
+| In the Universal Core, but in our folders | here (هون), who, when, why, good, put |
+| In the Universal Core, not in Sawti yet | different, same, all, some, can, turn, in, on, up, he, she, and a few others |
+
+**What changed from version 0.4**
+
+- **آكل and أشرب are back** on the main board. **[Voice notes]**
+- **مش and هون are off** the main board. **[Voice notes]** The earlier written comments had asked for them, and the Universal Core has "here" and "not". "ما" still covers "not" before a verb. We kept هون in places and مش in describing words. **[Proposal]**
+- Folders now include verbs, food and drinks. **[Voice notes]**
+
+**First words in each page [Proposal, Ask therapist]**
+
+| Page | Words |
+|---|---|
+| Food (from آكل) | خبز، رز، جاج، بيض، جبنة، شوربة، تفاح، موز، شوكولاتة |
+| Drinks (from أشرب) | مي، حليب، عصير، شاي |
+| Verbs | أعطيني، آخذ، أحط، أقعد، أنام، أحكي، أسمع، أقرا، ألبس، أغسل |
+| Feelings and describing | مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش، مش عاجبني، بردان، مشوّب، كبير، صغير |
+| People | ماما، بابا، أخوي، أختي، تيتا، سيدو، صاحبي، المعلمة |
+| Places | هون، هناك، البيت، المدرسة، الدكان، الحديقة، المستشفى |
+| Questions and quick phrases | مين، متى، ليش، كيف, then the phrases in 4.9 |
 
 **Do not freeze this yet. [Therapist]**
 
@@ -211,8 +243,6 @@ Changed after the therapist's comments. This exact layout has **not** been revie
 2. Try the board with a few real users, with a therapist or parent present. Note words they looked for and could not find, and taps on the wrong square.
 3. Change positions **once**, then freeze them.
 4. After that, a new version never moves words for someone already using the app.
-
-**Feelings and describing folder:** مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش عاجبني، بردان، مشوّب، كبير، صغير.
 
 ### 5.2 Wording rules
 
@@ -258,7 +288,7 @@ This is a careful reading, not legal advice.
 
 **We may not say:** "علاج", "يعالج التوحد", "معتمد طبيًا", or that Sawti suits everyone who cannot speak.
 
-**Never write "approved by therapists", "معتمد من أخصائيين" or a therapist's name** in the app, pitch, store page or demo without their written agreement. Comments on a draft are not agreement.
+**Never write "ASHA-approved", "معتمد من ASHA", "approved by therapists", "معتمد من أخصائيين" or a therapist's name** in the app, pitch, store page or demo without written agreement. Comments on a draft are not agreement.
 
 ### Symbol licences
 
@@ -325,6 +355,7 @@ type SymbolItem = {
   image: string;
   wording: Partial<Record<Dialect, Wording>>;
   builtIn: boolean;
+  opensPage?: string;      // آكل opens "food", بوجعني opens "body"
   protected?: boolean;     // لا، خلص، بوجعني، حمّام: warn
 };
 
@@ -403,7 +434,8 @@ These come from a review of the old code.
 
 26. Choose the wording in one function in `domain/`, from dialect, speaker and listener. If a form is missing, use `base`. Test every listener word in all three forms.
 27. Changing the listener affects the next words. It never rewrites words already in the sentence.
-28. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
+28. A word with `opensPage` always speaks and joins the sentence **before** the page opens. Opening must never cut the sound off.
+29. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
 
 ### 7.5 Working with a coding assistant
 
@@ -424,6 +456,7 @@ A build is ready to show a tester when all of these pass on a real phone:
 - [ ] "لا", "خلص", "بوجعني" and "حمّام" are on the main board.
 - [ ] Switching the listener changes "ساعدني" to "ساعديني", in text and voice, and nothing moves.
 - [ ] "بوجعني" speaks first, then opens the body picture, and "إيدي بتوجعني" is said correctly.
+- [ ] "آكل" speaks in full, then opens food, and "أشرب" opens drinks.
 - [ ] A quick phrase speaks with one tap from its page.
 - [ ] Every word is within 2 taps, and no square is under 48 dp.
 - [ ] Add, edit and hide a word, then close and reopen: changes are saved and no other word moved.
@@ -442,8 +475,8 @@ The first nine questions were answered in the comments on version 0.3. These are
 > مرحبا، شكرًا على الملاحظات، عدّلنا المسودة بناءً عليها. ضايل كم سؤال:
 >
 > 1. هاي اللوحة الجديدة، 24 كلمة. ترتيبها منطقي؟
-> 2. نقلنا "آكل" و"أشرب" لمجلد الأكل، و"كبير" و"صغير" لمجلد الوصف. هيك مقبول، ولا لازم يضلوا باللوحة الرئيسية؟
-> 3. حطينا "ما" و"مش" كل وحدة بمربع، عشان "ما بحب" و"مش هون". هل هاد بلخبط المبتدئ؟
+> 2. "آكل" بتنطق وبعدين بتفتح الأكل، و"أشرب" بتفتح المشروبات. في كلمات ثانية لازم تفتح مجلد، مثل "أروح" للأماكن و"ألعب" للألعاب؟
+> 3. شلنا "مش" و"هون" عن اللوحة، وتركنا "ما" عشان "ما بدي" و"ما بحب". هيك منيح، ولا الأحسن مربع جاهز "ما بدي"؟
 > 4. في زر يحدد مع مين المستخدم بحكي: رجل أو امرأة أو مجموعة. مناسب، ولا معقّد؟
 > 5. شو أجزاء الجسم اللازمة لصورة الوجع؟ وكيف نضيف المناطق الخاصة بطريقة محترمة؟
 > 6. شو أهم الجمل الجاهزة للكبار بعد الجلطة؟
@@ -504,6 +537,14 @@ Checked 25 and 26 December 2026. Some were read as summaries or stored copies, a
 16. PrAACtical AAC, [colour systems for communication boards](https://praacticalaac.org/strategy/communication-boards-colorful-considerations/). A specialist blog, not a study. Its version uses pink for prepositions and brown for adverbs, which we merged into other groups.
 17. AbleNet, [modelling compared with prompting](https://support.ablenetinc.com/aac-education-and-resources/ableteams/modeling-vs-prompting/). A company guide.
 18. TD Snap: [product page](https://us.tobiidynavox.com/products/td-snap), [Jordan App Store listing](https://apps.apple.com/jo/app/td-snap/id1072799231), [manual](https://download.mytobiidynavox.com/Snap/documents/TD_Snap_UsersManual_en-US.pdf), [release notes](https://download.mytobiidynavox.com/Snap/documents/ReleaseNotes/TD_Snap_Release_Notes.pdf), [aphasia set](https://us.tobiidynavox.com/pages/td-snap-aphasia), [touch options](https://www.tobiidynavox.com/blogs/support-articles/how-do-i-change-access-methods-in-td-snap) and [Vocabulary Filter guide](https://support.ablenetinc.com/guides/td-snap/using-the-vocabulary-filter-in-td-snap-motor-plan/). The manual and release notes were read in part.
+
+19. ASHA, [communication aids](https://www.asha.org/practice/communication-access/communication-aids/). Other ASHA pages could not be opened, so ask a therapist to point us to a board if they know of one.
+20. National Joint Committee, [AAC page](https://www.asha.org/njc/aac/). It says there are no specific prerequisites for starting AAC.
+21. University of North Carolina, [Universal Core vocabulary](https://www.med.unc.edu/ahs/clds/universal-core-vocabulary/). It was made for students with significant disabilities learning in English.
+22. [Review of core word lists for young children, 2020](https://pubmed.ncbi.nlm.nih.gov/32172598/). Abstract only.
+23. [Study of the words mothers use most with young children](https://core.ac.uk/download/211231704.pdf). In English, with children who were developing typically.
+
+**Worth getting:** a 2025 study, [Development of an Arabic core vocabulary list for children using AAC](https://pubmed.ncbi.nlm.nih.gov/40576336/). It is the closest research to Sawti that we found, but we could only see its title. A therapist or university library may have the full paper. Compare our board with its list before freezing positions.
 
 **Videos from the speech therapist** (watched through frames and automatic captions, without audio):
 [modelling the word "go"](https://www.youtube.com/shorts/_WWlnyQbC0k) and
