@@ -1,6 +1,6 @@
 # Sawti (صوتي): design, user-needs and code rules
 
-Version 0.6, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Versions 0.5 and 0.6 add voice-note feedback that Faris passed on. All of it is early input on a draft, not an endorsement of Sawti.
+Version 0.7, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Versions 0.5 to 0.7 add voice-note feedback that Faris passed on. All of it is early input on a draft, not an endorsement of Sawti.
 
 Use this file when building Sawti, and give it to your coding assistant at the start of each session. If a rule and a feature idea conflict, follow the rule or change it here first.
 
@@ -43,10 +43,10 @@ Use this file when building Sawti, and give it to your coding assistant at the s
 
 ## 2. Rules that must never be broken
 
-1. **The user can always say no, stop, "it hurts" and "toilet".** These words stay on the main board and cannot be buried in a folder. People have a right to refuse, and to express feelings and opinions. **[Source 1; toilet: Therapist]**
+1. **The user can always say no, stop, "it hurts" and "toilet".** These words stay on the main screen at every board size (4.2) and cannot be buried in a folder. People have a right to refuse, and to express feelings and opinions. **[Source 1; toilet: Therapist]**
 2. **The app never blocks or censors a message.** No removing words because an adult dislikes them, no "say please first", no locking the board as punishment. **[Source 1]**
 3. **It works without internet.** The board, built-in words and saved changes all work in airplane mode. People should have working AAC at all times. **[Source 1; offline is our way of meeting it]**
-4. **Words do not move by themselves.** No sorting by most used, no reshuffling after an edit or update. Positions are frozen only **after** a few real users have tried them (5.1). **[Source 3; Therapist]**
+4. **Words do not move by themselves.** No sorting by most used, no reshuffling after an edit or update. Choosing another board size is the one planned exception, and only an adult can do it (4.2). Positions are frozen only **after** a few real users have tried them (5.1). **[Source 3; Therapist]**
 5. **The message belongs to the user.** The app never adds, changes or sends words on its own.
    - **Encouraged:** modelling. The helper taps words on the board while talking, and does not require the user to copy. **[Therapist, Source 17]**
    - **Not allowed:** choosing words for the user, or moving their hand to a word. ASHA says facilitated communication should not be used. **[Source 6]**
@@ -102,13 +102,38 @@ Right to left, top to bottom:
 |---|---|
 | Smallest touch area anywhere | 48 × 48 dp, with at least 8 dp between areas **[Source 7]** |
 | Board square on a phone | At least 72 dp wide **[Proposal]** |
-| Full board on a phone | 4 columns × 6 rows = 24 words, to make room for the therapist's additions **[Therapist suggested testing it]** |
+| Board sizes | 2, 4, 6, 12, 16 or 24 words, chosen for each user **[Voice notes; 24: Therapist]** |
+| Full board on a phone | 4 columns × 6 rows = 24 words. This is the starting size. **[Therapist suggested testing it]** |
 | Right number for a person | There is no single right number. It depends on vision, motor and language skills. **[Therapist]** |
 | Beginner board | Hide words, but leave the rest **where they are**, so nothing has to be relearned later **[Therapist]** |
-| Bigger squares | A separate choice of 3 columns × 4 rows = 12 words. Warn the adult that it moves words. Each size remembers its own layout. **[Proposal]** |
 | Tablet | Same order and same relative positions, larger squares **[Proposal]** |
 
 In one study, children picked symbols faster when the symbols stayed in one place. Those children had no disability, so treat this as good support, not proof. **[Source 3]**
+
+**Board sizes [Voice notes]**
+
+| Words | Columns × rows, phone upright | Good to try when |
+|---|---|---|
+| 2 | 2 × 1 | Very large squares are needed, or a choice between two words |
+| 4 | 2 × 2 | Large squares are needed for sight or touch |
+| 6 | 2 × 3 | Same, with room for short sentences |
+| 12 | 3 × 4 | Medium squares |
+| 16 | 4 × 4 | Close to the full board, a little larger |
+| 24 | 4 × 6 | Most words with the least searching through folders |
+
+The "good to try when" column is ours. **[Proposal, Ask therapist]** TD Snap's core board also offers 2, 4, 6, 12 and 16, so these sizes are already in use. **[Source 18]** We found no study that says which size is best. Fewer squares are easier to hit, but mean more folders to search. **[Source 24]**
+
+**How words keep their places when the size changes [Proposal, Ask therapist]**
+
+A word cannot stay at the exact same spot when the squares change size. So:
+
+1. **Pick the size by sight and touch, not by how many words someone knows.** To show fewer words, hide them and keep the size. That way nothing moves.
+2. **Keep the same map at every size:** people at the top right, "بدي" below "أنا" when both are shown, and "لا" at the bottom right. "بوجعني" is always at the bottom left.
+3. **Each size remembers its own layout** for each user. Going back to an old size brings back the old board exactly.
+4. **Only an adult changes the size**, after seeing a preview of what moves. The app never changes it by itself, or suggests it as a level to pass.
+5. **Turning the phone does not rearrange the board.** Each profile is set to upright or sideways. Sideways swaps the shape, so 2 × 3 becomes 3 × 2, and counts as its own layout.
+
+**Urgent words on small boards.** With 2, 4 or 6 squares there is no room for "لا", "حمّام", "خلص" and "بوجعني" on the board, so they sit in a thin row under it. The specialist can hide that row for a user, after the same warning as in 4.6. **[Proposal, Ask therapist]**
 
 ### 4.3 Colour
 
@@ -193,21 +218,21 @@ The right setup depends on the user more than on anything else, so a specialist 
 | Folders | Any number: add, rename, reorder, hide, choose the picture. Delete only your own. | The pages in 5.1 | Sprint |
 | Words | Add, edit, hide or move, on the main board and in folders | The 24 words in 5.1 | Sprint |
 | Which squares open a folder | Any word, linked to any folder | آكل، أشرب، بوجعني | Sprint |
-| Square size | 24 or 12 words on a phone | 24 | Sprint |
+| Board size | 2, 4, 6, 12, 16 or 24 words (4.2) | 24 | Sprint |
 | After choosing a word | Stay in the folder, or return to the main board | Stay | Sprint |
 | Speaking | Every tap, or only on انطق. Volume and speed. | Every tap | Sprint |
 | Touch | Speak on touch, after a hold, or on release. Ignore double taps. | On touch | Sprint |
 | Look | Picture and word, picture only, word only. Border or full colour. | Both, border | Sprint |
 | Word steps | Save sets of visible words, such as "الأسبوع الأول", and add more over time without moving any | All visible | Later |
 | Starting boards | Beginner, full board, adult phrases | Full board | Later |
-| More sizes, tablet layouts, sharing a board with a family | | | Later |
+| Other shapes, more than 24 words, tablet layouts, sharing a board with a family | | | Later |
 
 **Rules that keep customization safe**
 
 - **It works well with no setup at all.** Every option has a sensible start, so nobody must configure anything before speaking.
 - Options sit behind the adult lock, in one short list with plain Arabic names.
 - **Moving a word is always deliberate.** Turn on "move", move it, confirm. Never move words by an accidental drag.
-- Before a big change, such as square size, save the old board and offer **رجّع اللوحة السابقة**.
+- Before a big change, such as board size, save the old board and offer **رجّع اللوحة السابقة**.
 - No setting can remove انطق, make a square smaller than 48 dp, or silence the app without a visible sign.
 - **"Show all" for the adult:** hidden words can be shown for a moment, for modelling, then hidden again.
 
@@ -246,6 +271,20 @@ This exact layout has **not** been reviewed or tested. **[Proposal, Ask therapis
 | Added for daily life | آكل، أشرب، ألعب، تعال، استنى، حمّام، لا، آه، بوجعني |
 | In the Universal Core, but in our folders | here (هون), who, when, why, good, put |
 | In the Universal Core, not in Sawti yet | different, same, all, some, can, turn, in, on, up, he, she, and a few others |
+
+**Starting words for the smaller boards [Proposal, Ask therapist]**
+
+Only a starting point. The specialist can change every square. Read each row right to left, with rows separated by /.
+
+| Size | Words |
+|---|---|
+| 2 | بدي، كمان |
+| 4 | بدي، أروح / ساعدني، كمان |
+| 6 | أنا، إنت / بدي، أروح / ساعدني، كمان |
+| 12 | أنا، إنت، كمان / بدي، أروح، ساعدني / آكل، أشرب، حمّام / لا، خلص، بوجعني |
+| 16 | أنا، إنت، هاد، شو / بدي، بحب، أروح، وين / آكل، أشرب، ساعدني، كمان / لا، حمّام، خلص، بوجعني |
+
+Sizes 2, 4 and 6 also have the row of urgent words: لا، حمّام، خلص، بوجعني. Words that do not fit are in the folders, so nothing is lost.
 
 **What changed from version 0.4**
 
@@ -397,9 +436,13 @@ type Page = {              // main board, or a folder the specialist can add
   builtIn: boolean;        // built-in pages can be hidden, not deleted
 };
 
+type GridSize = 2 | 4 | 6 | 12 | 16 | 24;
+
 type ProfileSettings = {
   profileId: string;
-  gridSize: 12 | 24;
+  gridSize: GridSize;
+  orientation: 'upright' | 'sideways';
+  urgentRow: boolean;      // used at sizes 2, 4 and 6
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
   touch: 'press' | 'hold' | 'release';
@@ -409,7 +452,8 @@ type ProfileSettings = {
 
 type Placement = {         // position is data, never list order
   pageId: string;
-  gridSize: 12 | 24;       // each size keeps its own layout
+  gridSize: GridSize;      // each size and orientation
+  orientation: 'upright' | 'sideways'; // keeps its own layout
   symbolId: string;
   row: number;
   column: number;          // 0 = right-most
@@ -486,8 +530,10 @@ These come from a review of the old code.
 27. Changing the listener affects the next words. It never rewrites words already in the sentence.
 28. A word with `opensPage` always speaks and joins the sentence **before** the page opens. Opening must never cut the sound off.
 29. Pages, links and settings are data, stored per profile. No screen may assume a fixed number of folders or a fixed grid.
-30. Every setting has a default in one file. A missing or broken setting falls back to it, and the board still opens.
-31. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
+30. Board sizes live in one table: words, columns and rows. Adding a size means adding a row there and a starting layout, not a new screen.
+31. Changing the size only changes which saved layout is shown. It never deletes or rewrites another layout.
+32. Every setting has a default in one file. A missing or broken setting falls back to it, and the board still opens.
+33. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
 
 ### 7.5 Working with a coding assistant
 
@@ -511,7 +557,9 @@ A build is ready to show a tester when all of these pass on a real phone:
 - [ ] "آكل" speaks in full, then opens food, and "أشرب" opens drinks.
 - [ ] Add two folders, rename one, hide one and reopen the app: the board is right, and other profiles did not change.
 - [ ] With 8 folders, المزيد appears, and every button is still at least 48 dp.
-- [ ] Change the square size, then restore the old board: every word is back in its place.
+- [ ] All six board sizes open on a 360 dp phone without scrolling, with "لا", "خلص", "بوجعني" and "حمّام" on screen.
+- [ ] Go from 24 to 4 and back to 24: every word is back in its place.
+- [ ] Turn the phone: the board does not rearrange.
 - [ ] A quick phrase speaks with one tap from its page.
 - [ ] Every built-in word is within 2 taps, and no square is under 48 dp.
 - [ ] Add, edit and hide a word, then close and reopen: changes are saved and no other word moved.
@@ -537,6 +585,7 @@ The first nine questions were answered in the comments on version 0.3. These are
 > 6. شو أهم الجمل الجاهزة للكبار بعد الجلطة؟
 > 7. كم شخص لازم يجرب اللوحة، وقديش مدة، قبل ما نثبّت الأماكن؟
 > 8. شو أهم 3 أشياء لازم الأخصائي يقدر يخصصها من أول نسخة؟
+> 9. اللوحات الصغيرة (2 و4 و6): الكلمات مناسبة؟ ومنيح يضل تحتها سطر ثابت فيه "لا" و"حمّام" و"خلص" و"بوجعني"؟
 
 ---
 
@@ -552,7 +601,7 @@ The voice notes asked for a mix of the best parts of these two apps, plus custom
 | Hide words in steps, without changing the grid or moving learned words | Both | Hide in place now, word steps later (4.10) |
 | Show hidden words for a moment | Proloquo2Go | "Show all" for the adult (4.10) |
 | Folders by topic and by type, such as actions and describing words | Proloquo2Go | Folders in 5.1, any number (4.10) |
-| Fewer, bigger squares or more, smaller ones, depending on the person | Both | 12 or 24 at first |
+| Fewer, bigger squares or more, smaller ones, depending on the person | Both | Six sizes, from 2 to 24 words (4.2) |
 | Each size remembers its own layout | TD Snap | 7.3 |
 | Copy an existing user as a start | Proloquo2Go | Profiles (4.10) |
 | Phrases that speak at once and stay out of the sentence | TD Snap | Quick phrases (4.9) |
@@ -562,7 +611,7 @@ The voice notes asked for a mix of the best parts of these two apps, plus custom
 
 **What we do differently [Proposal]**
 
-- Proloquo2Go has 23 grid sizes and TD Snap's core board has 12. We start with two, because every size is another layout to learn and test.
+- Proloquo2Go has 23 grid sizes and TD Snap's core board has 12. We offer six, and keep the same map in each, because every size is another layout to learn and test.
 - TD Snap's Motor Plan set returns home after each word. We stay in the folder, with a setting to return.
 - Both have years of features. We ship few options that work well, and add more when therapists ask.
 
