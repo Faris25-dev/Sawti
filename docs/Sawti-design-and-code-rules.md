@@ -1,6 +1,6 @@
 # Sawti (صوتي): design, user-needs and code rules
 
-Version 0.3, 25 December 2026. Draft for the team. **No speech therapist has reviewed it yet.**
+Version 0.4, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Those comments are early input on a draft, not an endorsement of Sawti.
 
 Use this file when building Sawti, and give it to your coding assistant at the start of each session. If a rule and a feature idea conflict, follow the rule or change it here first.
 
@@ -9,9 +9,10 @@ Use this file when building Sawti, and give it to your coding assistant at the s
 | Tag | Meaning |
 |---|---|
 | **[Decided]** | Faris decided it. |
-| **[Source 1]** | Backed by the numbered source in section 9. |
+| **[Source 1]** | Backed by the numbered source in section 10. |
 | **[Video]** | Seen in one of the two videos the speech therapist sent. A good example, not clinical proof. |
 | **[Proposal]** | Our suggestion. The team can change it. |
+| **[Therapist]** | From the therapist's comments on version 0.3, which were written with AI help. Input, not approval. |
 | **[Ask therapist]** | Needs a speech therapist's answer before we treat it as final. |
 
 "Medical criteria" here means what the app must respect for the people who use it. It is not a diagnosis tool or a clinical protocol.
@@ -25,19 +26,29 @@ Use this file when building Sawti, and give it to your coding assistant at the s
 - Core words, topic (fringe) words, clear symbols, typing, and full customization. **[Decided]**
 - Not a chatbot, a game, a therapy course or a diagnosis tool. **[Proposal]**
 
-**Sprint version [Proposal]:** one core board, 4 topic folders including feelings, speech, a sentence bar, typing, symbol editing, saving on the device.
+**Who the first version is for [Therapist, Proposal; Faris to confirm]:** people of any age who are building language with symbols and can touch a screen. "Everyone who has difficulty speaking" stays the long-term goal, but one board does not suit everyone:
 
-**Not in the sprint [Proposal]:** accounts, cloud sync, therapist dashboard, payments, other dialects.
+| Group | What they often need | When |
+|---|---|---|
+| Building language with symbols | Core board, folders, modelling | **First version** |
+| Adults with aphasia, such as after a stroke | Ready phrases, personal photos, topics, written keywords | First version has a small phrases page and photos. A full adult setup comes later. |
+| People with significant motor difficulties | Switch or scanning access | Later. Say clearly that the first version needs touch. |
+
+**Sprint version [Proposal]:** one core board, 4 topic folders including feelings, a quick phrases page, a body picture for pain, speech, a sentence bar, typing, symbol editing, saving on the device.
+
+**Not in the sprint [Proposal]:** switch or scanning access, accounts, cloud sync, therapist dashboard, payments, other dialects.
 
 ---
 
 ## 2. Rules that must never be broken
 
-1. **The user can always say no, stop, and "it hurts".** These words stay on the main board and cannot be buried in a folder. People have a right to refuse, and to express feelings and opinions. **[Source 1]**
+1. **The user can always say no, stop, "it hurts" and "toilet".** These words stay on the main board and cannot be buried in a folder. People have a right to refuse, and to express feelings and opinions. **[Source 1; toilet: Therapist]**
 2. **The app never blocks or censors a message.** No removing words because an adult dislikes them, no "say please first", no locking the board as punishment. **[Source 1]**
 3. **It works without internet.** The board, built-in words and saved changes all work in airplane mode. People should have working AAC at all times. **[Source 1; offline is our way of meeting it]**
-4. **Words do not move by themselves.** No sorting by most used, no reshuffling after an edit or update. **[Source 3; Proposal]**
-5. **The message belongs to the user.** The app never adds, changes or sends words on its own. Helpers can show how to use the board, but must not guide the user's hand to choose words: ASHA says facilitated communication should not be used. **[Source 6]**
+4. **Words do not move by themselves.** No sorting by most used, no reshuffling after an edit or update. Positions are frozen only **after** a few real users have tried them (5.1). **[Source 3; Therapist]**
+5. **The message belongs to the user.** The app never adds, changes or sends words on its own.
+   - **Encouraged:** modelling. The helper taps words on the board while talking, and does not require the user to copy. **[Therapist, Source 17]**
+   - **Not allowed:** choosing words for the user, or moving their hand to a word. ASHA says facilitated communication should not be used. **[Source 6]**
 6. **No test to get in.** Never ask for a diagnosis, a score or a "level" before showing the full board. **[Proposal]**
 7. **Nothing leaves the phone without consent.** See section 6.
 8. **No medical promises.** Never write "treats autism" or "makes your child speak". See section 6.
@@ -53,11 +64,12 @@ Set the app up by **what a person can see, touch, understand and say**, not by d
 | Understands more than they can say | Offer opinions, questions and jokes, not only requests. A nonspeaking 3-year-old in the video used the board to say "This is boring". | Video, Source 1 |
 | Learns by watching others | Each tap speaks at once, so a parent can say "أروح", tap it, then do the action. A meta-analysis of 88 people with developmental disabilities found a very large effect for programmes that include this kind of modelling. | Video, Source 4 |
 | Finds a busy screen hard to search | Keep words of the same colour group together. In a small study of 12 young people with autism or Down syndrome, this made finding a symbol faster. | Source 2, 5 |
-| Sensitive to sound or movement | No surprise sounds, flashing, autoplay or confetti. Volume and speed controls. Animation off by default. | Proposal, Ask therapist |
+| Sensitive to sound or movement | No surprise sounds, flashing, autoplay or confetti. Volume and speed controls. Animation off by default. No blanket ban: adjust for each person. | Therapist |
 | Repeats words | Allow the same word any number of times. Never hide or limit it. | Video, Proposal |
-| Lost speech as an adult, such as after a stroke | Few folder levels and few choices per screen. Allow personal photos, which people with aphasia tend to prefer over line drawings. | Source 2, 8 |
-| Adult or teenager | A plain adult look with no cartoons and no childish voice. Same words and power as the child look. | Proposal |
+| Lost speech as an adult, such as after a stroke | Few folder levels and few choices per screen. Ready phrases, topics and written keywords. Personal photos, which people with aphasia tend to prefer over line drawings. | Source 2, 8, Therapist |
+| Adult or teenager | A plain adult look with no cartoons and no childish voice. Same words and power as the child look. | Therapist, Proposal |
 | Shaky or imprecise touch | Big squares, clear gaps, an adjustable hold time, and an option to ignore accidental double taps. No action needs a swipe, a drag or two fingers. | Source 7, Proposal |
+| Cannot touch reliably | Switch or scanning access. **Not in the first version**, so do not offer Sawti as a solution for this yet. | Therapist |
 | Low vision | Strong contrast, larger text setting, screen-reader labels in Arabic. | Source 7 |
 | Can read or write | Typing is one tap from the main board and speaks the same way. | Decided |
 | Child used with a parent | Settings and editing sit behind an adult lock. Speaking never does. | Proposal |
@@ -76,11 +88,11 @@ Right to left, top to bottom:
 
 1. **Sentence bar:** the chosen symbols, plus **انطق** (speak), **تراجع** (undo last) and **مسح** (clear).
 2. **Core board:** the same words in the same places.
-3. **Folder row:** feelings, food, people, places. Then typing.
+3. **Folder row:** feelings and describing words, food, people, places, quick phrases. Then typing. Six buttons fit at 48 dp each on a 360 dp phone, so do not add a seventh.
 
 - Every topic page keeps the sentence bar and a **رجوع للوحة** button in the same place. **[Proposal]**
 - Any word is at most **2 taps** from the main board: folder, then word. **[Proposal; Source 2 supports few levels]**
-- After choosing a topic word, stay on that page. Do not jump back. **[Proposal, Ask therapist]**
+- After choosing a topic word, stay on that page by default. A setting returns to the main board automatically. **[Therapist]**
 
 ### 4.2 Squares
 
@@ -88,8 +100,9 @@ Right to left, top to bottom:
 |---|---|
 | Smallest touch area anywhere | 48 × 48 dp, with at least 8 dp between areas **[Source 7]** |
 | Board square on a phone | At least 72 dp wide **[Proposal]** |
-| Full board on a phone | 4 columns × 5 rows = 20 words **[Proposal, Ask therapist]** |
-| Beginner board | Hide words, but leave the rest **where they are**, so nothing has to be relearned later **[Proposal, Ask therapist]** |
+| Full board on a phone | 4 columns × 6 rows = 24 words, to make room for the therapist's additions **[Therapist suggested testing it]** |
+| Right number for a person | There is no single right number. It depends on vision, motor and language skills. **[Therapist]** |
+| Beginner board | Hide words, but leave the rest **where they are**, so nothing has to be relearned later **[Therapist]** |
 | Bigger squares | A separate setting. Warn the adult that it moves words. **[Proposal]** |
 | Tablet | Same order and same relative positions, larger squares **[Proposal]** |
 
@@ -97,22 +110,24 @@ In one study, children picked symbols faster when the symbols stayed in one plac
 
 ### 4.3 Colour
 
-The speech therapist's message suggests that simple is fine, and that colour, symbols and variety may be fine too. The wording can be read more than one way. **[Ask therapist]**
+**Simple, with colour that has a purpose. [Therapist]**
 
 - Keep the page background plain.
 - Give each word type one colour and keep that type **together in a group**.
-- **Default: a white square with a coloured border.** A fully coloured background is an option, off by default. The research review advises against background colours for young children on small grids (under 24 squares), because they did not help and may distract. **[Source 2]**
+- **Default: a white square with a coloured border.** A fully coloured background is an option, off by default. The research review advises against background colours for young children on small grids (under 24 squares), because they did not help and may distract. The therapist also chose borders. **[Source 2, Therapist]**
 - Colour never carries meaning alone. The symbol and word must be enough. **[Proposal]**
 
-| Word type | Border colour [Proposal, Ask therapist] | Hex |
+The colours follow the **modified Fitzgerald Key**, a common AAC colour system, so therapists will recognize them. **[Therapist, Source 16]** We darkened them so the borders are visible on white, and merged some of its smaller groups. **[Proposal]**
+
+| Word type | Border colour | Hex |
 |---|---|---|
-| People and pronouns | Amber | `#A86500` |
+| People and pronouns | Dark yellow | `#8F7A00` |
 | Verbs | Green | `#2E7D32` |
-| Describing words and feelings | Blue | `#1565C0` |
-| Things and places | Brown | `#8D5524` |
+| Describing, amount and place words, feelings | Blue | `#1565C0` |
+| Nouns: things and places | Orange | `#D35400` |
 | Questions | Purple | `#7B1FA2` |
-| No, stop, pain | Red | `#C62828` |
-| Social words | Pink | `#AD1457` |
+| No, not, stop, pain | Red | `#C62828` |
+| Social words, yes, quick phrases | Pink | `#AD1457` |
 
 Text contrast is at least 4.5:1, and borders and icons at least 3:1. **[Source 7]**
 
@@ -127,9 +142,9 @@ Text contrast is at least 4.5:1, and borders and icons at least 3:1. **[Source 7
 
 ### 4.5 Sound and feedback
 
-- Tapping a word speaks it at once and adds it to the sentence bar. **[Video, Proposal]**
+- Tapping a word speaks it at once and adds it to the sentence bar. **[Video, Therapist]**
 - A new tap stops the current sound and speaks the new word. Never queue up ten words. **[Proposal]**
-- **انطق** speaks the whole sentence, and can be pressed again and again. The sentence stays until the user clears it. **[Proposal]**
+- **انطق** speaks the whole sentence, and can be pressed again and again. The sentence stays until the user clears it. **[Therapist, Proposal]**
 - The pressed square shows a thick outline while it speaks, for people who cannot hear it. **[Proposal]**
 - An adult can turn off speak-on-tap, for users who prefer to finish the sentence first. **[Proposal]**
 
@@ -139,7 +154,7 @@ Text contrast is at least 4.5:1, and borders and icons at least 3:1. **[Source 7
 - An adult can change a word's text, picture, voice and position, or add and hide words. **[Decided: full customization]**
 - **Hide** is the main action. **Delete** needs confirmation and has an undo. Built-in words can only be hidden. **[Proposal]**
 - Hiding a word leaves an empty space. It does not pull other words into the gap. **[Proposal]**
-- Hiding "لا", "خلص" or "بوجعني" shows a warning that explains why they matter. **[Proposal]**
+- Hiding "لا", "خلص", "بوجعني" or "حمّام" shows a warning that explains why they matter. **[Proposal]**
 - Save every change immediately. **[Proposal]**
 
 ### 4.7 Tips for adults
@@ -150,6 +165,21 @@ Short, in the adult area only, never over the board. **[Video, Proposal, Ask the
 2. استنّى شوي قبل ما تساعد.
 3. رُد على كل رسالة، حتى لو الجواب لا.
 4. لا تجبره يعيد أو يضغط.
+5. لا تمسك إيده وتختار عنه.
+
+### 4.8 Pain: show where
+
+- "بوجعني" speaks at once, like any word, **then** opens a simple body picture, front and back. **[Therapist]**
+- Tapping a body part speaks a full phrase that a Jordanian speaker has checked, because the verb changes: "راسي بوجعني", but "إيدي بتوجعني". **[Proposal]**
+- Start with: راسي، عيني، ذاني، سني، حلقي، صدري، بطني، ظهري، إيدي، رجلي. Then "شوي" or "كثير". **[Proposal, Ask therapist]**
+- Include a way to say pain in a private area, in plain and respectful words. **[Proposal, Ask therapist]**
+- Closing the picture keeps "بوجعني" in the sentence. It never says what might be wrong or suggests a treatment. **[Proposal]**
+
+### 4.9 Quick phrases
+
+- Full phrases that speak with one tap, without building a sentence. TD Snap does the same with its QuickFires. **[Therapist, Source 18]**
+- First set: أعطيني وقت، ما فهمت، عيدها لو سمحت، مش هيك قصدي، بدي دواي، بدي أرتاح، احكي مع أهلي. **[Therapist for the themes; our wording, Ask therapist]**
+- The user or an adult can add their own phrases and photos.
 
 ---
 
@@ -157,25 +187,42 @@ Short, in the adult area only, never over the board. **[Video, Proposal, Ask the
 
 ### 5.1 First core board (draft)
 
-Written by Claude, not a therapist. **[Proposal, Ask therapist]** Read each row right to left.
+Changed after the therapist's comments. This exact layout has **not** been reviewed or tested. **[Proposal, Ask therapist]** Read each row right to left.
 
 | 4 (left) | 3 | 2 | 1 (right) |
 | --- | --- | --- | --- |
-| ما بدي | بدي | إنت | أنا |
-| شو | ما بحب | بحب | هاد |
-| ألعب | أشرب | آكل | أروح |
-| وين | كمان | ساعدني | أعطيني |
-| بوجعني | خلص | آه | لا |
+| شو | هاد | إنت | أنا |
+| وين | أروح | بحب | بدي |
+| هون | شوف | ألعب | أعمل |
+| كمان | استنى | تعال | افتح |
+| بوجعني | آه | حمّام | ساعدني |
+| خلص | مش | ما | لا |
 
-Before finalizing it, adjust the order so colours sit in groups (4.3), then freeze the positions.
+**What changed from the 20-word draft**
 
-**Feelings folder:** مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش عاجبني، بردان، مشوّب.
+- **Added:** حمّام، استنى، تعال، شوف، افتح، أعمل، هون، مش. **[Therapist]**
+- **Added "ما":** in Jordanian, "مش" does not go before a verb. People say "ما بحب" and "ما بدي", but "مش هون". With "ما" on the board, both can be built, so the ready-made "ما بحب" and "ما بدي" are no longer needed. **[Proposal]**
+- **Moved to folders:** آكل and أشرب are first in the food folder. كبير and صغير are in the describing folder. "أعطيني" and "وقف" are not on the main board; "خلص" covers stopping. **[Proposal, Ask therapist]**
+- Words of one colour now sit together.
+
+**Do not freeze this yet. [Therapist]**
+
+1. Treat positions as a draft, and tell testers so.
+2. Try the board with a few real users, with a therapist or parent present. Note words they looked for and could not find, and taps on the wrong square.
+3. Change positions **once**, then freeze them.
+4. After that, a new version never moves words for someone already using the app.
+
+**Feelings and describing folder:** مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش عاجبني، بردان، مشوّب، كبير، صغير.
 
 ### 5.2 Wording rules
 
 - Write what people in Jordan **say**: "بدي مي", not "أريد ماء". A Jordanian speaker checks every word. **[Decided: accuracy]**
 - One meaning, many wordings. "Water" is one symbol: مي in Jordan, موية in Saudi Arabia, مية in Egypt. **[Decided: dialects]**
-- Store masculine and feminine forms where they differ (تعبان / تعبانة), and let the user choose which one is used for them. Never guess it from a name. **[Proposal]**
+- **Two people affect the wording: the speaker and the listener.** **[Therapist]**
+  - Speaker: تعبان / تعبانة. The user chooses this once in settings.
+  - Listener: إنت / إنتِ, ساعدني / ساعديني, شوف / شوفي, افتح / افتحي, تعال / تعالي, استنى / استني. For a group: ساعدوني.
+  - A small switch beside the sentence bar sets who the user is talking to: a man, a woman or a group. It keeps the last choice. The word and voice change, but the picture and position do not. **[Proposal, Ask therapist]**
+  - Never guess either one from a name, photo or voice.
 - Do not translate English word lists directly. When one Arabic project compared lists, 38 of its top 100 words were nouns, against none in the English core list. **[Source 10]**
 - Never "correct" the user's sentence. "بدي مي كمان" and "مي بدي" are both spoken as chosen. **[Proposal]**
 
@@ -209,7 +256,9 @@ This is a careful reading, not legal advice.
 
 **We may say:** "وسيلة تواصل بديلة بالعربي", "بلهجتك".
 
-**We may not say:** "علاج", "يعالج التوحد", "معتمد طبيًا", or "approved by therapists" until one has agreed in writing.
+**We may not say:** "علاج", "يعالج التوحد", "معتمد طبيًا", or that Sawti suits everyone who cannot speak.
+
+**Never write "approved by therapists", "معتمد من أخصائيين" or a therapist's name** in the app, pitch, store page or demo without their written agreement. Comments on a draft are not agreement.
 
 ### Symbol licences
 
@@ -218,6 +267,7 @@ This is a careful reading, not legal advice.
 | Mulberry | CC BY-SA 4.0: commercial use allowed, with credit and share-alike **[Source 13]** | **Yes, start here.** No Arabic labels listed, so we write our own. |
 | Tawasol | Its page says CC BY-SA 4.0 in one place and non-commercial in another **[Source 14]** | Only after Mada confirms in writing |
 | ARASAAC | Listed as non-commercial **[Source 14]** | Not if we plan to charge |
+| PCS (used in TD Snap and in at least one of the example boards we were sent) | A trademark of Tobii Dynavox, all rights reserved | **No.** Learn from the layouts, never copy the pictures. |
 
 Keep a `CREDITS.md` with the source and licence of every picture, font and recording. Never take images from Google search.
 
@@ -242,8 +292,8 @@ src/
   domain/      types and pure logic: sentence, wording, voice choice
   storage/     the only place that touches the database and files
   speech/      the only place that plays or generates sound
-  components/  SymbolTile, SentenceBar, FolderRow
-  screens/     Board, Topic, Typing, Edit, Settings
+  components/  SymbolTile, SentenceBar, FolderRow, ListenerSwitch
+  screens/     Board, Topic, Phrases, BodyMap, Typing, Edit, Settings
   theme/       colours, sizes, fonts
 assets/        symbols, audio, fonts
 ```
@@ -256,12 +306,17 @@ type WordType =
   | 'person' | 'verb' | 'describe' | 'thing'
   | 'question' | 'refuse' | 'social';
 
-type Wording = {
-  text: string;            // shown on the square: "تعبان"
-  feminine?: string;       // only when different: "تعبانة"
+type Form = {
+  text: string;            // shown on the square: "ساعدني"
   spoken?: string;         // only when the voice needs other spelling
   audio?: string;          // built-in recording
-  feminineAudio?: string;
+};
+
+type Wording = {
+  agreesWith: 'none' | 'speaker' | 'listener';
+  base: Form;              // "ساعدني", "تعبان"
+  feminine?: Form;         // "ساعديني", "تعبانة"
+  plural?: Form;           // "ساعدوني"
 };
 
 type SymbolItem = {
@@ -270,7 +325,7 @@ type SymbolItem = {
   image: string;
   wording: Partial<Record<Dialect, Wording>>;
   builtIn: boolean;
-  protected?: boolean;     // لا، خلص، بوجعني: warn before hiding
+  protected?: boolean;     // لا، خلص، بوجعني، حمّام: warn
 };
 
 type Placement = {         // position is data, never list order
@@ -279,6 +334,13 @@ type Placement = {         // position is data, never list order
   row: number;
   column: number;          // 0 = right-most
   hidden: boolean;
+};
+
+type Phrase = {            // quick phrases and body-part phrases
+  id: string;
+  group: 'quick' | 'pain';
+  image?: string;
+  wording: Partial<Record<Dialect, Wording>>;
 };
 
 type UserChange = {        // kept apart from built-in data
@@ -337,6 +399,12 @@ These come from a review of the old code.
 24. Say `user` or `profile` in code and on screen, not `child`. Sawti is for all ages.
 25. Check that أنا appears on the **right** of the first row, on Android and on the web.
 
+**Wording and layout [Proposal]**
+
+26. Choose the wording in one function in `domain/`, from dialect, speaker and listener. If a form is missing, use `base`. Test every listener word in all three forms.
+27. Changing the listener affects the next words. It never rewrites words already in the sentence.
+28. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
+
 ### 7.5 Working with a coding assistant
 
 - One small feature per request, and one commit per working feature.
@@ -353,40 +421,70 @@ A build is ready to show a tester when all of these pass on a real phone:
 
 - [ ] Airplane mode: open the app, build "بدي مي", and hear it.
 - [ ] A Jordanian listener approved every built-in word.
-- [ ] "لا", "خلص" and "بوجعني" are on the main board.
+- [ ] "لا", "خلص", "بوجعني" and "حمّام" are on the main board.
+- [ ] Switching the listener changes "ساعدني" to "ساعديني", in text and voice, and nothing moves.
+- [ ] "بوجعني" speaks first, then opens the body picture, and "إيدي بتوجعني" is said correctly.
+- [ ] A quick phrase speaks with one tap from its page.
 - [ ] Every word is within 2 taps, and no square is under 48 dp.
 - [ ] Add, edit and hide a word, then close and reopen: changes are saved and no other word moved.
 - [ ] Tapping quickly 20 times does not crash, freeze or build a queue of sounds.
 - [ ] The adult lock stops editing but never stops speaking.
-- [ ] It works on a small phone (360 dp wide) with the largest text setting.
+- [ ] It works on a small phone (360 dp wide) with the largest text setting, with all 24 squares visible without scrolling.
 - [ ] TalkBack reads every button in Arabic.
 - [ ] A person can use it with the sound off, and with the screen in greyscale.
 - [ ] No key, name, photo or message appears in the code or logs.
 - [ ] Every picture, font and recording is in `CREDITS.md`.
 
-### Questions for the speech therapist
+### Questions still open for the speech therapist
 
-Ready to send:
+The first nine questions were answered in the comments on version 0.3. These are new. Ready to send, with the table in 5.1:
 
-> مرحبا، كتبنا قواعد تصميم لتطبيق صوتي ومحتاجين رأيك قبل ما نبدأ البرمجة:
+> مرحبا، شكرًا على الملاحظات، عدّلنا المسودة بناءً عليها. ضايل كم سؤال:
 >
-> 1. بالنسبة للواجهة: الأفضل بسيطة، ولا ملونة وفيها تنوع، ولا الاثنين مع بعض؟
-> 2. كم مربع مناسب بالشاشة للمبتدئ؟ وهل 20 مربع كثير على الموبايل؟
-> 3. للمبتدئ: نخفي بعض الكلمات ونترك الباقي بمكانه، ولا نكبّر المربعات؟
-> 4. لون لكل نوع كلمة: في نظام ألوان معروف عندكم؟ وإطار ملون ولا خلفية ملونة؟
-> 5. هاي أول 20 كلمة عنا. شو ناقص وشو زيادة؟
-> 6. بعد اختيار كلمة من مجلد الأكل مثلًا، نضل بالمجلد ولا نرجع للوحة الرئيسية؟
-> 7. الكلمة تنطق مع كل ضغطة، ولا بس لما تكتمل الجملة؟
-> 8. شو لازم يختلف للكبار، مثلًا بعد الجلطة؟
-> 9. في أصوات أو حركات أو ألوان لازم نتجنبها؟
-
-Send the table in 5.1 with question 5.
+> 1. هاي اللوحة الجديدة، 24 كلمة. ترتيبها منطقي؟
+> 2. نقلنا "آكل" و"أشرب" لمجلد الأكل، و"كبير" و"صغير" لمجلد الوصف. هيك مقبول، ولا لازم يضلوا باللوحة الرئيسية؟
+> 3. حطينا "ما" و"مش" كل وحدة بمربع، عشان "ما بحب" و"مش هون". هل هاد بلخبط المبتدئ؟
+> 4. في زر يحدد مع مين المستخدم بحكي: رجل أو امرأة أو مجموعة. مناسب، ولا معقّد؟
+> 5. شو أجزاء الجسم اللازمة لصورة الوجع؟ وكيف نضيف المناطق الخاصة بطريقة محترمة؟
+> 6. شو أهم الجمل الجاهزة للكبار بعد الجلطة؟
+> 7. كم شخص لازم يجرب اللوحة، وقديش مدة، قبل ما نثبّت الأماكن؟
 
 ---
 
-## 9. Sources
+## 9. What we learned from TD Snap
 
-Checked 25 December 2026. Some were read as summaries or stored copies, as noted.
+TD Snap is Tobii Dynavox's AAC app. We read its product page, App Store listing, manual and release notes on 26 December 2026. **We have not tried the app.** **[Source 18]**
+
+**It already supports Arabic, so never claim that Sawti is the first or only Arabic option.** It has had an Arabic board since 2021 and Arabic themed phrase pages since 2024. We found no mention of which Arabic it uses, or of Jordanian.
+
+| Topic | TD Snap | Sawti |
+|---|---|---|
+| Devices | iPad and Windows. No Android version listed. | Android first |
+| Price | Free download. **Speech needs a subscription, $9.99 a month, after a one-month trial.** Jordan's App Store lists the same price. | Proposal: never charge for basic speech |
+| Arabic | Core board and themed phrases. Its aphasia, scanning and Motor Plan sets do not list Arabic. | Jordanian wording and voice first |
+| Different users | Separate sets for core words, phrases, text, scanning and aphasia | Supports the advice to narrow our first version |
+| Privacy | The App Store says it collects analytics linked to the user | Collect nothing in the sprint |
+
+**Borrow [Proposal]**
+
+- **Hide without deleting.** Its Vocabulary Filter limits visible words and keeps the same grid.
+- **Phrases that speak at once** and stay out of the sentence (4.9).
+- **Touch options:** select on touch, after a hold, or on release. This suits shaky hands.
+- **Adult tools for aphasia:** photo album, conversation scripts and topic word lists. Good for a later version.
+- **A backup voice** when the online voice has no internet. Our order in 5.3 does this.
+
+**Do differently [Proposal]**
+
+- It offers 12 grid sizes for its core board. We start with one, plus hiding, because every extra grid is another layout to learn and test.
+- Its Motor Plan set returns home after each word. We stay in the folder by default and make returning a setting (4.1).
+
+**Before the demo:** try TD Snap's Arabic board on an iPad during the free month. Check whether it says "بدي" or "أريد", and how its voice sounds. That is the fairest way to show what Sawti adds.
+
+---
+
+## 10. Sources
+
+Checked 25 and 26 December 2026. Some were read as summaries or stored copies, as noted.
 
 1. National Joint Committee, [Communication Bill of Rights, 3rd edition](https://www.asha.org/njc/communication-bill-of-rights/) and its [practice guide](https://www.asha.org/siteassets/njc/njc-communication-bill-of-rights-guidance-for-advocacy-and-practice.pdf). Written for people with severe disabilities.
 2. [Review of AAC display design research](https://pmc.ncbi.nlm.nih.gov/articles/PMC6436972). Most studies in it are small and lab-based, and the last part of the page was not read.
@@ -403,6 +501,9 @@ Checked 25 December 2026. Some were read as summaries or stored copies, as noted
 13. [Mulberry symbols on Global Symbols](https://globalsymbols.com/symbolsets/mulberry?locale=en).
 14. [Tawasol terms and conditions](https://tawasol.mada.org.qa/terms-and-conditions/?lang=en), which also lists the ARASAAC licence.
 15. Expo, [current SDK](https://docs.expo.dev/versions/latest/index.md) and [localization guide](https://docs.expo.dev/guides/localization/).
+16. PrAACtical AAC, [colour systems for communication boards](https://praacticalaac.org/strategy/communication-boards-colorful-considerations/). A specialist blog, not a study. Its version uses pink for prepositions and brown for adverbs, which we merged into other groups.
+17. AbleNet, [modelling compared with prompting](https://support.ablenetinc.com/aac-education-and-resources/ableteams/modeling-vs-prompting/). A company guide.
+18. TD Snap: [product page](https://us.tobiidynavox.com/products/td-snap), [Jordan App Store listing](https://apps.apple.com/jo/app/td-snap/id1072799231), [manual](https://download.mytobiidynavox.com/Snap/documents/TD_Snap_UsersManual_en-US.pdf), [release notes](https://download.mytobiidynavox.com/Snap/documents/ReleaseNotes/TD_Snap_Release_Notes.pdf), [aphasia set](https://us.tobiidynavox.com/pages/td-snap-aphasia), [touch options](https://www.tobiidynavox.com/blogs/support-articles/how-do-i-change-access-methods-in-td-snap) and [Vocabulary Filter guide](https://support.ablenetinc.com/guides/td-snap/using-the-vocabulary-filter-in-td-snap-motor-plan/). The manual and release notes were read in part.
 
 **Videos from the speech therapist** (watched through frames and automatic captions, without audio):
 [modelling the word "go"](https://www.youtube.com/shorts/_WWlnyQbC0k) and

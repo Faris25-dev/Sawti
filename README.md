@@ -12,7 +12,7 @@ We are starting the app from scratch, so there is no app code here yet. The buil
 
 | Path | What it is |
 |---|---|
-| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Screen design, user needs, first words, privacy and code rules. Read this first. It is a draft that no speech therapist has reviewed yet. |
+| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Screen design, user needs, first words, privacy and code rules. Read this first. It is a draft. A speech therapist has commented on it, but has not approved it. |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants. |
 | `Faris` branch | The old prototype, kept only as a reference. Do not merge it. |
 
