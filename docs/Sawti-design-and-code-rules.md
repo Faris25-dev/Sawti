@@ -1,6 +1,6 @@
 # Sawti (صوتي): design, user-needs and code rules
 
-Version 0.5, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Version 0.5 adds voice-note feedback that Faris passed on. All of it is early input on a draft, not an endorsement of Sawti.
+Version 0.6, 26 December 2026. Draft for the team. **Not approved by any therapist.** A speech therapist commented on version 0.3, with help from AI. Versions 0.5 and 0.6 add voice-note feedback that Faris passed on. All of it is early input on a draft, not an endorsement of Sawti.
 
 Use this file when building Sawti, and give it to your coding assistant at the start of each session. If a rule and a feature idea conflict, follow the rule or change it here first.
 
@@ -35,7 +35,7 @@ Use this file when building Sawti, and give it to your coding assistant at the s
 | Adults with aphasia, such as after a stroke | Ready phrases, personal photos, topics, written keywords | First version has a small phrases page and photos. A full adult setup comes later. |
 | People with significant motor difficulties | Switch or scanning access | Later. Say clearly that the first version needs touch. |
 
-**Sprint version [Proposal]:** one core board, 6 topic pages (verbs, food, drinks, feelings and describing, people, places), a page for questions and quick phrases, a body picture for pain, speech, a sentence bar, typing, symbol editing, saving on the device.
+**Sprint version [Proposal]:** one core board, 6 topic pages (verbs, food, drinks, feelings and describing, people, places), a page for questions and quick phrases, a body picture for pain, speech, a sentence bar, typing, symbol editing, the setup options marked "Sprint" in 4.10, saving on the device.
 
 **Not in the sprint [Proposal]:** switch or scanning access, accounts, cloud sync, therapist dashboard, payments, other dialects.
 
@@ -89,11 +89,11 @@ Right to left, top to bottom:
 
 1. **Sentence bar:** the chosen symbols, plus **انطق** (speak), **تراجع** (undo last) and **مسح** (clear).
 2. **Core board:** the same words in the same places.
-3. **Folder row:** verbs, feelings and describing words, people, places, questions and quick phrases. Then typing. Six buttons fit at 48 dp each on a 360 dp phone, so do not add a seventh.
+3. **Folder row:** verbs, feelings and describing words, people, places, questions and quick phrases. Then typing. Six buttons fit at 48 dp each on a 360 dp phone. A specialist can have any number of folders: when they do not all fit, the row shows the first four, then **المزيد** (more), then typing.
 
 - Every topic page keeps the sentence bar and a **رجوع للوحة** button in the same place. **[Proposal]**
 - **Some words open their own page. [Voice notes]** "آكل" speaks, joins the sentence, then opens food. "أشرب" does the same and opens drinks. These squares carry a small folder mark, so the change is expected. An adult can turn the opening off. **[Mark and setting: Proposal]**
-- Any word is at most **2 taps** from the main board: folder, then word. **[Proposal; Source 2 supports few levels]**
+- Any built-in word is at most **2 taps** from the main board: folder, then word. Words in folders under **المزيد** take 3, so the editor says so. **[Proposal; Source 2 supports few levels]**
 - After choosing a topic word, stay on that page by default. A setting returns to the main board automatically. **[Therapist]**
 
 ### 4.2 Squares
@@ -105,7 +105,7 @@ Right to left, top to bottom:
 | Full board on a phone | 4 columns × 6 rows = 24 words, to make room for the therapist's additions **[Therapist suggested testing it]** |
 | Right number for a person | There is no single right number. It depends on vision, motor and language skills. **[Therapist]** |
 | Beginner board | Hide words, but leave the rest **where they are**, so nothing has to be relearned later **[Therapist]** |
-| Bigger squares | A separate setting. Warn the adult that it moves words. **[Proposal]** |
+| Bigger squares | A separate choice of 3 columns × 4 rows = 12 words. Warn the adult that it moves words. Each size remembers its own layout. **[Proposal]** |
 | Tablet | Same order and same relative positions, larger squares **[Proposal]** |
 
 In one study, children picked symbols faster when the symbols stayed in one place. Those children had no disability, so treat this as good support, not proof. **[Source 3]**
@@ -183,13 +183,41 @@ Short, in the adult area only, never over the board. **[Video, Proposal, Ask the
 - First set: أعطيني وقت، ما فهمت، عيدها لو سمحت، مش هيك قصدي، بدي دواي، بدي أرتاح، احكي مع أهلي. **[Therapist for the themes; our wording, Ask therapist]**
 - The user or an adult can add their own phrases and photos.
 
+### 4.10 Setup by the specialist
+
+The right setup depends on the user more than on anything else, so a specialist can shape the board for each person, including how many folders it has. **[Voice notes, Decided: full customization]** The list and the timing below are ours. **[Proposal, Ask therapist]**
+
+| What | Choices | Starts as | When |
+|---|---|---|---|
+| Profiles | A separate board for each user. Copy one as a starting point. | One profile | Sprint |
+| Folders | Any number: add, rename, reorder, hide, choose the picture. Delete only your own. | The pages in 5.1 | Sprint |
+| Words | Add, edit, hide or move, on the main board and in folders | The 24 words in 5.1 | Sprint |
+| Which squares open a folder | Any word, linked to any folder | آكل، أشرب، بوجعني | Sprint |
+| Square size | 24 or 12 words on a phone | 24 | Sprint |
+| After choosing a word | Stay in the folder, or return to the main board | Stay | Sprint |
+| Speaking | Every tap, or only on انطق. Volume and speed. | Every tap | Sprint |
+| Touch | Speak on touch, after a hold, or on release. Ignore double taps. | On touch | Sprint |
+| Look | Picture and word, picture only, word only. Border or full colour. | Both, border | Sprint |
+| Word steps | Save sets of visible words, such as "الأسبوع الأول", and add more over time without moving any | All visible | Later |
+| Starting boards | Beginner, full board, adult phrases | Full board | Later |
+| More sizes, tablet layouts, sharing a board with a family | | | Later |
+
+**Rules that keep customization safe**
+
+- **It works well with no setup at all.** Every option has a sensible start, so nobody must configure anything before speaking.
+- Options sit behind the adult lock, in one short list with plain Arabic names.
+- **Moving a word is always deliberate.** Turn on "move", move it, confirm. Never move words by an accidental drag.
+- Before a big change, such as square size, save the old board and offer **رجّع اللوحة السابقة**.
+- No setting can remove انطق, make a square smaller than 48 dp, or silence the app without a visible sign.
+- **"Show all" for the adult:** hidden words can be shown for a moment, for modelling, then hidden again.
+
 ---
 
 ## 5. Words and speech
 
 ### 5.1 First core board (draft)
 
-**What it is based on.** The feedback asked for a core board approved by ASHA. **We found none.** ASHA's page on communication aids links to boards made by others, and says that listing them does not imply endorsement. **[Source 19]** So never write "ASHA-approved". We use:
+**What it is based on.** The feedback asked for a core board approved by ASHA. **We found none**, and in a later voice note the speaker did not name one. The dictation there is unclear. ASHA's page on communication aids links to boards made by others, and says that listing them does not imply endorsement. **[Source 19]** So never write "ASHA-approved". We use:
 
 - **ASHA and National Joint Committee guidance** for how the app behaves: the right to refuse and give opinions, no entry requirements, and no choosing for the user. **[Source 1, 6, 20]**
 - **The Universal Core** as the reference word list. It has 36 words, chosen by a University of North Carolina centre from existing core lists, AAC devices and word frequency. Its licence (CC BY 4.0) allows commercial use with credit. **[Source 21]**
@@ -359,11 +387,33 @@ type SymbolItem = {
   protected?: boolean;     // لا، خلص، بوجعني، حمّام: warn
 };
 
+type Page = {              // main board, or a folder the specialist can add
+  id: string;
+  profileId: string;
+  title: string;
+  image?: string;
+  order: number;           // place in the folder row
+  hidden: boolean;
+  builtIn: boolean;        // built-in pages can be hidden, not deleted
+};
+
+type ProfileSettings = {
+  profileId: string;
+  gridSize: 12 | 24;
+  afterWord: 'stay' | 'return';
+  speakOn: 'everyTap' | 'speakButton';
+  touch: 'press' | 'hold' | 'release';
+  labels: 'both' | 'picture' | 'word';
+  fullColour: boolean;
+};
+
 type Placement = {         // position is data, never list order
-  boardId: string;
+  pageId: string;
+  gridSize: 12 | 24;       // each size keeps its own layout
   symbolId: string;
   row: number;
   column: number;          // 0 = right-most
+  opensPage?: string | null; // specialist's choice; null = opens nothing
   hidden: boolean;
 };
 
@@ -435,7 +485,9 @@ These come from a review of the old code.
 26. Choose the wording in one function in `domain/`, from dialect, speaker and listener. If a form is missing, use `base`. Test every listener word in all three forms.
 27. Changing the listener affects the next words. It never rewrites words already in the sentence.
 28. A word with `opensPage` always speaks and joins the sentence **before** the page opens. Opening must never cut the sound off.
-29. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
+29. Pages, links and settings are data, stored per profile. No screen may assume a fixed number of folders or a fixed grid.
+30. Every setting has a default in one file. A missing or broken setting falls back to it, and the board still opens.
+31. Store a `layoutVersion` with each profile. A new layout applies to new profiles only, unless the user or adult accepts it.
 
 ### 7.5 Working with a coding assistant
 
@@ -457,8 +509,11 @@ A build is ready to show a tester when all of these pass on a real phone:
 - [ ] Switching the listener changes "ساعدني" to "ساعديني", in text and voice, and nothing moves.
 - [ ] "بوجعني" speaks first, then opens the body picture, and "إيدي بتوجعني" is said correctly.
 - [ ] "آكل" speaks in full, then opens food, and "أشرب" opens drinks.
+- [ ] Add two folders, rename one, hide one and reopen the app: the board is right, and other profiles did not change.
+- [ ] With 8 folders, المزيد appears, and every button is still at least 48 dp.
+- [ ] Change the square size, then restore the old board: every word is back in its place.
 - [ ] A quick phrase speaks with one tap from its page.
-- [ ] Every word is within 2 taps, and no square is under 48 dp.
+- [ ] Every built-in word is within 2 taps, and no square is under 48 dp.
 - [ ] Add, edit and hide a word, then close and reopen: changes are saved and no other word moved.
 - [ ] Tapping quickly 20 times does not crash, freeze or build a queue of sounds.
 - [ ] The adult lock stops editing but never stops speaking.
@@ -481,35 +536,45 @@ The first nine questions were answered in the comments on version 0.3. These are
 > 5. شو أجزاء الجسم اللازمة لصورة الوجع؟ وكيف نضيف المناطق الخاصة بطريقة محترمة؟
 > 6. شو أهم الجمل الجاهزة للكبار بعد الجلطة؟
 > 7. كم شخص لازم يجرب اللوحة، وقديش مدة، قبل ما نثبّت الأماكن؟
+> 8. شو أهم 3 أشياء لازم الأخصائي يقدر يخصصها من أول نسخة؟
 
 ---
 
-## 9. What we learned from TD Snap
+## 9. The best of Proloquo2Go and TD Snap
 
-TD Snap is Tobii Dynavox's AAC app. We read its product page, App Store listing, manual and release notes on 26 December 2026. **We have not tried the app.** **[Source 18]**
+The voice notes asked for a mix of the best parts of these two apps, plus customization. **[Voice notes]** We read their official pages and store listings on 26 December 2026. **We have not tried either app.** **[Source 18, 24]**
 
-**It already supports Arabic, so never claim that Sawti is the first or only Arabic option.** It has had an Arabic board since 2021 and Arabic themed phrase pages since 2024. We found no mention of which Arabic it uses, or of Jordanian.
+**Mix ideas, never copy.** Their symbols, vocabulary files and exact layouts belong to their makers. We draw our own board, write our own words and use Mulberry symbols.
 
-| Topic | TD Snap | Sawti |
+| Idea | From | In Sawti |
 |---|---|---|
-| Devices | iPad and Windows. No Android version listed. | Android first |
-| Price | Free download. **Speech needs a subscription, $9.99 a month, after a one-month trial.** Jordan's App Store lists the same price. | Proposal: never charge for basic speech |
-| Arabic | Core board and themed phrases. Its aphasia, scanning and Motor Plan sets do not list Arabic. | Jordanian wording and voice first |
-| Different users | Separate sets for core words, phrases, text, scanning and aphasia | Supports the advice to narrow our first version |
-| Privacy | The App Store says it collects analytics linked to the user | Collect nothing in the sprint |
+| Core words stay in the same position | Proloquo2Go | Fixed positions (section 2) |
+| Hide words in steps, without changing the grid or moving learned words | Both | Hide in place now, word steps later (4.10) |
+| Show hidden words for a moment | Proloquo2Go | "Show all" for the adult (4.10) |
+| Folders by topic and by type, such as actions and describing words | Proloquo2Go | Folders in 5.1, any number (4.10) |
+| Fewer, bigger squares or more, smaller ones, depending on the person | Both | 12 or 24 at first |
+| Each size remembers its own layout | TD Snap | 7.3 |
+| Copy an existing user as a start | Proloquo2Go | Profiles (4.10) |
+| Phrases that speak at once and stay out of the sentence | TD Snap | Quick phrases (4.9) |
+| Select on touch, after a hold, or on release | TD Snap | Touch options (4.10) |
+| Backup voice without internet | TD Snap | Voice order (5.3) |
+| Photo album, scripts and topics for aphasia | TD Snap | Later version |
 
-**Borrow [Proposal]**
+**What we do differently [Proposal]**
 
-- **Hide without deleting.** Its Vocabulary Filter limits visible words and keeps the same grid.
-- **Phrases that speak at once** and stay out of the sentence (4.9).
-- **Touch options:** select on touch, after a hold, or on release. This suits shaky hands.
-- **Adult tools for aphasia:** photo album, conversation scripts and topic word lists. Good for a later version.
-- **A backup voice** when the online voice has no internet. Our order in 5.3 does this.
+- Proloquo2Go has 23 grid sizes and TD Snap's core board has 12. We start with two, because every size is another layout to learn and test.
+- TD Snap's Motor Plan set returns home after each word. We stay in the folder, with a setting to return.
+- Both have years of features. We ship few options that work well, and add more when therapists ask.
 
-**Do differently [Proposal]**
+**How they compare**
 
-- It offers 12 grid sizes for its core board. We start with one, plus hiding, because every extra grid is another layout to learn and test.
-- Its Motor Plan set returns home after each word. We stay in the folder by default and make returning a setting (4.1).
+| Topic | Proloquo2Go | TD Snap | Sawti |
+|---|---|---|---|
+| Devices | iPhone, iPad, Apple Watch | iPad and Windows | Android first |
+| Price | $249.99 up front | Free download. **Speech needs $9.99 a month after a one-month trial.** | Proposal: never charge for basic speech |
+| Arabic | Not listed | Core board and themed phrases. Aphasia, scanning and Motor Plan sets do not list Arabic. | Jordanian wording and voice first |
+
+**TD Snap already supports Arabic, so never claim that Sawti is the first or only Arabic option.** It has had an Arabic board since 2021 and Arabic themed phrase pages since 2024. We found no mention of which Arabic it uses, or of Jordanian.
 
 **Before the demo:** try TD Snap's Arabic board on an iPad during the free month. Check whether it says "بدي" or "أريد", and how its voice sounds. That is the fairest way to show what Sawti adds.
 
@@ -543,6 +608,8 @@ Checked 25 and 26 December 2026. Some were read as summaries or stored copies, a
 21. University of North Carolina, [Universal Core vocabulary](https://www.med.unc.edu/ahs/clds/universal-core-vocabulary/). It was made for students with significant disabilities learning in English.
 22. [Review of core word lists for young children, 2020](https://pubmed.ncbi.nlm.nih.gov/32172598/). Abstract only.
 23. [Study of the words mothers use most with young children](https://core.ac.uk/download/211231704.pdf). In English, with children who were developing typically.
+
+24. Proloquo2Go: [vocabulary](https://www.assistiveware.com/product/proloquo2go/crescendo), [grid sizes](https://www.assistiveware.com/blog/adjustable-grids), [showing words in steps](https://www.assistiveware.com/support/proloquo2go/vocabulary-grammar/introduce-core-words), [users](https://www.assistiveware.com/support/proloquo2go/basics/users) and [App Store listing](https://apps.apple.com/us/app/-/id308368164). TD Snap: [pages and grids](https://ca.tobiidynavox.com/blogs/support-articles/understanding-pages-and-button-grids-in-td-snap).
 
 **Worth getting:** a 2025 study, [Development of an Arabic core vocabulary list for children using AAC](https://pubmed.ncbi.nlm.nih.gov/40576336/). It is the closest research to Sawti that we found, but we could only see its title. A therapist or university library may have the full paper. Compare our board with its list before freezing positions.
 
