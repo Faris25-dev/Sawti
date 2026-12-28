@@ -475,7 +475,7 @@ type ProfileSettings = {
 1. Build one small feature at a time, on its own branch.
 2. Before coding, list the rule IDs the feature touches.
 3. Do not redesign other screens, add packages or move words without asking.
-4. "No errors" does not mean it works. Test on a real Android tablet before the next feature, and on an iPad before each version for testers.
+4. "No errors" does not mean it works. Check every screen at the tablet sizes in the done checklist with the browser's device view. Test touch, sound, saving, gallery pictures and backup on a real Android device before the next feature. A phone is enough for this. Try each version on a real tablet before giving it to testers.
 
 ---
 
@@ -517,7 +517,7 @@ Do not choose an answer to these in code. Ask before building the part they affe
 
 ## 10. Done checklist
 
-A build is ready for a tester when all of these pass on a real Android tablet. Repeat on iPad before giving it to iPad testers.
+A build is ready for a tester when all of these pass. Check sizes and layout in the browser's device view, and everything else on a real Android device. Repeat on an iPad before giving it to iPad testers.
 
 **Speaking**
 

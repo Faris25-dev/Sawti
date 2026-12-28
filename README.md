@@ -21,7 +21,7 @@ The new app is for tablets: Android first, then iPad. It uses Expo with TypeScri
 ## How we work
 
 1. Update `main`, then create a branch for one small feature, such as `sentence-bar`.
-2. Commit when it works, and try it on a real Android tablet.
+2. Commit when it works, and check it in the browser's tablet view and on a real Android device.
 3. Open a pull request into `main` and ask a teammate to look at it.
 
 Never commit keys, passwords, or the names, photos or messages of people who use the app.
