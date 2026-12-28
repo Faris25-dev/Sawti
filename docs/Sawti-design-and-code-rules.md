@@ -59,7 +59,7 @@ Right to left. From top to bottom:
 
 1. **Sentence bar:** chosen words, listener switch, and the buttons **انطق** (speak), **تراجع** (undo last) and **مسح** (clear).
 2. **Board:** the grid of words.
-3. **Urgent row:** only at sizes 2, 4 and 6 (section 4.1).
+3. **Urgent row:** only on small boards (section 4.1).
 4. **Folder row:** أفعال، مشاعر ووصف، أشخاص، أماكن، أسئلة وجمل, then كتابة (typing).
 
 - **D1.** The folder row holds at most 6 buttons. If there are more folders, show the first four, then **المزيد** (more), then typing.
@@ -102,6 +102,8 @@ Right to left. From top to bottom:
 
 ### 4.1 Sizes
 
+The adult has full control of the grid. These are the ready-made sizes. The adult can also build a custom size (W14).
+
 | Words | Columns × rows, phone upright | Urgent row |
 |---|---|---|
 | 2 | 2 × 1 | Yes |
@@ -116,7 +118,7 @@ Right to left. From top to bottom:
 - **W3.** Only an adult changes the size, after a preview. The app never changes it or suggests it.
 - **W4.** Turning the phone never rearranges the board. The profile is set to upright or sideways. Sideways swaps columns and rows.
 - **W5.** To show fewer words, hide words and keep the size. A hidden word leaves an empty space, and no other word moves into it.
-- **W6.** "لا" is at the bottom right and "بوجعني" is at the bottom left at every size, counting the urgent row.
+- **W6.** In every starting layout, "لا" is at the bottom right and "بوجعني" is at the bottom left, counting the urgent row. An adult can move them.
 
 ### 4.2 Main board, 24 words
 
@@ -165,7 +167,10 @@ Row 1 is the top. The first word in each cell is the right-most square.
 
 - **W7.** A main-board word that does not fit a smaller size is added at the end of a folder, so it is never lost: `person` words in `people`, `verb` words in `verbs`, `describe` words and "ما" in `feelings`, `question` words and "آه" in `phrases`.
 - **W12.** A folder page can hold more words than the board size shows. By default it shows only the basic words: the first ones in the folder's list that fit on one screen. The adult area lists the rest as not shown. For each profile, an adult can choose which words show, or let the user reach the rest with a **التالي** (next) button or by scrolling. With **التالي**, a **السابق** (previous) button goes back, and both stay in the same place. Words keep their places on every screen.
-- **W13.** Sizes 2, 4 and 6 are for users who need very large squares. The size list shows 12, 16 and 24 first, then 2, 4 and 6 under **مربعات كبيرة** (large squares).
+- **W13.** The size list shows 12, 16 and 24 first, then **حجم مخصص** (custom size), then 2, 4 and 6 under **مربعات كبيرة** (large squares).
+- **W14.** For a custom size, the adult chooses 1 to 4 columns and 1 to 6 rows on an upright phone, such as 3 × 3. Sideways swaps these limits. The limits keep squares at least 72 dp wide and the board free of scrolling (D4, D5).
+- **W15.** A custom size starts from the largest ready-made size that fits inside it, lined up with the bottom row. "بوجعني" goes to the bottom left. Empty squares fill with the next words from table 4.2, in order. The urgent row shows whenever any of the four urgent words is not on the board. If no ready-made size fits, fill from "بدي", then "كمان", then table 4.2.
+- **W16.** In any size, the adult chooses the word in each square, and can add, move, swap, hide or leave a square empty. Each profile has its own grid.
 
 ### 4.4 Folder pages, starting words
 
@@ -255,7 +260,8 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Folders | Any number: add, rename, reorder, hide, choose a picture | The pages in 4.4 |
 | Words | Add, edit, hide, move | The words in 4.2 and 4.4 |
 | Page a word opens | Any page, or none | `eat`, `drink`, `go`, `hurts` |
-| Board size | 2, 4, 6, 12, 16, 24 | 24 |
+| Board size | 2, 4, 6, 12, 16, 24, or custom columns and rows | 24 |
+| Word in each square | Any word, hidden, or empty | The layouts in section 4 |
 | Orientation | Upright, sideways | Upright |
 | Urgent row | Shown, hidden | Shown |
 | Folder with more words than fit | Basic words only, **التالي** button, scroll | Basic words only |
@@ -308,7 +314,10 @@ assets/        symbols, audio, fonts
 
 ```ts
 type Dialect = 'jo' | 'sa' | 'eg';
-type GridSize = 2 | 4 | 6 | 12 | 16 | 24;
+type GridSize = {            // upright; sideways swaps them
+  columns: 1 | 2 | 3 | 4;
+  rows: 1 | 2 | 3 | 4 | 5 | 6;
+};
 type Orientation = 'upright' | 'sideways';
 type WordType =
   | 'person' | 'verb' | 'describe' | 'thing'
@@ -408,7 +417,7 @@ type ProfileSettings = {
 - **C2.** Keep one shared, saved store. Screens subscribe to it, so an edit shows on the board at once. Never copy the symbol list per profile.
 - **C3.** Keep user changes apart from built-in words, so an app update never overwrites them.
 - **C4.** Pages, links, placements and settings are data, stored per profile. Never assume a fixed number of folders or a fixed grid.
-- **C5.** Board sizes live in one table: words, columns and rows. Adding a size means a new row and a starting layout, not a new screen.
+- **C5.** Ready-made sizes live in one table: words, columns and rows. Draw every board from its columns and rows, so a custom size needs no new screen. Compare sizes by columns and rows, not by number of words.
 - **C6.** Changing the size only changes which saved layout shows. It never deletes or rewrites another layout.
 - **C7.** Every setting has a default in one file. If a setting is missing or broken, use the default and still open the board.
 - **C8.** If a dialect wording is missing, show the Jordanian one and mark it in edit mode. If a feminine or plural form is missing, use `base`.
@@ -511,9 +520,10 @@ A build is ready for a tester when all of these pass on a real phone.
 **Board**
 
 - [ ] أنا is on the right of the first row, on Android and on the web.
-- [ ] All six sizes open on a 360 dp phone with the largest text, without scrolling, and with the four urgent words on screen.
+- [ ] All six ready-made sizes, and custom sizes 1 × 1, 3 × 3 and 4 × 5, open on a 360 dp phone with the largest text, without scrolling, and with the four urgent words on screen.
 - [ ] Every touch area is at least 48 dp, and every word on the first screen of a folder is within 2 taps.
 - [ ] At size 4, the food folder shows 4 basic words. With **التالي** turned on, the other 5 can be reached and every word keeps its place.
+- [ ] Build a 3 × 3 board, swap two words and leave one square empty. After reopening the app it is the same, and other profiles did not change.
 - [ ] Going from 24 to 4 and back to 24 puts every word back in its place.
 - [ ] Turning the phone does not rearrange the board.
 
