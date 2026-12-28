@@ -23,14 +23,14 @@ Version 0.9, 28 December 2026. The team has agreed on these rules for now. They 
 
 Sawti is an Arabic communication app (AAC) for children and adults who have difficulty speaking. The user taps symbols or types, and the app speaks for them in their dialect.
 
-- **Platform:** mobile app, Android first, plus a web version for the live link.
+- **Platform:** a tablet app. Build and test in this order: Android tablets, iPad, then phones. There is also a web version for the live link.
 - **Dialect:** Jordanian in version 1. Saudi and Egyptian come next, so wording is stored per dialect from the start.
 - **Who version 1 is for:** people of any age who are building language with symbols and can touch a screen. It has quick phrases and photos for adults who lost speech, such as after a stroke, but not a full setup for them.
 - **People:** the **user** communicates with the board. The **adult** (a parent or specialist) sets it up.
 
 **In version 1:** main board, sentence bar, folders, quick phrases, body picture for pain, typing, speech, symbol editing, setup options, profiles, saving on the device, backup to a folder on the same device.
 
-**Not in version 1:** AI that writes or rewrites what the user says, accounts, cloud sync, payments, analytics, switch or scanning access, other dialects, therapist dashboard, tablet layouts, more than 24 words, ready-made starting boards, saved sets of visible words, sharing a board, printing a board. Do not build these or add packages for them.
+**Not in version 1:** AI that writes or rewrites what the user says, accounts, cloud sync, payments, analytics, switch or scanning access, other dialects, therapist dashboard, ready-made boards with more than 24 words, ready-made starting boards, saved sets of visible words, sharing a board, printing a board. Do not build these or add packages for them.
 
 **Sawti is not** a chatbot, a game, a therapy course or a diagnosis tool.
 
@@ -46,7 +46,7 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 - **H6. No test to get in.** Never ask for a diagnosis, score or level. There is no "autism mode": set the app up by what a person can see, touch, understand and say.
 - **H7. Speaking is never locked.** The adult lock covers setup and editing only.
 - **H8. Pressing speak never does nothing.** If no sound can play, show the sentence in large text.
-- **H9. Nothing leaves the phone without an adult's consent.**
+- **H9. Nothing leaves the device without an adult's consent.**
 - **H10. No medical claims** (section 8).
 
 ---
@@ -65,11 +65,11 @@ Right to left. From top to bottom:
 - **D1.** The folder row holds at most 6 buttons. If there are more folders, show the first four, then **المزيد** (more), then typing.
 - **D2.** Every folder page keeps the sentence bar and a **رجوع للوحة** (back to board) button in the same place.
 - **D3.** Every built-in word that shows on the first screen of its folder is at most 2 taps from the main board: folder, then word. Folders under **المزيد** take 3, so the editor tells the adult when a folder will land there.
-- **D4.** The whole board fits without scrolling on a 360 dp wide phone, with the largest text setting.
+- **D4.** The whole board fits without scrolling, with the largest text setting, on a tablet with a short side of 600 dp, in both orientations. Design for this first. A 360 dp wide phone comes after.
 
 ### 3.2 Squares and text
 
-- **D5.** Every touch area is at least 48 × 48 dp, with at least 8 dp between areas. Board squares are at least 72 dp wide.
+- **D5.** Every touch area is at least 48 × 48 dp, with at least 8 dp between areas. Board squares are at least 72 dp wide and 72 dp tall.
 - **D6.** Each square shows one picture, with the word below it. Never cut off or shrink the word to fit. Allow two lines.
 - **D7.** Use a clear Arabic font, at least 16 sp. Add diacritics only where a word could be misread.
 - **D8.** Text contrast is at least 4.5:1. Borders and icons are at least 3:1.
@@ -104,25 +104,25 @@ Right to left. From top to bottom:
 
 The adult has full control of the grid. These are the ready-made sizes. The adult can also build a custom size (W14).
 
-| Words | Columns × rows, phone upright | Urgent row |
-|---|---|---|
-| 2 | 2 × 1 | Yes |
-| 4 | 2 × 2 | Yes |
-| 6 | 2 × 3 | Yes |
-| 12 | 3 × 4 | No, they are on the board |
-| 16 | 4 × 4 | No, they are on the board |
-| 24 (default) | 4 × 6 | No, they are on the board |
+| Words | Sideways, columns × rows | Upright, columns × rows | Urgent row |
+|---|---|---|---|
+| 2 | 2 × 1 | 2 × 1 | Yes |
+| 4 | 2 × 2 | 2 × 2 | Yes |
+| 6 | 3 × 2 | 2 × 3 | Yes |
+| 12 | 4 × 3 | 3 × 4 | No, they are on the board |
+| 16 | 4 × 4 | 4 × 4 | No, they are on the board |
+| 24 (default) | 6 × 4 | 4 × 6 | No, they are on the board |
 
 - **W1.** The urgent row shows لا، حمّام، خلص، بوجعني, in that order from the right.
 - **W2.** Each profile has one size and one orientation. Every size and orientation keeps its own saved layout. Going back to an old size brings its layout back exactly.
 - **W3.** Only an adult changes the size, after a preview. The app never changes it or suggests it.
-- **W4.** Turning the phone never rearranges the board. The profile is set to upright or sideways. Sideways swaps columns and rows.
+- **W4.** Turning the device never rearranges the board. The profile is set to sideways or upright. A new profile starts sideways on a tablet and upright on a phone. Each orientation has its own starting layout.
 - **W5.** To show fewer words, hide words and keep the size. A hidden word leaves an empty space, and no other word moves into it.
 - **W6.** In every starting layout, "لا" is at the bottom right and "بوجعني" is at the bottom left, counting the urgent row. An adult can move them.
 
 ### 4.2 Main board, 24 words
 
-Row 1 is the top. Column 1 is the **right-most**. The listener forms are used by rule B9.
+The rows and columns in this table are for the **upright** board. The sideways board has the same words in the places shown in 4.3. Row 1 is the top. Column 1 is the **right-most**. The listener forms are used by rule B9.
 
 | Row | Col | id | Word | Type | Woman | Group | Opens |
 |---|---|---|---|---|---|---|---|
@@ -153,9 +153,21 @@ Row 1 is the top. Column 1 is the **right-most**. The listener forms are used by
 
 "ما" goes before a verb, as in "ما بدي" and "ما بحب".
 
-### 4.3 Smaller boards, starting words
+### 4.3 Other starting layouts
 
 Row 1 is the top. The first word in each cell is the right-most square.
+
+**Sideways, the tablet default**
+
+| Size | Row 1 | Row 2 | Row 3 | Row 4 |
+|---|---|---|---|---|
+| 6 | أنا، إنت، كمان | بدي، أروح، ساعدني |  |  |
+| 12 | أنا، إنت، كمان، ساعدني | بدي، أروح، آكل، أشرب | لا، حمّام، خلص، بوجعني |  |
+| 24 | أنا، إنت، هاد، شو، وين، كمان | بدي، بحب، أروح، آكل، أشرب، ألعب | أعمل، شوف، افتح، تعال، ساعدني، استنى | لا، ما، خلص، حمّام، آه، بوجعني |
+
+Sizes 2, 4 and 16 are the same in both orientations.
+
+**Upright**
 
 | Size | Row 1 | Row 2 | Row 3 | Row 4 |
 |---|---|---|---|---|
@@ -168,8 +180,8 @@ Row 1 is the top. The first word in each cell is the right-most square.
 - **W7.** A main-board word that does not fit a smaller size is added at the end of a folder, so it is never lost: `person` words in `people`, `verb` words in `verbs`, `describe` words and "ما" in `feelings`, `question` words and "آه" in `phrases`.
 - **W12.** A folder page can hold more words than the board size shows. By default it shows only the basic words: the first ones in the folder's list that fit on one screen. The adult area lists the rest as not shown. For each profile, an adult can choose which words show, or let the user reach the rest with a **التالي** (next) button or by scrolling. With **التالي**, a **السابق** (previous) button goes back, and both stay in the same place. Words keep their places on every screen.
 - **W13.** The size list shows 12, 16 and 24 first, then **حجم مخصص** (custom size), then 2, 4 and 6 under **مربعات كبيرة** (large squares).
-- **W14.** For a custom size, the adult chooses 1 to 4 columns and 1 to 6 rows on an upright phone, such as 3 × 3. Sideways swaps these limits. The limits keep squares at least 72 dp wide and the board free of scrolling (D4, D5).
-- **W15.** A custom size starts from the largest ready-made size that fits inside it, lined up with the bottom row. "بوجعني" goes to the bottom left. Empty squares fill with the next words from table 4.2, in order. The urgent row shows whenever any of the four urgent words is not on the board. If no ready-made size fits, fill from "بدي", then "كمان", then table 4.2.
+- **W14.** For a custom size, the adult chooses the columns and rows, such as 3 × 3 or 7 × 5. The most is 8 × 6 sideways or 6 × 8 upright. Offer only sizes that fit the screen with squares of at least 72 × 72 dp and no scrolling (D4, D5), so a small tablet or a phone offers fewer.
+- **W15.** A custom size starts from the largest ready-made size that fits inside it, lined up with the bottom row. "بوجعني" goes to the bottom left. Empty squares fill with the next words from table 4.2, in order. When all 24 words are used, the other squares stay empty for the adult to fill. The urgent row shows whenever any of the four urgent words is not on the board. If no ready-made size fits, fill from "بدي", then "كمان", then table 4.2.
 - **W16.** In any size, the adult chooses the word in each square, and can add, move, swap, hide or leave a square empty. Each profile has its own grid.
 
 ### 4.4 Folder pages, starting words
@@ -235,7 +247,7 @@ Row 1 is the top. The first word in each cell is the right-most square.
   2. Our recorded Jordanian voice.
   3. Jordanian audio generated in advance and checked by a Jordanian listener and stored in the app.
   4. Online Jordanian voice, only if the adult has agreed.
-  5. The phone's Arabic voice. Tell the adult that it may not sound Jordanian.
+  5. The device's Arabic voice. Tell the adult that it may not sound Jordanian.
 - **B18.** Use one voice for a whole sentence if possible. If not, play the word recordings in order.
 
 ### 5.7 Tips for adults
@@ -262,7 +274,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Page a word opens | Any page, or none | `eat`, `drink`, `go`, `hurts` |
 | Board size | 2, 4, 6, 12, 16, 24, or custom columns and rows | 24 |
 | Word in each square | Any word, hidden, or empty | The layouts in section 4 |
-| Orientation | Upright, sideways | Upright |
+| Orientation | Sideways, upright | Sideways on a tablet, upright on a phone |
 | Urgent row | Shown, hidden | Shown |
 | Folder with more words than fit | Basic words only, **التالي** button, scroll | Basic words only |
 | After choosing a word | Stay in the folder, return to the board | Stay |
@@ -275,7 +287,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Backup on this device | Off, or a folder the adult chooses | Off |
 
 - **S1.** The app works well with no setup. Options are one short list with plain Arabic names.
-- **S2.** An adult can change a word's text, picture, voice and position. The user's own photo can replace any picture.
+- **S2.** An adult can change a word's text, picture, voice and position. A picture from the device's gallery can replace any default picture (S11).
 - **S3.** **Hide** is the main action. **Delete** is only for words and folders the adult added. It asks first and can be undone. Built-in words and folders can only be hidden.
 - **S4.** Hiding an urgent word, or the urgent row, first shows a warning that explains why it matters.
 - **S5.** Moving a word is deliberate: turn on move mode, choose the word, choose its new place, confirm.
@@ -284,6 +296,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 - **S8.** No option can remove **انطق**, make a touch area smaller than 48 dp, or mute the app without a visible sign.
 - **S9.** **Backup on this device** keeps a copy that stays after the app is deleted. The adult chooses a folder once, such as one inside Documents. After that, the app updates the copy after every change. After the first edit, remind the adult once if backup is off.
 - **S10.** On first open, offer **ابدأ من جديد** (start new) and **رجّع نسخة محفوظة** (restore a backup). Restoring is also in the adult area. The adult chooses the folder, sees the profile names and the backup date, then confirms. Restoring never replaces an existing profile without asking.
+- **S11.** **صورة من المعرض** (picture from the gallery) is in the word editor and the folder editor. The adult chooses a picture, crops it to a square, sees a preview and saves. It replaces the default symbol in that profile only. The word, voice and position do not change. **رجّع الصورة الأصلية** (restore the original picture) brings the default back.
 
 ---
 
@@ -314,9 +327,9 @@ assets/        symbols, audio, fonts
 
 ```ts
 type Dialect = 'jo' | 'sa' | 'eg';
-type GridSize = {            // upright; sideways swaps them
-  columns: 1 | 2 | 3 | 4;
-  rows: 1 | 2 | 3 | 4 | 5 | 6;
+type GridSize = {            // as seen on screen; limits in W14
+  columns: number;
+  rows: number;
 };
 type Orientation = 'upright' | 'sideways';
 type WordType =
@@ -422,8 +435,8 @@ type ProfileSettings = {
 - **C7.** Every setting has a default in one file. If a setting is missing or broken, use the default and still open the board.
 - **C8.** If a dialect wording is missing, show the Jordanian one and mark it in edit mode. If a feminine or plural form is missing, use `base`.
 - **C9.** Every database change has a version and a migration, tested with old data.
-- **C10.** Copy chosen photos into the app's own storage.
-- **C29.** The backup holds everything needed to restore: profiles, settings, layouts, added words, photos and recordings, with a format version. Write the new copy fully before removing the old one. If a backup fails, tell the adult and keep the app working. Use `Directory.pickDirectoryAsync` from `expo-file-system`. It does not work on the web, so hide backup there.
+- **C10.** Copy chosen pictures into the app's own storage and shrink large ones. Use the system picker in `expo-image-picker`, and do not ask for access to the whole gallery. If a picture is missing, show the default symbol.
+- **C29.** The backup holds everything needed to restore: profiles, settings, layouts, added words, photos and recordings, with a format version. Write the new copy fully before removing the old one. If a backup fails, tell the adult and keep the app working. Use `Directory.pickDirectoryAsync` from `expo-file-system`. It does not work on the web, so hide backup there. On iPad, expect to lose access to the folder when the app closes. Show a **احفظ نسخة** (save a copy) button there, and remind the adult when changes are not in the backup.
 - **C30.** Set `android.allowBackup` to `false` in the app config. Otherwise Android copies the app's data to the adult's Google account.
 
 **Arabic and right to left**
@@ -445,7 +458,7 @@ type ProfileSettings = {
 
 - **C20.** Every button has an Arabic `accessibilityLabel` and a role.
 - **C21.** Sizes and colours come from `theme/`. No loose numbers in screens.
-- **C22.** Respect the phone's larger-text and reduced-motion settings.
+- **C22.** Respect the device's larger-text and reduced-motion settings.
 
 **Quality**
 
@@ -461,7 +474,7 @@ type ProfileSettings = {
 1. Build one small feature at a time, on its own branch.
 2. Before coding, list the rule IDs the feature touches.
 3. Do not redesign other screens, add packages or move words without asking.
-4. "No errors" does not mean it works. Test on a real Android phone before the next feature.
+4. "No errors" does not mean it works. Test on a real Android tablet before the next feature, and on an iPad before each version for testers.
 
 ---
 
@@ -475,7 +488,7 @@ type ProfileSettings = {
 - **P6.** Never write that Sawti treats, cures or diagnoses anything, or that it makes someone speak. Never use "علاج", "يعالج التوحد" or "معتمد طبيًا". You may say "وسيلة تواصل بديلة بالعربي" and "بلهجتك".
 - **P7.** Never write that Sawti is approved by ASHA, therapists or doctors, and never name a therapist. No one has approved it.
 - **P8.** Never write that Sawti is the first or only Arabic app of its kind, that it suits everyone who cannot speak, or that it can be relied on alone in an emergency. Version 1 needs touch, so do not offer it to people who cannot touch a screen reliably.
-- **P9.** The Google Play description must say that Sawti is not a medical device and does not diagnose, treat, cure or prevent any condition. It also needs a privacy policy and Google's health apps declaration.
+- **P9.** The app store description must say that Sawti is not a medical device and does not diagnose, treat, cure or prevent any condition. It also needs a privacy policy, and Google Play needs its health apps declaration.
 - **P10.** Never copy symbols, word files or layouts from other apps, and never take pictures from Google search.
 - **P11.** List the source and licence of every picture, font and recording in `CREDITS.md`.
 - **P12.** Before testing, get the user's or guardian's agreement. Stop when the user wants to stop. No filming faces or publishing names without written permission.
@@ -503,7 +516,7 @@ Do not choose an answer to these in code. Ask before building the part they affe
 
 ## 10. Done checklist
 
-A build is ready for a tester when all of these pass on a real phone.
+A build is ready for a tester when all of these pass on a real Android tablet. Repeat on iPad before giving it to iPad testers.
 
 **Speaking**
 
@@ -519,13 +532,13 @@ A build is ready for a tester when all of these pass on a real phone.
 
 **Board**
 
-- [ ] أنا is on the right of the first row, on Android and on the web.
-- [ ] All six ready-made sizes, and custom sizes 1 × 1, 3 × 3 and 4 × 5, open on a 360 dp phone with the largest text, without scrolling, and with the four urgent words on screen.
+- [ ] أنا is on the right of the first row, on Android, on iPad and on the web.
+- [ ] All six ready-made sizes, and custom sizes 1 × 1, 3 × 3 and 5 × 4, open on a tablet with a short side of 600 dp, sideways and upright, with the largest text, without scrolling, and with the four urgent words on screen.
 - [ ] Every touch area is at least 48 dp, and every word on the first screen of a folder is within 2 taps.
 - [ ] At size 4, the food folder shows 4 basic words. With **التالي** turned on, the other 5 can be reached and every word keeps its place.
 - [ ] Build a 3 × 3 board, swap two words and leave one square empty. After reopening the app it is the same, and other profiles did not change.
 - [ ] Going from 24 to 4 and back to 24 puts every word back in its place.
-- [ ] Turning the phone does not rearrange the board.
+- [ ] Turning the device does not rearrange the board.
 
 **Setup**
 
@@ -533,11 +546,12 @@ A build is ready for a tester when all of these pass on a real phone.
 - [ ] Add two folders, rename one and hide one: other profiles did not change.
 - [ ] With 8 folders, المزيد appears, and every button is still at least 48 dp.
 - [ ] The adult lock stops editing but never stops speaking.
+- [ ] Replace the picture of "خبز" from the gallery, then reopen the app: the new picture shows, the word, voice and position did not change, and other profiles still have the default.
 - [ ] Choose a backup folder, edit a word and add a photo, delete the app and install it again: restoring brings back every profile, word, photo, recording and position.
 
 **Access and privacy**
 
-- [ ] TalkBack reads every button in Arabic.
+- [ ] TalkBack on Android and VoiceOver on iPad read every button in Arabic.
 - [ ] The app can be used with the sound off, and with the screen in greyscale.
 - [ ] No key, name, photo or message appears in the code or logs.
 - [ ] Every picture, font and recording is in `CREDITS.md`.

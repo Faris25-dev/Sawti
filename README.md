@@ -16,12 +16,12 @@ We are starting the app from scratch, so there is no app code here yet. The buil
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants. |
 | `Faris` branch | The old prototype, kept only as a reference. Do not merge it. |
 
-The new app will be a mobile app. It uses Expo with TypeScript, as described in section 7 of the rules.
+The new app is for tablets: Android first, then iPad. It uses Expo with TypeScript, as described in section 7 of the rules.
 
 ## How we work
 
 1. Update `main`, then create a branch for one small feature, such as `sentence-bar`.
-2. Commit when it works, and try it on a real Android phone.
+2. Commit when it works, and try it on a real Android tablet.
 3. Open a pull request into `main` and ask a teammate to look at it.
 
 Never commit keys, passwords, or the names, photos or messages of people who use the app.
