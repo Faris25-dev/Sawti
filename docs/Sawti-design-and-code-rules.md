@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.8, 27 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.9, 28 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -30,7 +30,7 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 
 **In version 1:** main board, sentence bar, folders, quick phrases, body picture for pain, typing, speech, symbol editing, setup options, profiles, saving on the device.
 
-**Not in version 1:** accounts, cloud sync, payments, analytics, switch or scanning access, other dialects, therapist dashboard, tablet layouts, more than 24 words, ready-made starting boards, saved sets of visible words, sharing a board, printing a board. Do not build these or add packages for them.
+**Not in version 1:** AI that writes or rewrites what the user says, accounts, cloud sync, payments, analytics, switch or scanning access, other dialects, therapist dashboard, tablet layouts, more than 24 words, ready-made starting boards, saved sets of visible words, sharing a board, printing a board. Do not build these or add packages for them.
 
 **Sawti is not** a chatbot, a game, a therapy course or a diagnosis tool.
 
@@ -42,7 +42,7 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 - **H2. Never block, censor or correct a message.** No forced polite words, no limit on repeats, no locking the board as punishment.
 - **H3. It works offline.** The board, built-in words, speech and saved changes all work in airplane mode.
 - **H4. Words never move by themselves.** No sorting by use and no reshuffling after an edit or update. Positions change only when an adult moves a word or changes the board size.
-- **H5. The message belongs to the user.** The app never adds, changes, predicts or sends words on its own. An adult may tap words to show how, but the app never requires the user to copy.
+- **H5. The message belongs to the user.** The app never adds, changes, predicts or sends words on its own. It does not fix grammar or join words into a new sentence. An adult may tap words to show how, but the app never requires the user to copy.
 - **H6. No test to get in.** Never ask for a diagnosis, score or level. There is no "autism mode": set the app up by what a person can see, touch, understand and say.
 - **H7. Speaking is never locked.** The adult lock covers setup and editing only.
 - **H8. Pressing speak never does nothing.** If no sound can play, show the sentence in large text.
@@ -130,7 +130,7 @@ Row 1 is the top. Column 1 is the **right-most**. The listener forms are used by
 | 1 | 4 | `what` | شو | question | | | |
 | 2 | 1 | `want` | بدي | verb | | | |
 | 2 | 2 | `like` | بحب | verb | | | |
-| 2 | 3 | `go` | أروح | verb | | | |
+| 2 | 3 | `go` | أروح | verb | | | `places` |
 | 2 | 4 | `where` | وين | question | | | |
 | 3 | 1 | `eat` | آكل | verb | | | `food` |
 | 3 | 2 | `drink` | أشرب | verb | | | `drinks` |
@@ -181,7 +181,7 @@ Row 1 is the top. The first word in each cell is the right-most square.
 
 ### 4.5 Wording
 
-- **W8.** Write what people in Jordan say: "بدي مي", not "أريد ماء". A Jordanian speaker checks every built-in word and recording.
+- **W8.** Write what people in Jordan say: "بدي مي", not "أريد ماء". Focus on words that differ between formal Arabic and the dialect, such as "أريد" and "بدي". A Jordanian speaker checks every built-in word and recording.
 - **W9.** One meaning is one symbol with one ID. Its wording changes by dialect: مي in Jordan, موية in Saudi Arabia, مية in Egypt.
 - **W10.** Words and positions may still change after testing with users. Keep them in data files, never in components.
 - **W11.** Once a layout is released, a new version never moves words for an existing profile unless the adult accepts it.
@@ -194,13 +194,13 @@ Row 1 is the top. The first word in each cell is the right-most square.
 
 - **B1.** Tapping a word speaks it at once and adds it to the sentence bar.
 - **B2.** A new tap stops the current sound and speaks the new word. Never build a queue of sounds.
-- **B3.** **انطق** speaks the whole sentence and can be pressed again. The sentence stays until the user clears it.
+- **B3.** **انطق** speaks the chosen words exactly as they are, in order, and can be pressed again. The sentence stays until the user clears it.
 - **B4.** The pressed square shows a thick outline while it speaks.
 - **B5.** Typed text speaks the same way as symbols.
 
 ### 5.2 Words that open a page
 
-- **B6.** "آكل", "أشرب" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark.
+- **B6.** "آكل", "أشرب", "أروح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener
@@ -252,7 +252,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Profiles | One board per user. Copy a profile as a start. | One profile |
 | Folders | Any number: add, rename, reorder, hide, choose a picture | The pages in 4.4 |
 | Words | Add, edit, hide, move | The words in 4.2 and 4.4 |
-| Page a word opens | Any page, or none | `eat`, `drink`, `hurts` |
+| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `hurts` |
 | Board size | 2, 4, 6, 12, 16, 24 | 24 |
 | Orientation | Upright, sideways | Upright |
 | Urgent row | Shown, hidden | Shown |
@@ -492,7 +492,9 @@ A build is ready for a tester when all of these pass on a real phone.
 - [ ] In airplane mode, open the app, build "بدي مي" and hear it.
 - [ ] A Jordanian speaker approved every built-in word and recording.
 - [ ] Tapping quickly 20 times does not crash, freeze or build a queue of sounds.
-- [ ] "آكل" speaks in full, then opens food. "أشرب" opens drinks.
+- [ ] "آكل" speaks in full, then opens food. "أشرب" opens drinks. "أروح" opens places.
+- [ ] With page opening turned off for "أروح", it speaks and the main board stays open.
+- [ ] "أنا، بدي، أروح، البيت" is spoken exactly as chosen, with no word added or changed.
 - [ ] "بوجعني" speaks, then opens the body picture, and "إيدي بتوجعني" is said correctly.
 - [ ] A quick phrase speaks with one tap.
 - [ ] Switching the listener changes "ساعدني" to "ساعديني" in text and voice, and nothing moves.
