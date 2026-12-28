@@ -64,7 +64,7 @@ Right to left. From top to bottom:
 
 - **D1.** The folder row holds at most 6 buttons. If there are more folders, show the first four, then **المزيد** (more), then typing.
 - **D2.** Every folder page keeps the sentence bar and a **رجوع للوحة** (back to board) button in the same place.
-- **D3.** Every built-in word is at most 2 taps from the main board: folder, then word. Folders under **المزيد** take 3, so the editor tells the adult when a folder will land there.
+- **D3.** Every built-in word that shows on the first screen of its folder is at most 2 taps from the main board: folder, then word. Folders under **المزيد** take 3, so the editor tells the adult when a folder will land there.
 - **D4.** The whole board fits without scrolling on a 360 dp wide phone, with the largest text setting.
 
 ### 3.2 Squares and text
@@ -94,7 +94,7 @@ Right to left. From top to bottom:
 ### 3.4 Motion and sound
 
 - **D13.** No surprise sounds, flashing, autoplay or confetti. Animation is off by default.
-- **D14.** No action needs a swipe, a drag or two fingers.
+- **D14.** No action needs a swipe, a drag or two fingers. The only exception is a folder that an adult sets to scroll (W12).
 
 ---
 
@@ -164,6 +164,8 @@ Row 1 is the top. The first word in each cell is the right-most square.
 | 16 | أنا، إنت، هاد، شو | بدي، بحب، أروح، وين | آكل، أشرب، ساعدني، كمان | لا، حمّام، خلص، بوجعني |
 
 - **W7.** A main-board word that does not fit a smaller size is added at the end of a folder, so it is never lost: `person` words in `people`, `verb` words in `verbs`, `describe` words and "ما" in `feelings`, `question` words and "آه" in `phrases`.
+- **W12.** A folder page can hold more words than the board size shows. By default it shows only the basic words: the first ones in the folder's list that fit on one screen. The adult area lists the rest as not shown. For each profile, an adult can choose which words show, or let the user reach the rest with a **التالي** (next) button or by scrolling. With **التالي**, a **السابق** (previous) button goes back, and both stay in the same place. Words keep their places on every screen.
+- **W13.** Sizes 2, 4 and 6 are for users who need very large squares. The size list shows 12, 16 and 24 first, then 2, 4 and 6 under **مربعات كبيرة** (large squares).
 
 ### 4.4 Folder pages, starting words
 
@@ -256,6 +258,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Board size | 2, 4, 6, 12, 16, 24 | 24 |
 | Orientation | Upright, sideways | Upright |
 | Urgent row | Shown, hidden | Shown |
+| Folder with more words than fit | Basic words only, **التالي** button, scroll | Basic words only |
 | After choosing a word | Stay in the folder, return to the board | Stay |
 | Speak on | Every tap, only **انطق** | Every tap |
 | Touch | On touch, after a hold, on release. Ignore double taps. | On touch |
@@ -384,6 +387,7 @@ type ProfileSettings = {
   gridSize: GridSize;
   orientation: Orientation;
   urgentRow: boolean;
+  folderOverflow: 'basic' | 'next' | 'scroll';
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
   touch: 'press' | 'hold' | 'release';
@@ -485,7 +489,6 @@ Do not choose an answer to these in code. Ask before building the part they affe
 
 1. How "بوجعني" covers pain in a private area, in plain and respectful words.
 2. Which look, child or adult, a new profile starts with.
-3. How a folder page shows more words than fit on one screen at the chosen board size.
 
 ---
 
@@ -509,7 +512,8 @@ A build is ready for a tester when all of these pass on a real phone.
 
 - [ ] أنا is on the right of the first row, on Android and on the web.
 - [ ] All six sizes open on a 360 dp phone with the largest text, without scrolling, and with the four urgent words on screen.
-- [ ] Every touch area is at least 48 dp, and every built-in word is within 2 taps.
+- [ ] Every touch area is at least 48 dp, and every word on the first screen of a folder is within 2 taps.
+- [ ] At size 4, the food folder shows 4 basic words. With **التالي** turned on, the other 5 can be reached and every word keeps its place.
 - [ ] Going from 24 to 4 and back to 24 puts every word back in its place.
 - [ ] Turning the phone does not rearrange the board.
 
