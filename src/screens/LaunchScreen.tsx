@@ -2,14 +2,25 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { launchCopy } from '../strings/ar';
 import { colors, dimensions } from '../theme/tokens';
 
-export function LaunchScreen() {
+export function LaunchScreen({
+  storageStatus,
+}: {
+  storageStatus: 'loading' | 'ready' | 'failed';
+}) {
+  const storageMessage =
+    storageStatus === 'ready'
+      ? launchCopy.storageReady
+      : storageStatus === 'failed'
+        ? launchCopy.storageFailed
+        : launchCopy.storageLoading;
+
   return (
     <View style={styles.page}>
       <View style={styles.content}>
         <View accessible={false} style={styles.accent} />
         <Text style={styles.title}>{launchCopy.title}</Text>
         <Text style={styles.tagline}>{launchCopy.tagline}</Text>
-        <Text style={styles.status}>{launchCopy.status}</Text>
+        <Text style={styles.status}>{storageMessage}</Text>
       </View>
     </View>
   );
