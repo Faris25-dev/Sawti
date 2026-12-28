@@ -2,8 +2,29 @@ import type { GridSize } from '../data/boardSizes.ts';
 
 export type Dialect = 'jo' | 'sa' | 'eg';
 export type Orientation = 'upright' | 'sideways';
+export type WordType =
+  | 'person'
+  | 'verb'
+  | 'describe'
+  | 'thing'
+  | 'question'
+  | 'refuse'
+  | 'social';
 export type Speaker = 'masculine' | 'feminine';
 export type Listener = 'man' | 'woman' | 'group';
+
+export type Form = {
+  text: string;
+  spoken?: string;
+  audio?: string;
+};
+
+export type Wording = {
+  agreesWith: 'none' | 'speaker' | 'listener';
+  base: Form;
+  feminine?: Form;
+  plural?: Form;
+};
 
 export type Profile = {
   id: string;

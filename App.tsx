@@ -1,14 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Platform, StatusBar, StyleSheet, View } from 'react-native';
-import { LaunchScreen } from './src/screens/LaunchScreen';
+import { BoardScreen } from './src/screens/BoardScreen';
 import { getLocalDatabase } from './src/storage/database';
 import { colors } from './src/theme/tokens';
 
 export default function App() {
-  const [storageStatus, setStorageStatus] = useState<
-    'loading' | 'ready' | 'failed'
-  >('loading');
-
   useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       document.documentElement.lang = 'ar';
@@ -17,24 +13,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    let isMounted = true;
-    void getLocalDatabase().then(
-      () => {
-        if (isMounted) setStorageStatus('ready');
-      },
-      () => {
-        if (isMounted) setStorageStatus('failed');
-      },
-    );
-    return () => {
-      isMounted = false;
-    };
+    void getLocalDatabase().catch((error: unknown) => {
+      console.error('Local storage could not be initialized.', error);
+    });
   }, []);
 
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
-      <LaunchScreen storageStatus={storageStatus} />
+      <BoardScreen />
     </View>
   );
 }
