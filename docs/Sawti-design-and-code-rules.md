@@ -28,7 +28,7 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 - **Who version 1 is for:** people of any age who are building language with symbols and can touch a screen. It has quick phrases and photos for adults who lost speech, such as after a stroke, but not a full setup for them.
 - **People:** the **user** communicates with the board. The **adult** (a parent or specialist) sets it up.
 
-**In version 1:** main board, sentence bar, folders, quick phrases, body picture for pain, typing, speech, symbol editing, setup options, profiles, saving on the device.
+**In version 1:** main board, sentence bar, folders, quick phrases, body picture for pain, typing, speech, symbol editing, setup options, profiles, saving on the device, backup to a folder on the same device.
 
 **Not in version 1:** AI that writes or rewrites what the user says, accounts, cloud sync, payments, analytics, switch or scanning access, other dialects, therapist dashboard, tablet layouts, more than 24 words, ready-made starting boards, saved sets of visible words, sharing a board, printing a board. Do not build these or add packages for them.
 
@@ -263,6 +263,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Square colour | Border, full colour | Border |
 | Look | Child, adult | See section 9 |
 | Sound | Volume, speed | Normal |
+| Backup on this device | Off, or a folder the adult chooses | Off |
 
 - **S1.** The app works well with no setup. Options are one short list with plain Arabic names.
 - **S2.** An adult can change a word's text, picture, voice and position. The user's own photo can replace any picture.
@@ -272,6 +273,8 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 - **S6.** Every change saves at once. Before a change of board size, save the old board and offer **رجّع اللوحة السابقة** (restore the previous board).
 - **S7.** **Show all** reveals hidden words for a moment, so an adult can point to them. Then they hide again.
 - **S8.** No option can remove **انطق**, make a touch area smaller than 48 dp, or mute the app without a visible sign.
+- **S9.** **Backup on this device** keeps a copy that stays after the app is deleted. The adult chooses a folder once, such as one inside Documents. After that, the app updates the copy after every change. After the first edit, remind the adult once if backup is off.
+- **S10.** On first open, offer **ابدأ من جديد** (start new) and **رجّع نسخة محفوظة** (restore a backup). Restoring is also in the adult area. The adult chooses the folder, sees the profile names and the backup date, then confirms. Restoring never replaces an existing profile without asking.
 
 ---
 
@@ -407,6 +410,8 @@ type ProfileSettings = {
 - **C8.** If a dialect wording is missing, show the Jordanian one and mark it in edit mode. If a feminine or plural form is missing, use `base`.
 - **C9.** Every database change has a version and a migration, tested with old data.
 - **C10.** Copy chosen photos into the app's own storage.
+- **C29.** The backup holds everything needed to restore: profiles, settings, layouts, added words, photos and recordings, with a format version. Write the new copy fully before removing the old one. If a backup fails, tell the adult and keep the app working. Use `Directory.pickDirectoryAsync` from `expo-file-system`. It does not work on the web, so hide backup there.
+- **C30.** Set `android.allowBackup` to `false` in the app config. Otherwise Android copies the app's data to the adult's Google account.
 
 **Arabic and right to left**
 
@@ -461,6 +466,7 @@ type ProfileSettings = {
 - **P10.** Never copy symbols, word files or layouts from other apps, and never take pictures from Google search.
 - **P11.** List the source and licence of every picture, font and recording in `CREDITS.md`.
 - **P12.** Before testing, get the user's or guardian's agreement. Stop when the user wants to stop. No filming faces or publishing names without written permission.
+- **P13.** Before the first backup, tell the adult that the folder holds names, photos and recordings, and that anyone who can use the device can open it.
 
 | Symbol set | Use it? |
 |---|---|
@@ -513,6 +519,7 @@ A build is ready for a tester when all of these pass on a real phone.
 - [ ] Add two folders, rename one and hide one: other profiles did not change.
 - [ ] With 8 folders, المزيد appears, and every button is still at least 48 dp.
 - [ ] The adult lock stops editing but never stops speaking.
+- [ ] Choose a backup folder, edit a word and add a photo, delete the app and install it again: restoring brings back every profile, word, photo, recording and position.
 
 **Access and privacy**
 
