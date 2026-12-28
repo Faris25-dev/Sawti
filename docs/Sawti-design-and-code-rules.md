@@ -1,5 +1,7 @@
 # Sawti (صوتي): design, user-needs and code rules
 
+> **Superseded:** This version 0.3 draft is not current guidance. Use [Sawti-design-and-code-rules-v0.8.pdf](Sawti-design-and-code-rules-v0.8.pdf), agreed on 27 December 2026.
+
 Version 0.3, 25 December 2026. Draft for the team. **No speech therapist has reviewed it yet.**
 
 Use this file when building Sawti, and give it to your coding assistant at the start of each session. If a rule and a feature idea conflict, follow the rule or change it here first.

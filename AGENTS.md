@@ -1,6 +1,6 @@
 # Rules for coding assistants
 
-1. Read `docs/Sawti-design-and-code-rules.md` before writing any code. List any rule your change would break before you start.
+1. Read `docs/Sawti-design-and-code-rules-v0.8.pdf` before writing code. It supersedes the older `docs/Sawti-design-and-code-rules.md`. List any rule your change would break before you start.
 2. Expo changes between versions. Once `package.json` exists, check its Expo SDK version and read the docs for that exact version at https://docs.expo.dev/versions/ before writing Expo code.
 3. Build one small feature at a time, on its own branch.
 4. Do not redesign other screens, add packages or move words on the board without asking.

@@ -6,17 +6,18 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 
 ## Where things stand
 
-We are starting the app from scratch, so there is no app code here yet. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
+The Expo SDK 58 app shell is set up for Android and web. The communication board and speech features have not been built yet. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
 
 ## What is in this repo
 
 | Path | What it is |
 |---|---|
-| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Screen design, user needs, first words, privacy and code rules. Read this first. It is a draft that no speech therapist has reviewed yet. |
+| [docs/Sawti-design-and-code-rules-v0.8.pdf](docs/Sawti-design-and-code-rules-v0.8.pdf) | Current agreed screen, word, privacy and code rules. Read this first. |
+| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Older draft, superseded by the PDF above. |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants. |
 | `Faris` branch | The old prototype, kept only as a reference. Do not merge it. |
 
-The new app will be a mobile app. Expo with TypeScript is the proposed setup, described in section 7 of the rules.
+The app uses Expo with strict TypeScript. To start the web preview, run `pnpm install` once, then `pnpm web`. The Replit **Start application** workflow runs the web preview on port 5000. Use `pnpm start` to open the Expo development server for Android testing.
 
 ## How we work
 
