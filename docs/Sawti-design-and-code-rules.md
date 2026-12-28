@@ -65,7 +65,7 @@ Right to left. From top to bottom:
 - **D1.** The folder row holds at most 6 buttons. If there are more folders, show the first four, then **المزيد** (more), then typing.
 - **D2.** Every folder page keeps the sentence bar and a **رجوع للوحة** (back to board) button in the same place.
 - **D3.** Every built-in word that shows on the first screen of its folder is at most 2 taps from the main board: folder, then word. Folders under **المزيد** take 3, so the editor tells the adult when a folder will land there.
-- **D4.** The whole board fits without scrolling, with the largest text setting, on a tablet with a short side of 600 dp, in both orientations. Design for this first. A 360 dp wide phone comes after.
+- **D4.** The whole board fits without scrolling, with the largest text setting, on every tablet and iPad size, in both orientations: from a short side of 600 dp (about 7 inches) to 1024 × 1366 dp (13 inches) and larger. Squares, pictures and text grow to fill the screen. Work the size out from the space available, never from a device name or a fixed width. A 360 dp wide phone comes after.
 
 ### 3.2 Squares and text
 
@@ -180,7 +180,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 - **W7.** A main-board word that does not fit a smaller size is added at the end of a folder, so it is never lost: `person` words in `people`, `verb` words in `verbs`, `describe` words and "ما" in `feelings`, `question` words and "آه" in `phrases`.
 - **W12.** A folder page can hold more words than the board size shows. By default it shows only the basic words: the first ones in the folder's list that fit on one screen. The adult area lists the rest as not shown. For each profile, an adult can choose which words show, or let the user reach the rest with a **التالي** (next) button or by scrolling. With **التالي**, a **السابق** (previous) button goes back, and both stay in the same place. Words keep their places on every screen.
 - **W13.** The size list shows 12, 16 and 24 first, then **حجم مخصص** (custom size), then 2, 4 and 6 under **مربعات كبيرة** (large squares).
-- **W14.** For a custom size, the adult chooses the columns and rows, such as 3 × 3 or 7 × 5. The most is 8 × 6 sideways or 6 × 8 upright. Offer only sizes that fit the screen with squares of at least 72 × 72 dp and no scrolling (D4, D5), so a small tablet or a phone offers fewer.
+- **W14.** For a custom size, the adult chooses the columns and rows, such as 3 × 3 or 7 × 5. The most is 8 × 6 sideways or 6 × 8 upright. The ready-made sizes work on every tablet. For custom sizes, offer only those that fit the screen with squares of at least 72 × 72 dp and no scrolling (D4, D5), so a small tablet or a phone offers fewer.
 - **W15.** A custom size starts from the largest ready-made size that fits inside it, lined up with the bottom row. "بوجعني" goes to the bottom left. Empty squares fill with the next words from table 4.2, in order. When all 24 words are used, the other squares stay empty for the adult to fill. The urgent row shows whenever any of the four urgent words is not on the board. If no ready-made size fits, fill from "بدي", then "كمان", then table 4.2.
 - **W16.** In any size, the adult chooses the word in each square, and can add, move, swap, hide or leave a square empty. Each profile has its own grid.
 
@@ -305,6 +305,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 ### 7.1 Setup
 
 - Expo SDK 58, React Native, TypeScript in strict mode, Node 22.13 or newer. Check `node -v` first.
+- Expo SDK 58 runs on iPadOS 16.4 or newer and Android 7 or newer. Set `ios.supportsTablet` to `true`, and do not raise these minimums.
 - Read the Expo docs for the SDK version in `package.json`. Do not upgrade the SDK during the sprint.
 - Allowed packages: `expo-audio`, `expo-speech`, `expo-sqlite`, `expo-image-picker`, `expo-file-system`, `expo-localization`. Ask before adding any other.
 
@@ -533,7 +534,7 @@ A build is ready for a tester when all of these pass on a real Android tablet. R
 **Board**
 
 - [ ] أنا is on the right of the first row, on Android, on iPad and on the web.
-- [ ] All six ready-made sizes, and custom sizes 1 × 1, 3 × 3 and 5 × 4, open on a tablet with a short side of 600 dp, sideways and upright, with the largest text, without scrolling, and with the four urgent words on screen.
+- [ ] All six ready-made sizes, and custom sizes 1 × 1, 3 × 3 and 5 × 4, open at 600 × 960, 744 × 1133, 800 × 1280 and 1024 × 1366 dp, sideways and upright, with the largest text, without scrolling, and with the four urgent words on screen.
 - [ ] Every touch area is at least 48 dp, and every word on the first screen of a folder is within 2 taps.
 - [ ] At size 4, the food folder shows 4 basic words. With **التالي** turned on, the other 5 can be reached and every word keeps its place.
 - [ ] Build a 3 × 3 board, swap two words and leave one square empty. After reopening the app it is the same, and other profiles did not change.
