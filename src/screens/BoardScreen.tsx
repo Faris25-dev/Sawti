@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import {
   chooseWordForm,
   mainBoard,
   wordingForListener,
   type MainBoardSymbol,
 } from '../data/mainBoard';
-import { appendSentenceWord, clearSentence, getMainBoardRows, sentenceText, undoSentenceWord, type SentenceWord } from '../domain/communication';
-import type { Listener } from '../domain/preferences';
+import { appendSentenceWord, clearSentence, defaultOrientationForScreen, getMainBoardRows, sentenceText, undoSentenceWord, type SentenceWord } from '../domain/communication';
+import type { Listener, Orientation } from '../domain/preferences';
 import { boardCopy } from '../strings/ar';
 import { colors, dimensions } from '../theme/tokens';
 import { speak } from '../speech/speech';
@@ -30,11 +30,31 @@ const colorForType: Record<MainBoardSymbol['type'], string> = {
 };
 
 export function BoardScreen() {
+  const { width, height } = useWindowDimensions();
+  const [orientation] = useState<Orientation>(() => defaultOrientationForScreen(width, height));
   const [listener, setListener] = useState<Listener>('man');
   const [sentence, setSentence] = useState<SentenceWord[]>([]);
   const [speechError, setSpeechError] = useState(false);
   const [speakingSymbolId, setSpeakingSymbolId] = useState<string | null>(null);
-  const rows = useMemo(() => getMainBoardRows(mainBoard), []);
+  const rows = useMemo(() => getMainBoardRows(mainBoard, orientation), [orientation]);
+  const isTablet = Math.min(width, height) >= 600;
+  const columns = rows[0]?.length ?? 4;
+  const topInset = Platform.OS === 'web' ? dimensions.webTopInset : dimensions.nativeTopInset;
+  const bottomInset = Platform.OS === 'web' ? dimensions.webBottomInset : dimensions.nativeBottomInset;
+  const controlsHeight = isTablet ? dimensions.tabletControlsHeight : dimensions.phoneControlsHeight;
+  const boardHeight = Math.max(
+    dimensions.tileMinWidth * rows.length + dimensions.boardGap * (rows.length - 1),
+    height - topInset - bottomInset - dimensions.composerMinHeight - controlsHeight -
+      dimensions.screenGap * 2 - dimensions.boardGap * (rows.length - 1),
+  );
+  const tileSize = Math.max(
+    dimensions.tileMinWidth,
+    Math.floor(Math.min(
+      (width - dimensions.pageInset * 2 - dimensions.boardGap * (columns - 1)) / columns,
+      boardHeight / rows.length,
+    )),
+  );
+  const boardWidth = tileSize * columns + dimensions.boardGap * (columns - 1);
   const composed = sentenceText(sentence);
 
   const say = (text: string, symbolId?: string) => {
@@ -66,18 +86,20 @@ export function BoardScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.header}>
-        <View style={styles.brandMark}><View style={styles.brandDot} /><View style={styles.brandLine} /></View>
-        <Text style={styles.title}>{boardCopy.title}</Text>
-      </View>
-
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.screenContent}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
       <View style={styles.composer} accessibilityRole="summary">
         <View style={styles.composerTop}>
+          <View style={styles.brandTitle}>
+            <View style={styles.brandMark}><View style={styles.brandDot} /><View style={styles.brandLine} /></View>
+            <Text style={styles.title}>{boardCopy.title}</Text>
+          </View>
           <Text style={styles.composerCaption}>{boardCopy.mainBoard}</Text>
-          {sentence.length > 0 ? (
-            <Text style={styles.wordCount}>{sentence.length}</Text>
-          ) : null}
+          {sentence.length > 0 ? <Text style={styles.wordCount}>{sentence.length}</Text> : null}
         </View>
         <ScrollView
           horizontal
@@ -95,6 +117,7 @@ export function BoardScreen() {
         {speechError ? <Text style={styles.error}>{boardCopy.speechUnavailable}</Text> : null}
       </View>
 
+      <View style={[styles.controlStrip, !isTablet && styles.phoneControlStrip]}>
       <View style={styles.actions}>
         <Pressable
           onPress={() => composed && say(composed)}
@@ -152,8 +175,18 @@ export function BoardScreen() {
           })}
         </View>
       </View>
+      </View>
 
-      <View style={styles.board} accessibilityLabel={boardCopy.mainBoard}>
+      <View
+        style={[
+          styles.board,
+          {
+            width: boardWidth,
+            minHeight: tileSize * rows.length + dimensions.boardGap * (rows.length - 1),
+          },
+        ]}
+        accessibilityLabel={boardCopy.mainBoard}
+      >
         {rows.map((row, rowIndex) => (
           <View key={rowIndex} style={styles.row}>
             {row.map((symbol) => (
@@ -164,6 +197,7 @@ export function BoardScreen() {
                 accessibilityLabel={wordingForListener(symbol, listener)}
                 style={({ pressed }) => [
                   styles.tile,
+                  { width: tileSize, height: tileSize },
                   { borderColor: colorForType[symbol.type] },
                   symbol.urgent && styles.urgentTile,
                   speakingSymbolId === symbol.id && styles.speakingTile,
@@ -171,7 +205,7 @@ export function BoardScreen() {
                 ]}
               >
                 <BoardSymbolMark symbol={symbol} color={colorForType[symbol.type]} />
-                <Text numberOfLines={2} style={styles.tileText}>
+                <Text style={styles.tileText}>
                   {wordingForListener(symbol, listener)}
                 </Text>
               </Pressable>
@@ -180,19 +214,27 @@ export function BoardScreen() {
         ))}
       </View>
 
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.page, paddingHorizontal: dimensions.pageInset, paddingTop: Platform.OS === 'web' ? dimensions.screenTopInset : dimensions.nativeTopInset, paddingBottom: dimensions.screenBottomInset, gap: dimensions.screenGap },
-  header: { height: dimensions.headerHeight, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: dimensions.listenerGap },
+  screen: { flex: 1, backgroundColor: colors.page },
+  screenContent: {
+    flexGrow: 1,
+    alignItems: 'stretch',
+    paddingHorizontal: dimensions.pageInset,
+    paddingTop: Platform.OS === 'web' ? dimensions.webTopInset : dimensions.nativeTopInset,
+    paddingBottom: Platform.OS === 'web' ? dimensions.webBottomInset : dimensions.nativeBottomInset,
+    gap: dimensions.screenGap,
+  },
   title: { color: colors.heading, fontSize: dimensions.titleSize, fontWeight: '800', letterSpacing: dimensions.titleLetterSpacing },
+  brandTitle: { flexDirection: 'row', alignItems: 'center', gap: dimensions.brandMarkGap * 2 },
   brandMark: { width: dimensions.brandMarkSize, height: dimensions.brandMarkSize, borderRadius: dimensions.tileRadius, backgroundColor: colors.active, alignItems: 'center', justifyContent: 'center', gap: dimensions.brandMarkGap },
   brandDot: { width: dimensions.brandDotSize, height: dimensions.brandDotSize, borderRadius: dimensions.brandDotSize, backgroundColor: colors.surface },
   brandLine: { width: dimensions.brandLineWidth, height: dimensions.brandLineHeight, borderRadius: dimensions.brandLineHeight, backgroundColor: colors.surface },
-  composer: { minHeight: dimensions.composerMinHeight, borderRadius: dimensions.composerRadius, paddingHorizontal: dimensions.composerHorizontalPadding, paddingVertical: dimensions.composerVerticalPadding, backgroundColor: colors.surface, borderWidth: dimensions.hairlineWidth, borderColor: colors.border, justifyContent: 'space-between' },
-  composerTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  composer: { minHeight: dimensions.composerMinHeight, borderRadius: dimensions.composerRadius, paddingHorizontal: dimensions.composerHorizontalPadding, paddingVertical: dimensions.composerVerticalPadding, backgroundColor: colors.surface, borderWidth: dimensions.hairlineWidth, borderColor: colors.border, justifyContent: 'space-between', gap: dimensions.composerInnerGap },
+  composerTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: dimensions.listenerOptionsGap },
   composerCaption: { fontSize: dimensions.tinyTextSize, fontWeight: '700', color: colors.body },
   wordCount: { fontSize: dimensions.tinyTextSize, fontWeight: '700', color: colors.active, backgroundColor: colors.activeSoft, overflow: 'hidden', borderRadius: dimensions.wordCountRadius, paddingHorizontal: dimensions.wordCountPaddingHorizontal, paddingVertical: dimensions.wordCountPaddingVertical },
   sentenceScroll: { flexGrow: 1, justifyContent: 'center' },
@@ -200,26 +242,28 @@ const styles = StyleSheet.create({
   emptySentence: { fontSize: dimensions.sentenceEmptyTextSize, color: colors.body, textAlign: 'auto', writingDirection: 'rtl' },
   voiceNote: { fontSize: dimensions.tinyTextSize, color: colors.body, textAlign: 'auto', writingDirection: 'rtl' },
   error: { fontSize: dimensions.tinyTextSize, color: colors.refuse, textAlign: 'auto', writingDirection: 'rtl' },
-  listenerArea: { minHeight: dimensions.listenerAreaMinHeight, flexDirection: 'row', alignItems: 'center', gap: dimensions.listenerGap },
-  listenerLabel: { fontSize: dimensions.smallTextSize, color: colors.body, fontWeight: '700' },
+  controlStrip: { minHeight: dimensions.tabletControlsHeight, flexDirection: 'row', alignItems: 'center', gap: dimensions.actionGap },
+  phoneControlStrip: { minHeight: dimensions.phoneControlsHeight, flexDirection: 'column', alignItems: 'stretch', justifyContent: 'center' },
+  listenerArea: { flex: dimensions.listenerAreaFlex, minHeight: dimensions.listenerAreaMinHeight, flexDirection: 'row', alignItems: 'center', gap: dimensions.listenerGap },
+  listenerLabel: { fontSize: dimensions.controlLabelSize, color: colors.body, fontWeight: '700' },
   listenerOptions: { flex: 1, flexDirection: 'row', gap: dimensions.listenerOptionsGap },
-  listenerButton: { flex: dimensions.fill, minHeight: dimensions.listenerButtonMinHeight, borderRadius: dimensions.listenerButtonRadius, borderWidth: dimensions.hairlineWidth, borderColor: colors.border, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: dimensions.listenerOptionsGap, paddingHorizontal: dimensions.tileHorizontalPadding },
+  listenerButton: { flex: dimensions.fill, minWidth: dimensions.listenerButtonMinWidth, minHeight: dimensions.listenerButtonMinHeight, borderRadius: dimensions.listenerButtonRadius, borderWidth: dimensions.hairlineWidth, borderColor: colors.border, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: dimensions.listenerOptionsGap, paddingHorizontal: dimensions.tileHorizontalPadding },
   listenerSelected: { backgroundColor: colors.activeSoft, borderColor: colors.active, borderWidth: dimensions.selectedBorderWidth },
   listenerIndicator: { width: dimensions.listenerIndicatorSize, height: dimensions.listenerIndicatorSize, borderRadius: dimensions.listenerIndicatorSize, borderWidth: dimensions.controlBorderWidth, borderColor: colors.body },
   listenerIndicatorOn: { backgroundColor: colors.active, borderColor: colors.active },
   listenerText: { fontSize: dimensions.controlLabelSize, fontWeight: '600', color: colors.body },
   listenerTextOn: { color: colors.active, fontWeight: '800' },
-  board: { flex: dimensions.fill, minHeight: dimensions.zero, gap: dimensions.boardGap },
-  row: { flex: dimensions.fill, flexDirection: 'row', gap: dimensions.boardGap },
-  tile: { flex: dimensions.fill, minWidth: dimensions.tileMinWidth, minHeight: dimensions.touchTarget, backgroundColor: colors.surface, borderWidth: dimensions.tileBorderWidth, borderRadius: dimensions.tileRadius, alignItems: 'center', justifyContent: 'center', gap: dimensions.markGap, paddingHorizontal: dimensions.tileHorizontalPadding, paddingVertical: dimensions.tileVerticalPadding },
+  board: { flexGrow: dimensions.fill, alignSelf: 'center', justifyContent: 'center', gap: dimensions.boardGap },
+  row: { flexDirection: 'row', gap: dimensions.boardGap },
+  tile: { minWidth: dimensions.tileMinWidth, minHeight: dimensions.tileMinWidth, backgroundColor: colors.surface, borderWidth: dimensions.tileBorderWidth, borderRadius: dimensions.tileRadius, alignItems: 'center', justifyContent: 'center', gap: dimensions.markGap, paddingHorizontal: dimensions.tileHorizontalPadding, paddingVertical: dimensions.tileVerticalPadding },
   urgentTile: { backgroundColor: colors.urgentSurface, borderWidth: dimensions.urgentTileBorderWidth },
   tilePressed: { transform: [{ scale: dimensions.pressedScale }], backgroundColor: colors.activeSoft },
   speakingTile: { borderColor: colors.active, borderWidth: dimensions.tileActionBorderWidth },
   tileText: { color: colors.heading, fontSize: dimensions.tileLabelSize, lineHeight: dimensions.tileTextLineHeight, fontWeight: '700', textAlign: 'center', width: '100%' },
-  actions: { height: dimensions.actionsHeight, flexDirection: 'row', gap: dimensions.actionGap },
+  actions: { flex: dimensions.actionsFlex, minHeight: dimensions.actionsHeight, flexDirection: 'row', gap: dimensions.actionGap },
   speakButton: { flex: dimensions.speakButtonFlex, flexDirection: 'row', gap: dimensions.actionGap, alignItems: 'center', justifyContent: 'center', borderRadius: dimensions.buttonRadius, backgroundColor: colors.active },
   speakText: { color: colors.surface, fontSize: dimensions.speakTextSize, fontWeight: '800' },
-  secondaryButton: { flex: dimensions.secondaryButtonFlex, minHeight: dimensions.touchTarget, flexDirection: 'row', gap: dimensions.listenerOptionsGap, alignItems: 'center', justifyContent: 'center', borderRadius: dimensions.buttonRadius, borderWidth: dimensions.hairlineWidth, borderColor: colors.border, backgroundColor: colors.surface },
+  secondaryButton: { flex: dimensions.secondaryButtonFlex, minWidth: dimensions.actionButtonMinWidth, minHeight: dimensions.touchTarget, flexDirection: 'row', gap: dimensions.listenerOptionsGap, alignItems: 'center', justifyContent: 'center', borderRadius: dimensions.buttonRadius, borderWidth: dimensions.hairlineWidth, borderColor: colors.border, backgroundColor: colors.surface },
   secondaryText: { color: colors.body, fontSize: dimensions.secondaryTextSize, fontWeight: '700' },
   disabledButton: { opacity: dimensions.disabledOpacity },
   actionPressed: { transform: [{ scale: dimensions.actionPressedScale }] },

@@ -1,6 +1,7 @@
-import type { Listener } from './preferences.ts';
+import type { Listener, Orientation } from './preferences.ts';
 import {
   mainBoard,
+  sidewaysMainBoardRows,
   wordingForListener,
   type MainBoardSymbol,
 } from '../data/mainBoard.ts';
@@ -36,9 +37,30 @@ export function sentenceText(sentence: readonly SentenceWord[]): string {
   return sentence.map((word) => word.text).join(' ');
 }
 
+export function defaultOrientationForScreen(
+  width: number,
+  height: number,
+): Orientation {
+  return Math.min(width, height) >= 600 ? 'sideways' : 'upright';
+}
+
 export function getMainBoardRows(
   symbols: readonly MainBoardSymbol[] = mainBoard,
+  orientation: Orientation = 'upright',
 ): MainBoardSymbol[][] {
+  if (orientation === 'sideways') {
+    const symbolsById = new Map(symbols.map((symbol) => [symbol.id, symbol]));
+    return sidewaysMainBoardRows.map((row) =>
+      row.map((symbolId) => {
+        const symbol = symbolsById.get(symbolId);
+        if (!symbol) {
+          throw new Error(`Missing sideways board symbol: ${symbolId}.`);
+        }
+        return symbol;
+      }),
+    );
+  }
+
   const rows: MainBoardSymbol[][] = Array.from(
     { length: boardSizes[24].rows },
     () => [],

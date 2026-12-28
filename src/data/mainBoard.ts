@@ -95,6 +95,13 @@ export const mainBoard: readonly MainBoardSymbol[] = [
   }),
 ];
 
+export const sidewaysMainBoardRows = [
+  ['i', 'you', 'this', 'what', 'where', 'more'],
+  ['want', 'like', 'go', 'eat', 'drink', 'play'],
+  ['do', 'look', 'open', 'come', 'help', 'wait'],
+  ['no', 'not', 'stop', 'toilet', 'yes', 'hurts'],
+] as const;
+
 export const urgentSymbols = ['hurts', 'stop', 'toilet', 'no'] as const;
 
 export function chooseWordForm(

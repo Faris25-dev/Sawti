@@ -8,6 +8,7 @@ import {
 import {
   appendSentenceWord,
   clearSentence,
+  defaultOrientationForScreen,
   findMainBoardSymbol,
   getMainBoardRows,
   sentenceText,
@@ -49,6 +50,24 @@ test('all four urgent words stay on the main board in their approved cells', () 
       ['hurts', 6, 4],
     ],
   );
+});
+
+test('tablet layouts use the approved sideways order while phones remain upright', () => {
+  assert.deepEqual(
+    getMainBoardRows(mainBoard, 'sideways').map((row) =>
+      row.map((symbol) => symbol.id),
+    ),
+    [
+      ['i', 'you', 'this', 'what', 'where', 'more'],
+      ['want', 'like', 'go', 'eat', 'drink', 'play'],
+      ['do', 'look', 'open', 'come', 'help', 'wait'],
+      ['no', 'not', 'stop', 'toilet', 'yes', 'hurts'],
+    ],
+  );
+  assert.equal(defaultOrientationForScreen(600, 960), 'sideways');
+  assert.equal(defaultOrientationForScreen(1024, 768), 'sideways');
+  assert.equal(defaultOrientationForScreen(390, 844), 'upright');
+  assert.equal(defaultOrientationForScreen(844, 390), 'upright');
 });
 
 test('built-in Arabic wording and listener variants match the approved forms', () => {

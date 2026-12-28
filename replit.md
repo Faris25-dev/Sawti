@@ -3,10 +3,11 @@
 ## Current setup
 
 - Expo SDK 58 with React Native and strict TypeScript.
-- Android-first app with a static web export from the same code.
+- Tablet-first app with a web export from the same code; iPad and Android tablets are supported.
+- Android 7.0+ and iOS/iPadOS 16.4+ are the minimum supported versions.
 - Node.js 22.13 or newer and pnpm 10.34.7.
 - Arabic interface direction is configured right-to-left.
-- The current screen is only a startup shell; the communication board and speech features are not implemented yet.
+- The 24-word board and speech are implemented. Custom grid sizes and on-device backup/restore are not included in the current tablet redesign.
 
 ## Run
 
@@ -18,4 +19,4 @@ Build a single-page web export with `pnpm exec expo export --platform web`.
 
 ## Product rules
 
-Read `docs/Sawti-design-and-code-rules-v0.8.pdf` before changing app code. The Markdown file with version 0.3 is an older draft and is superseded.
+Read `docs/Sawti-design-and-code-rules-v0.9.pdf` before changing app code. The v0.8 PDF and version 0.3 Markdown file are older drafts and are superseded.
