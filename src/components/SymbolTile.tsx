@@ -45,7 +45,7 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
     >
       {showPicture ? (
         <View style={styles.picture}>
-          <WordPicture image={word.image} id={word.symbolId} type={word.type} />
+          <WordPicture image={word.image} id={word.symbolId} />
         </View>
       ) : null}
       {showWord ? (

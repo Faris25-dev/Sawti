@@ -85,7 +85,7 @@ export function FolderButton({ page, layout, fullColour, onPress }: ButtonProps)
           >
             {hasPicture(page.image, pictureId) ? (
               <View style={styles.picture}>
-                <WordPicture image={page.image} id={pictureId} type={type ?? 'thing'} />
+                <WordPicture image={page.image} id={pictureId} />
               </View>
             ) : null}
             <Text style={[styles.text, { fontSize: layout.folderText }]}>{page.title}</Text>

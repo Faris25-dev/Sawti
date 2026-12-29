@@ -123,7 +123,6 @@ function Words({
               <WordPicture
                 image={word.image}
                 id={word.symbolId}
-                type={word.type}
                 size={layout.sentencePicture}
               />
             ) : null}
@@ -150,7 +149,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'center',
+    // Words with and without a picture share one line.
+    alignItems: 'flex-end',
     alignContent: 'center',
     columnGap: dimensions.gap * 2,
     paddingHorizontal: dimensions.gap * 2,

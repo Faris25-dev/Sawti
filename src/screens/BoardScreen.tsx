@@ -11,6 +11,7 @@ import type { BoardSquare, BoardWord } from '../domain/view';
 import { speak, type SpeechRequest } from '../speech/speech';
 import { sawti, useSawti } from '../storage/sawti';
 import { boardCopy } from '../strings/ar';
+import { previewFrameSpace } from '../theme/previewFrame';
 import { colors, dimensions, phoneLayout, tabletLayout } from '../theme/tokens';
 import { PageScreen } from './PageScreen';
 import { addPhrases } from './phrasesPage';
@@ -211,7 +212,7 @@ function Board() {
   );
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
       <ScrollView
         style={styles.screen}
         contentContainerStyle={[styles.content, { padding: layout.padding }]}
