@@ -1,173 +1,259 @@
-import { useMemo, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  chooseWordForm,
-  mainBoard,
-  wordingForListener,
-  type MainBoardSymbol,
-} from '../data/mainBoard';
-import { appendSentenceWord, clearSentence, defaultOrientationForScreen, getMainBoardRows, sentenceText, undoSentenceWord, type SentenceWord } from '../domain/communication';
-import type { Listener, Orientation } from '../domain/preferences';
-import { boardCopy } from '../strings/ar';
-import { colors, dimensions } from '../theme/tokens';
-import { speak } from '../speech/speech';
+import { useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { FolderRow } from '../components/FolderRow';
+import { LargeSentence } from '../components/LargeSentence';
 import { ListenerSwitch } from '../components/ListenerSwitch';
 import { SentenceBar } from '../components/SentenceBar';
-import { SymbolTile } from '../components/SymbolTile';
+import type { TileSquare, TileWord } from '../components/tileWord';
+import { WordGrid } from '../components/WordGrid';
+import type { BoardSquare, BoardWord } from '../domain/view';
+import { speak, type SpeechRequest } from '../speech/speech';
+import { sawti, useSawti } from '../storage/sawti';
+import { boardCopy } from '../strings/ar';
+import { colors, dimensions, phoneLayout, tabletLayout } from '../theme/tokens';
+import { PageScreen } from './PageScreen';
+import { addPhrases } from './phrasesPage';
 
-const colorForType: Record<MainBoardSymbol['type'], string> = {
-  person: colors.person,
-  verb: colors.verb,
-  describe: colors.describe,
-  thing: colors.thing,
-  question: colors.question,
-  refuse: colors.refuse,
-  social: colors.social,
-};
+const phrasesPageId = 'phrases';
+/** Time to see the pressed square before its page opens (B4, B6). */
+const pageDelay = 700;
+const doubleTapTime = 400;
+
+type Place = { name: 'board' } | { name: 'page'; pageId: string };
+
+const boardView: Place = { name: 'board' };
 
 export function BoardScreen() {
   return (
     <SafeAreaProvider>
-      <BoardScreenContent />
+      <SafeAreaView style={styles.screen}>
+        <Board />
+      </SafeAreaView>
     </SafeAreaProvider>
   );
 }
 
-function BoardScreenContent() {
-  const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const [safeWidth, setSafeWidth] = useState(width);
-  const [orientation] = useState<Orientation>(() => defaultOrientationForScreen(width, height));
-  const [listener, setListener] = useState<Listener>('man');
-  const [sentence, setSentence] = useState<SentenceWord[]>([]);
-  const [speechError, setSpeechError] = useState(false);
-  const [speakingSymbolId, setSpeakingSymbolId] = useState<string | null>(null);
-  const latestSpeechRequest = useRef<object | null>(null);
-  const rows = useMemo(() => getMainBoardRows(mainBoard, orientation), [orientation]);
-  const isTablet = Math.min(safeWidth, height) >= dimensions.tabletShortSideMin;
-  const columns = rows[0]?.length ?? dimensions.defaultBoardColumns;
-  const minimumTopInset = Platform.OS === 'web' ? dimensions.webTopInset : dimensions.nativeTopInset;
-  const minimumBottomInset = Platform.OS === 'web' ? dimensions.webBottomInset : dimensions.nativeBottomInset;
-  const topInset = Math.max(minimumTopInset, insets.top);
-  const bottomInset = Math.max(minimumBottomInset, insets.bottom);
-  const additionalTopPadding = Math.max(dimensions.zero, minimumTopInset - insets.top);
-  const additionalBottomPadding = Math.max(dimensions.zero, minimumBottomInset - insets.bottom);
-  const controlsHeight = isTablet ? dimensions.tabletControlsHeight : dimensions.phoneControlsHeight;
-  const boardHeight = Math.max(
-    dimensions.tileMinWidth * rows.length + dimensions.boardGap * (rows.length - 1),
-    height - topInset - bottomInset - dimensions.composerMinHeight - controlsHeight -
-      dimensions.screenGap * dimensions.dimensionPairCount - dimensions.boardGap * (rows.length - 1),
-  );
-  const tileSize = Math.max(
-    dimensions.tileMinWidth,
-    Math.floor(Math.min(
-      (safeWidth - dimensions.pageInset * dimensions.dimensionPairCount - dimensions.boardGap * (columns - 1)) / columns,
-      boardHeight / rows.length,
-    )),
-  );
-  const boardWidth = tileSize * columns + dimensions.boardGap * (columns - 1);
-  const composed = sentenceText(sentence);
+function Board() {
+  const { board, settings, profile, quickPhrases, onlineVoiceAllowed } = useSawti();
+  const window = useWindowDimensions();
+  const [space, setSpace] = useState({ width: window.width, height: window.height });
+  const layout =
+    Math.min(space.width, space.height) >= dimensions.tabletShortSide
+      ? tabletLayout
+      : phoneLayout;
 
-  const say = (text: string, symbolId?: string) => {
+  const [view, setView] = useState<Place>(boardView);
+  const [sentence, setSentence] = useState<readonly TileWord[]>([]);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [speechFailed, setSpeechFailed] = useState(false);
+  const [largeText, setLargeText] = useState<string | null>(null);
+  const latestRequest = useRef<object | null>(null);
+  const opening = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const lastTap = useRef({ id: '', time: 0 });
+
+  const show = (next: Place) => {
+    clearTimeout(opening.current);
+    setView(next);
+  };
+
+  // Another profile has its own folders and its own conversation.
+  useEffect(() => {
+    clearTimeout(opening.current);
+    setView(boardView);
+    setSentence([]);
+  }, [profile.id]);
+  useEffect(() => () => clearTimeout(opening.current), []);
+
+  // Speaking ---------------------------------------------------------------
+
+  const say = (
+    words: SpeechRequest['words'],
+    options: { squareId?: string; showIfSilent?: string } = {},
+  ) => {
     const request = {};
-    latestSpeechRequest.current = request;
-    setSpeechError(false);
-    setSpeakingSymbolId(symbolId ?? null);
-    void speak(text, {
-      onError: () => {
-        if (latestSpeechRequest.current !== request) return;
-        setSpeakingSymbolId(null);
-        setSpeechError(true);
+    latestRequest.current = request;
+    setSpeechFailed(false);
+    setSpeakingId(options.squareId ?? null);
+    const finish = (failed: boolean) => {
+      if (latestRequest.current !== request) return; // A newer tap took over.
+      setSpeakingId(null);
+      setSpeechFailed(failed);
+      if (failed && options.showIfSilent) setLargeText(options.showIfSilent);
+    };
+    void speak(
+      {
+        words,
+        dialect: profile.dialect,
+        volume: settings.volume,
+        speed: settings.speed,
+        onlineAllowed: onlineVoiceAllowed,
       },
-      onEnd: () => {
-        if (latestSpeechRequest.current === request) setSpeakingSymbolId(null);
-      },
-    });
+      { onEnd: () => finish(false), onError: () => finish(true) },
+    );
   };
 
-  const selectWord = (symbol: MainBoardSymbol) => {
-    const selectedForm = chooseWordForm(symbol, {
-      dialect: 'jo',
-      speaker: 'masculine',
-      listener,
-    });
-    setSentence((current) => appendSentenceWord(current, symbol, listener));
-    say(selectedForm.spoken ?? selectedForm.text, symbol.id);
+  const pressWord = (word: TileWord) => {
+    const now = Date.now();
+    const repeated =
+      lastTap.current.id === word.symbolId &&
+      now - lastTap.current.time < doubleTapTime;
+    lastTap.current = { id: word.symbolId, time: now };
+    if (settings.ignoreDoubleTaps && repeated) return;
+
+    clearTimeout(opening.current);
+    if (word.joinsSentence) setSentence((current) => [...current, word]);
+    if (!word.joinsSentence) {
+      say([word], { squareId: word.symbolId, showIfSilent: word.text });
+    } else if (settings.speakOn === 'everyTap') {
+      say([word], { squareId: word.symbolId });
+    }
+
+    const { opensPage } = word;
+    if (opensPage) {
+      opening.current = setTimeout(
+        () => setView({ name: 'page', pageId: opensPage }),
+        pageDelay,
+      );
+    } else if (view.name === 'page' && settings.afterWord === 'return') {
+      setView(boardView);
+    }
   };
 
-  const undo = () => setSentence((current) => undoSentenceWord(current));
-  const clear = () => {
-    setSentence(clearSentence());
-    setSpeechError(false);
+  const clearAll = () => {
+    setSentence([]);
+    setSpeechFailed(false);
   };
+
+  // Words ------------------------------------------------------------------
+
+  /** A word with no page, or an empty page, must not lead to a blank screen. */
+  const hasWords = (pageId: string) =>
+    (sawti.page(pageId)?.screens ?? []).some((squares) => squares.length > 0) ||
+    (pageId === phrasesPageId &&
+      sawti.page(pageId) !== null &&
+      quickPhrases.some((phrase) => !phrase.hidden));
+
+  const tileWord = (word: BoardWord): TileWord => ({
+    ...word,
+    opensPage: word.opensPage && hasWords(word.opensPage) ? word.opensPage : null,
+    joinsSentence: true,
+  });
+  const tileSquare = (square: BoardSquare): TileSquare => ({
+    ...square,
+    word: tileWord(square.word),
+  });
+
+  // Drawing ----------------------------------------------------------------
+
+  const grid = { layout, settings, speakingId, onWord: pressWord };
+  const page = view.name === 'page' ? sawti.page(view.pageId) : null;
+
+  const drawPage = () => {
+    if (!page) return null;
+    const words = page.screens.map((squares) => squares.map(tileSquare));
+    return (
+      <PageScreen
+        key={page.page.id}
+        title={page.page.title}
+        grid={page.grid}
+        squares={
+          (page.page.id === phrasesPageId
+            ? addPhrases(
+                words,
+                quickPhrases.map((phrase) => ({
+                  ...phrase,
+                  type: 'social',
+                  opensPage: null,
+                  joinsSentence: false,
+                })),
+                page.grid,
+                settings.folderOverflow === 'basic',
+              )
+            : words
+          )[0] ?? []
+        }
+        {...grid}
+        onBack={() => show(boardView)}
+      />
+    );
+  };
+
+  const drawBoard = () => (
+    <>
+      <WordGrid
+        grid={board.grid}
+        squares={board.squares.map(tileSquare)}
+        label={boardCopy.mainBoard}
+        {...grid}
+      />
+      {board.urgentRow.length > 0 ? (
+        <View style={styles.urgentRow}>
+          <WordGrid
+            grid={{ columns: board.urgentRow.length, rows: 1 }}
+            squares={board.urgentRow.map((word, index) => ({
+              row: 1,
+              column: index + 1,
+              word: tileWord(word),
+            }))}
+            label={boardCopy.urgent}
+            {...grid}
+          />
+        </View>
+      ) : null}
+      <FolderRow
+        shown={board.folders.shown}
+        layout={layout}
+        fullColour={settings.fullColour}
+        onPage={(pageId) => show({ name: 'page', pageId })}
+      />
+    </>
+  );
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <View style={styles.screen}>
       <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[
-          styles.screenContent,
-          { paddingTop: additionalTopPadding, paddingBottom: additionalBottomPadding },
-        ]}
-        onLayout={(event) => setSafeWidth(event.nativeEvent.layout.width)}
-        showsVerticalScrollIndicator={false}
+        style={styles.screen}
+        contentContainerStyle={[styles.content, { padding: layout.padding }]}
+        onLayout={(event) => {
+          const { width, height } = event.nativeEvent.layout;
+          setSpace({ width, height });
+        }}
         keyboardShouldPersistTaps="handled"
       >
         <SentenceBar
-          composed={composed}
-          sentenceLength={sentence.length}
-          speechError={speechError}
-          isTablet={isTablet}
-          onSpeak={() => {
-            if (composed) say(composed);
-          }}
-          onUndo={undo}
-          onClear={clear}
+          sentence={sentence}
+          speechFailed={speechFailed}
+          layout={layout}
+          onSpeak={() =>
+            say(sentence, {
+              showIfSilent: sentence.map((word) => word.text).join(' '),
+            })
+          }
+          onUndo={() => setSentence((current) => current.slice(0, -1))}
+          onClear={clearAll}
         >
-          <ListenerSwitch listener={listener} onChange={setListener} />
+          <ListenerSwitch
+            listener={profile.listener}
+            layout={layout}
+            onChange={(listener) => void sawti.updateProfile({ listener })}
+          />
         </SentenceBar>
-
-        <View
-          style={[
-            styles.board,
-            {
-              width: boardWidth,
-              minHeight: tileSize * rows.length + dimensions.boardGap * (rows.length - 1),
-            },
-          ]}
-          accessibilityLabel={boardCopy.mainBoard}
-        >
-          {rows.map((row, rowIndex) => (
-            <View key={rowIndex} style={styles.row}>
-              {row.map((symbol) => (
-                <SymbolTile
-                  key={symbol.id}
-                  symbol={symbol}
-                  label={wordingForListener(symbol, listener)}
-                  color={colorForType[symbol.type]}
-                  tileSize={tileSize}
-                  speaking={speakingSymbolId === symbol.id}
-                  onPress={() => selectWord(symbol)}
-                />
-              ))}
-            </View>
-          ))}
-        </View>
+        {drawPage() ?? drawBoard()}
       </ScrollView>
-    </SafeAreaView>
+      {largeText === null ? null : (
+        <LargeSentence
+          text={largeText}
+          layout={layout}
+          onClose={() => setLargeText(null)}
+        />
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.page },
-  scroll: { flex: 1 },
-  screenContent: {
-    flexGrow: 1,
-    alignItems: 'stretch',
-    paddingHorizontal: dimensions.pageInset,
-    gap: dimensions.screenGap,
-  },
-  board: { flexGrow: dimensions.fill, alignSelf: 'center', justifyContent: 'center', gap: dimensions.boardGap },
-  row: { flexDirection: 'row', gap: dimensions.boardGap },
+  content: { flexGrow: 1, gap: dimensions.gap },
+  urgentRow: { height: dimensions.urgentRowHeight },
 });
