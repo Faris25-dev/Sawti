@@ -6,7 +6,10 @@ export const databaseName = 'sawti.db';
 let databasePromise: Promise<SQLite.SQLiteDatabase> | undefined;
 
 export function getLocalDatabase(): Promise<SQLite.SQLiteDatabase> {
-  databasePromise ??= openAndMigrate();
+  databasePromise ??= openAndMigrate().catch((error: unknown) => {
+    databasePromise = undefined; // The next start tries again.
+    throw error;
+  });
   return databasePromise;
 }
 

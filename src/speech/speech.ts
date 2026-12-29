@@ -1,47 +1,63 @@
-import * as Speech from 'expo-speech';
+// Screens call only speak() and stop() (C15).
+import type { SpokenWord } from '../domain/wording.ts';
+import {
+  SpeechEngine,
+  type OnlineVoice,
+  type SpeechCallbacks,
+  type SpeechRequest,
+} from './engine.ts';
+import { playClip, playDevice, preloadClips } from './player';
+import { generated, recorded } from './recordings.ts';
 
-let currentRequest = 0;
+export type { OnlineVoice, SpeechCallbacks, SpeechRequest };
 
-export type SpeechCallbacks = {
-  onError: (error: unknown) => void;
-  onStart?: () => void;
-  onEnd?: () => void;
+const builtInClip = {
+  recorded: (name: string) =>
+    name in recorded ? `recorded:${name}` : undefined,
+  generated: (name: string) =>
+    name in generated ? `generated:${name}` : undefined,
 };
 
-export async function speak(
-  text: string,
+const engine = new SpeechEngine({ ...builtInClip, playClip, playDevice });
+
+/**
+ * Says the words exactly as they are. Give a request with the board's words so
+ * recordings can play. Plain text, such as typing, uses the device's voice.
+ */
+export function speak(
+  input: string | SpeechRequest,
   callbacks: SpeechCallbacks,
 ): Promise<void> {
-  const request = ++currentRequest;
-  try {
-    await Speech.stop();
-    if (request !== currentRequest || text.trim().length === 0) return;
-    Speech.speak(text, {
-      language: 'ar-JO',
-      rate: 0.86,
-      onStart: () => {
-        if (request === currentRequest) callbacks.onStart?.();
-      },
-      onDone: () => {
-        if (request === currentRequest) callbacks.onEnd?.();
-      },
-      onStopped: () => {
-        if (request === currentRequest) callbacks.onEnd?.();
-      },
-      onError: (error) => {
-        if (request === currentRequest) callbacks.onError(error);
-      },
-    });
-  } catch (error: unknown) {
-    if (request === currentRequest) callbacks.onError(error);
-  }
+  return engine.speak(
+    typeof input === 'string'
+      ? {
+          words: [{ symbolId: 'typed', text: input, spoken: input }],
+          dialect: 'jo',
+        }
+      : input,
+    callbacks,
+  );
 }
 
 export async function stop(): Promise<void> {
-  currentRequest += 1;
-  try {
-    await Speech.stop();
-  } catch (error: unknown) {
-    throw new Error('Speech could not be stopped.', { cause: error });
-  }
+  engine.stop();
+}
+
+/** Connects the online Jordanian voice. It speaks only after consent (P2). */
+export function setOnlineVoice(voice: OnlineVoice | null): void {
+  engine.setOnlineVoice(voice);
+}
+
+/** Call when the board changes, so its sounds start at once (C17). */
+export function preloadWords(words: readonly SpokenWord[]): void {
+  preloadClips(
+    words.flatMap((word) => {
+      const clip =
+        word.familyAudio ??
+        (word.recording &&
+          (builtInClip.recorded(word.recording) ??
+            builtInClip.generated(word.recording)));
+      return clip ? [clip] : [];
+    }),
+  );
 }

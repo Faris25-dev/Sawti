@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Platform, StatusBar, StyleSheet, View } from 'react-native';
 import { BoardScreen } from './src/screens/BoardScreen';
-import { getLocalDatabase } from './src/storage/database';
+import { preloadWords } from './src/speech/speech';
+import { sawti, useSawti } from './src/storage/sawti';
 import { colors } from './src/theme/tokens';
 
 export default function App() {
@@ -13,10 +14,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    void getLocalDatabase().catch((error: unknown) => {
-      console.error('Local storage could not be initialized.', error);
-    });
+    void sawti.start();
   }, []);
+
+  const { board } = useSawti();
+  useEffect(() => {
+    preloadWords([
+      ...board.squares.map((square) => square.word),
+      ...board.urgentRow,
+    ]);
+  }, [board]);
 
   return (
     <View style={styles.container}>
