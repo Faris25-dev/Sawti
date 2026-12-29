@@ -123,6 +123,7 @@ function Words({
               <WordPicture
                 image={word.image}
                 id={word.symbolId}
+                type={word.type}
                 size={layout.sentencePicture}
               />
             ) : null}

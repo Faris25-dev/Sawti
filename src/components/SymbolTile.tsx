@@ -4,7 +4,7 @@ import type { ProfileSettings } from '../domain/types';
 import { colors, dimensions, fills, type Layout } from '../theme/tokens';
 import { Icon } from './Icon';
 import type { TileWord } from './tileWord';
-import { pictureSource, WordPicture } from './WordPicture';
+import { hasPicture, WordPicture } from './WordPicture';
 
 type Props = {
   word: TileWord;
@@ -21,9 +21,9 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
     layout.wordMax,
     Math.max(layout.wordMin, Math.floor(height * layout.wordShare)),
   );
-  const hasPicture = pictureSource(word.image, word.symbolId) !== undefined;
-  const showPicture = hasPicture && settings.labels !== 'word';
-  const showWord = settings.labels !== 'picture' || !hasPicture;
+  const pictured = hasPicture(word.image, word.symbolId);
+  const showPicture = pictured && settings.labels !== 'word';
+  const showWord = settings.labels !== 'picture' || !pictured;
   const press =
     settings.touch === 'hold' ? { onLongPress: onPress } : { onPress };
 
@@ -45,7 +45,7 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
     >
       {showPicture ? (
         <View style={styles.picture}>
-          <WordPicture image={word.image} id={word.symbolId} />
+          <WordPicture image={word.image} id={word.symbolId} type={word.type} />
         </View>
       ) : null}
       {showWord ? (

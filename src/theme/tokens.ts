@@ -67,6 +67,53 @@ export const dimensions = {
   statusLineHeight: 25,
 } as const;
 
+/** The shapes of the drawn pictures. They are scaled to fit their space. */
+export const marks = {
+  hairlineWidth: 1,
+  markFrameWidth: 34,
+  markFrameHeight: 30,
+  markGap: 3,
+  markPersonHeadSize: 11,
+  markShoulderWidth: 25,
+  markShoulderHeight: 11,
+  markBoxSize: 27,
+  markBorderWidth: 2,
+  markQuestionDotSize: 6,
+  markQuestionDotTopMargin: -4,
+  markQuestionTailWidth: 4,
+  markQuestionTailHeight: 5,
+  markSlashWidth: 3,
+  markSlashHeight: 17,
+  markActionWidth: 31,
+  markActionHeight: 25,
+  markActionDotSize: 10,
+  markActionDotSmallSize: 6,
+  markActionDotOffset: 1,
+  markLongLineWidth: 18,
+  markShortLineWidth: 10,
+  markStrokeWidth: 3,
+  markCircleSize: 22,
+  markSmallCircleSize: 8,
+  markHandWidth: 18,
+  markHandHeight: 17,
+  markCupWidth: 18,
+  markCupHeight: 17,
+  markEyeWidth: 24,
+  markEyeHeight: 15,
+  markDoorWidth: 18,
+  markDoorHeight: 22,
+  markPlateSize: 22,
+  markClockHandLength: 7,
+  markPairScale: 0.62,
+  markArrowStemWidth: 24,
+  markArrowHeadLength: 13,
+  markArrowHeadShift: 7,
+  markArrowHeadSpread: 4,
+  undoArrowRotation: '-45deg',
+  clearLineRotation: '45deg',
+  edgeInsetZero: 0,
+} as const;
+
 /** Sizes that differ between a tablet and a phone. */
 export type Layout = {
   wide: boolean;

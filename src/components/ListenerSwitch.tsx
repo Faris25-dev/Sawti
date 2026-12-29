@@ -2,12 +2,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Listener } from '../domain/types';
 import { boardCopy } from '../strings/ar';
 import { colors, dimensions, type Layout } from '../theme/tokens';
-import { WordPicture } from './WordPicture';
 
-const choices: readonly { value: Listener; label: string; picture: string }[] = [
-  { value: 'man', label: boardCopy.listenerMan, picture: 'happy' },
-  { value: 'woman', label: boardCopy.listenerWoman, picture: 'folder-feelings' },
-  { value: 'group', label: boardCopy.listenerGroup, picture: 'folder-people' },
+const choices: readonly { value: Listener; label: string }[] = [
+  { value: 'man', label: boardCopy.listenerMan },
+  { value: 'woman', label: boardCopy.listenerWoman },
+  { value: 'group', label: boardCopy.listenerGroup },
 ];
 
 type Props = {
@@ -34,8 +33,8 @@ export function ListenerSwitch({ listener, layout, onChange }: Props) {
           pressed && styles.pressed,
         ]}
       >
-        <WordPicture id={now.picture} size={layout.sentencePicture} />
-        <Text style={[styles.text, { fontSize: layout.controlText }]}>{now.label}</Text>
+        <Text style={[styles.title, { fontSize: layout.controlText }]}>{boardCopy.listener}</Text>
+        <Text style={[styles.text, { fontSize: layout.speakText }]}>{now.label}</Text>
       </Pressable>
     );
   }
@@ -62,7 +61,6 @@ export function ListenerSwitch({ listener, layout, onChange }: Props) {
               pressed && styles.pressed,
             ]}
           >
-            <WordPicture id={choice.picture} size={layout.sentencePicture} />
             <Text style={[styles.text, { fontSize: layout.controlText }]}>{choice.label}</Text>
           </Pressable>
         );
@@ -85,5 +83,6 @@ const styles = StyleSheet.create({
   selected: { borderWidth: dimensions.selectedBorder },
   notSelected: { borderColor: colors.border },
   pressed: { backgroundColor: colors.pressed },
+  title: { color: colors.body },
   text: { color: colors.heading, fontWeight: '700' },
 });

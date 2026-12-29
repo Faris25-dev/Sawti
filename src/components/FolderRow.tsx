@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Page, WordType } from '../domain/types';
 import { colors, dimensions, fills, type Layout } from '../theme/tokens';
-import { pictureSource, WordPicture } from './WordPicture';
+import { hasPicture, WordPicture } from './WordPicture';
 
 /** The colour of each built-in folder's words (D12). Others are grey. */
 const folderTypes: Readonly<Record<string, WordType>> = {
@@ -83,9 +83,9 @@ export function FolderButton({ page, layout, fullColour, onPress }: ButtonProps)
               pressed && styles.pressed,
             ]}
           >
-            {pictureSource(page.image, pictureId) ? (
+            {hasPicture(page.image, pictureId) ? (
               <View style={styles.picture}>
-                <WordPicture image={page.image} id={pictureId} />
+                <WordPicture image={page.image} id={pictureId} type={type ?? 'thing'} />
               </View>
             ) : null}
             <Text style={[styles.text, { fontSize: layout.folderText }]}>{page.title}</Text>
