@@ -19,4 +19,4 @@ Build a single-page web export with `pnpm exec expo export --platform web`.
 
 ## Product rules
 
-Read `docs/Sawti-design-and-code-rules-v0.9.pdf` before changing app code. The Markdown file is a text companion; if the files differ, the PDF is canonical. The v0.8 PDF is superseded.
+Read `docs/Sawti-design-and-code-rules.md` before changing app code. This Markdown file is the source of truth; PDFs are reference copies. The v0.8 PDF is superseded.

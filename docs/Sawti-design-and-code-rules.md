@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.9, 28 December 2026. Text companion to the current PDF. If the files differ, use [Sawti-design-and-code-rules-v0.9.pdf](Sawti-design-and-code-rules-v0.9.pdf) as canonical.
+Version 0.9, 28 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 

@@ -12,9 +12,9 @@ The 24-word board, speech, and local profile storage are in place. We are updati
 
 | Path | What it is |
 |---|---|
-| [docs/Sawti-design-and-code-rules-v0.9.pdf](docs/Sawti-design-and-code-rules-v0.9.pdf) | Current agreed screen, word, privacy and code rules. Read this first. |
+| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Current source of truth for screen, word, privacy and code rules. Read this first. The team has agreed on it for now, and it may still change. No therapist has approved it. |
+| [docs/Sawti-design-and-code-rules-v0.9.pdf](docs/Sawti-design-and-code-rules-v0.9.pdf) | PDF reference copy of the current rules. The Markdown file is authoritative. |
 | [docs/Sawti-design-and-code-rules-v0.8.pdf](docs/Sawti-design-and-code-rules-v0.8.pdf) | Previous rules, superseded by v0.9. |
-| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Version 0.9 text companion; the PDF is canonical if they differ. |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants. |
 | `Faris` branch | The old prototype, kept only as a reference. Do not merge it. |
 
