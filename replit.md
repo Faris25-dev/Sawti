@@ -1,22 +1,36 @@
-# Running Sawti on Replit
+# Sawti: guide for Replit Agent
 
-## Current setup
+Arabic AAC app (Jordanian). Expo SDK 58, React Native, strict TypeScript, pnpm, Node 22.13+. Data stays on the device: no backend, no login, no Replit database.
 
-- Expo SDK 58 with React Native and strict TypeScript.
-- Tablet-first app with a web export from the same code; iPad and Android tablets are supported.
-- Android 7.0+ and iOS/iPadOS 16.4+ are the minimum supported versions.
-- Node.js 22.13 or newer and pnpm 10.34.7.
-- Arabic interface direction is configured right-to-left.
-- The 24-word board and speech are implemented. Custom grid sizes and on-device backup/restore are not included in the current tablet redesign.
+## Before you write code
 
-## Run
+1. Read `AGENTS.md`, then only the sections of `docs/Sawti-design-and-code-rules.md` for the rule IDs in the task. The Markdown file is the source of truth, not the PDFs.
+2. If the task touches saving, words, speech or backup, read `docs/how-to-use-the-data.md`. It has the calls to copy. Do not read all of `src/storage` or `src/domain`.
+3. Change only the files the task names. If you need another folder, stop and ask.
 
-Install dependencies with `pnpm install`. The Replit **Start application** workflow runs `pnpm exec expo start --web --host lan --port 5000` for the browser preview.
+## Who owns what
 
-For local web development, run `pnpm web`. For Android, run `pnpm start` and open the project with Expo Go, or use `pnpm android` where an Android device is connected.
+| Folder | Owner |
+|---|---|
+| `src/components/`, `src/theme/`, the Board, Page, Phrases, BodyMap and Typing screens | Jana |
+| `src/data/`, `src/strings/`, the Edit and Settings screens | Faris |
+| `src/domain/`, `src/storage/`, `src/speech/`, `App.tsx`, `package.json`, `app.json`, `scripts/`, `tests/` | Hashim |
 
-Build a single-page web export with `pnpm exec expo export --platform web`.
+## Commands
 
-## Product rules
+| Command | What it does |
+|---|---|
+| `pnpm install` | Install |
+| `pnpm web` | Run on the web. On Replit, use the **Start application** workflow (port 5000) |
+| `pnpm check` | Types and tests, about 15 seconds. Run it once, at the end |
+| `pnpm build:web` | Build the web page into `dist/` |
+| `pnpm audio:index` | Run after adding sounds to `assets/audio/` |
+| `pnpm audio:missing` | List the recordings that are still needed |
 
-Read `docs/Sawti-design-and-code-rules.md` before changing app code. This Markdown file is the source of truth; PDFs are reference copies. The v0.8 PDF is superseded.
+## Do not
+
+- Do not add packages, upgrade Expo, or turn on databases, AI Integrations, or Autoscale and Reserved VM publishing.
+- Do not save data anywhere but `sawti` in `src/storage/sawti.ts`, or play sound anywhere but `src/speech/speech.ts`.
+- Do not put Arabic text in components or screens. It goes in `src/strings/` or `src/data/`.
+- Do not test in a browser or redesign screens unless the task says so. Finish with a list of changed files, in under 5 lines.
+- Keep this file short. Do not add a history of changes to it.

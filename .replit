@@ -36,3 +36,18 @@ externalPort = 80
 [[ports]]
 localPort = 5001
 externalPort = 3000
+
+[deployment]
+deploymentTarget = "static"
+build = "pnpm install --frozen-lockfile && pnpm build:web"
+publicDir = "dist"
+
+[[deployment.responseHeaders]]
+path = "/*"
+name = "Cross-Origin-Embedder-Policy"
+value = "credentialless"
+
+[[deployment.responseHeaders]]
+path = "/*"
+name = "Cross-Origin-Opener-Policy"
+value = "same-origin"
