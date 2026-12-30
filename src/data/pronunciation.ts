@@ -1,5 +1,6 @@
 // How the voice should read each Jordanian word. Never shown on screen (C16).
 // Key: the word on the square. Value: the spelling with diacritics.
+// Some have no diacritics, because the voice says them better that way.
 // To fix a word that sounds wrong, change its value here. A Jordanian speaker
 // checks every one (W8).
 export const pronunciationJo: Readonly<Record<string, string>> = {
@@ -47,7 +48,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'جاج': 'جَاج',
   'بيض': 'بِيض',
   'جبنة': 'جِبْنِة',
-  'شوربة': 'شُورَبَة',
+  'شوربة': 'شوربة',
   'تفاح': 'تُفَّاح',
   'موز': 'مُوز',
   'شوكولاتة': 'شُوكُولَاتَة',
@@ -79,7 +80,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'تعبان': 'تَعْبَان',
   'تعبانة': 'تَعْبَانِة',
   'معصب': 'مْعَصِّب',
-  'معصبة': 'مْعَصّْبِة',
+  'معصبة': 'مْعَصِّبِة',
   'ممل': 'مُمِلّ',
   'حلو': 'حِلُو',
   'مش': 'مِش',
@@ -99,7 +100,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'تيتا': 'تِيتَا',
   'سيدو': 'سِيدُو',
   'صاحبي': 'صَاحْبِي',
-  'المعلمة': 'المْعَلِّمِة',
+  'المعلمة': 'المُعَلِّمِة',
   'هون': 'هُون',
   'هناك': 'هْنَاك',
   'البيت': 'البِيت',
@@ -194,7 +195,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'عنب': 'عِنَب',
   'فراولة': 'فَرَاوْلَة',
   'بطيخ': 'بَطِّيخ',
-  'بندورة': 'بَنَدُورَة',
+  'بندورة': 'بندورة',
   'خيار': 'خْيَار',
   'بطاطا': 'بَطَاطَا',
   'جزر': 'جَزَر',
@@ -221,24 +222,25 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'بالون': 'بَالُون',
   'مرجيحة': 'مُرْجِيحَة',
   'سحسيلة': 'سَحْسِيلِة',
-  'بسكليت': 'بِسِكْلِيت',
+  'بسكليت': 'بِسِّكَلِيت',
   'موسيقى': 'مُوسِيقَى',
   'ألوان': 'أَلْوَان',
   'رسمة': 'رَسْمِة',
-  'بازل': 'بَازِل',
+  // The voice cannot read this one in Arabic letters.
+  'بازل': 'puzzle',
 
   // Home and clothes
   'تلفون': 'تَلِفُون',
   'الباب': 'البَاب',
   'الشباك': 'الشُّبَّاك',
-  'العلبة': 'العُلْبِة',
+  'العلبة': 'العِلْبِة',
   'التلفزيون': 'التِّلِفِزْيُون',
   'الشنطة': 'الشَّنْطَة',
   'التلاجة': 'التَّلَّاجِة',
   'تخت': 'تَخِت',
   'حرام': 'حْرَام',
   'كرسي': 'كُرْسِي',
-  'طاولة': 'طَاوْلِة',
+  'طاولة': 'طاولة',
   'معلقة': 'مَعْلَقَة',
   'شوكة': 'شُوكِة',
   'صحن': 'صَحِن',
@@ -249,6 +251,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'منشفة': 'مَنْشَفِة',
   'محارم': 'مَحَارِم',
   'دوش': 'دُوش',
+  'دش': 'دُش',
   'بلوزة': 'بْلُوزِة',
   'بنطلون': 'بَنْطَلُون',
   'فستان': 'فُسْتَان',
@@ -270,7 +273,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'جاجة': 'جَاجِة',
   'شمس': 'شَمِس',
   'شتا': 'شِتَا',
-  'ثلج': 'ثَلِج',
+  'ثلج': 'ثَلْج',
   'بحر': 'بَحَر',
 
   // School, health and places

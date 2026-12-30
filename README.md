@@ -6,7 +6,7 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 
 ## Where things stand
 
-The 24-word board, folders, typing and the body page speak. An adult holds **إعدادات** for 3 seconds to edit words, pictures, folders, board size and profiles, and to make a backup. Sara and Majdi's Jordanian sounds are in the app for the main board and quick phrases. The other words use the device's voice for now. Everything works without internet, also on the web page after its first visit. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
+The 24-word board, folders, typing and the body page speak. An adult holds **إعدادات** for 3 seconds to edit words, pictures, folders, board size and profiles, and to make a backup. Sara and Majdi's Jordanian sounds are in the app for almost every built-in word and phrase. Everything works without internet, also on the web page after its first visit. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
 
 ## What is in this repo
 

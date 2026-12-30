@@ -35,6 +35,7 @@ export const dimensions = {
   touchTarget: 48,
   gap: 8,
   squareMin: 72,
+  wordSmallest: 12,
   radius: 14,
   controlBorder: 2,
   selectedBorder: 4,
