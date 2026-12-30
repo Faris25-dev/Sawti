@@ -19,6 +19,7 @@ test('every built-in word and phrase has diacritics for the voice', () => {
 
 test('only diacritics change, never the letters', () => {
   for (const [shown, spoken] of Object.entries(pronunciationJo)) {
+    if (shown === 'بازل') continue; // Read as the English word, on purpose.
     assert.equal(bare(spoken), bare(shown));
   }
   assert.equal(bare(read('بدي 2 كنافة، هسا!')), 'بدي 2 كنافة، هسا!');
