@@ -85,3 +85,17 @@ export function resolveWord(
     ...(change?.audio === undefined ? {} : { familyAudio: change.audio }),
   };
 }
+
+/** A folder's name as it is spoken. A renamed folder has no built-in sound. */
+export function resolvePageName(
+  page: { id: string; title: string },
+  builtInTitle?: string,
+): SpokenWord {
+  const symbolId = `folder_${page.id}`;
+  return {
+    symbolId,
+    text: page.title,
+    spoken: page.title,
+    ...(page.title === builtInTitle ? { recording: `jo/${symbolId}.base` } : {}),
+  };
+}

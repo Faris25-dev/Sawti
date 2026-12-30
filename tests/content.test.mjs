@@ -46,21 +46,24 @@ test('every body part has its full sentences', () => {
   assert.equal(arm.wording.jo.base.text, 'إيدي بتوجعني');
 });
 
-test('every word outside the library has a picture, listed in the code and in the credits', async () => {
-  const library = new Set(topicWords.map((word) => word.id));
+test('every word has a picture, listed in the code and in the credits', async () => {
   const withoutPicture = ['not_adj', 'labneh', 'mansaf'];
-  const code = await readFile(path.join(root, 'src/components/symbolPictures.ts'), 'utf8');
+  const files = ['symbolPictures.ts', 'libraryPictures.ts'];
+  const code = (
+    await Promise.all(
+      files.map((file) => readFile(path.join(root, 'src/components', file), 'utf8')),
+    )
+  ).join('\n');
   const credits = await readFile(path.join(root, 'CREDITS.md'), 'utf8');
   const images = new Set(
     [...builtInCatalogue.symbols.values(), ...builtInCatalogue.phrases]
-      .filter((item) => !library.has(item.id))
-      .map((item) => item.image)
+      .map((item) => item.image ?? item.id)
       .filter((image) => image && !withoutPicture.includes(image)),
   );
   for (const image of images) {
     assert.ok(code.includes(`  ${image}: require`), `${image} is not in the code`);
   }
-  for (const [, file] of code.matchAll(/symbols\/([\w-]+\.png)'/g)) {
+  for (const [, file] of code.matchAll(/symbols\/([\w/-]+\.png)'/g)) {
     await access(path.join(root, 'assets/symbols', file));
     assert.ok(credits.includes(`| ${file} |`), `${file} has no credit`);
   }

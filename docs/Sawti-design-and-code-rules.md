@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.15, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.17, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -205,7 +205,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 
 - **W19.** The library holds more than 1,400 everyday Jordanian words, by topic. They are on no board until an adult adds them, so a new profile still starts with the 24 words in 4.2. A word that is not in the library can be typed or added by the adult.
 - **W20.** In the editor, **اختار كلمة موجودة** opens the topics. A search looks in all of them and also accepts the formal Arabic name, so "قطة" finds "بسة". The next word starts in the topic that was open last.
-- **W21.** A library word may have no picture yet. Its square then shows only the word, also when the profile shows pictures only. The adult can choose a picture for it (S11).
+- **W21.** The pictures of the library words are first choices, and a specialist has not checked them yet. Several close words may share one. The adult can choose another picture (S11).
 
 ### 4.6 Wording
 
@@ -230,6 +230,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 ### 5.2 Words that open a page
 
 - **B6.** "آكل", "أشرب", "أروح", "ألعب", "افتح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
+- **B20.** A folder button, and **المزيد**, says its name while it opens. The name does not join the sentence. A folder that an adult renamed says its new name. If the profile speaks only with **انطق**, folder buttons stay silent.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { access } from 'node:fs/promises';
 import test from 'node:test';
+import { pages } from '../src/data/pages.ts';
 import { pronunciationJo } from '../src/data/pronunciation.ts';
 import { builtInCatalogue } from '../src/domain/catalogue.ts';
 import { pickWords } from '../src/domain/library.ts';
 import { withDiacritics } from '../src/domain/pronunciation.ts';
+import { resolvePageName } from '../src/domain/wording.ts';
 import { SpeechEngine } from '../src/speech/engine.ts';
 
 const bare = (text) => text.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا');
@@ -17,6 +20,17 @@ test('every built-in word and phrase has a checked spelling for the voice', () =
     .flatMap((form) => (form.spoken ?? form.text).split(' '))
     .filter((word) => !vowels.test(read(word)) && pronunciationJo[word] === undefined);
   assert.deepEqual(missing, []);
+});
+
+test('every folder name has a spelling, and its own sound unless it is renamed', async () => {
+  for (const { id, title, inFolderRow } of pages.filter((page) => page.inFolderRow)) {
+    assert.ok(inFolderRow && title.split(' ').every((word) => read(word) !== word), title);
+    const { recording } = resolvePageName({ id, title }, title);
+    for (const voice of ['girl', 'boy']) {
+      await access(`assets/audio/generated/${voice}/${recording}.mp3`);
+    }
+    assert.equal(resolvePageName({ id, title: 'اسم جديد' }, title).recording, undefined);
+  }
 });
 
 test('only diacritics change, never the letters', () => {

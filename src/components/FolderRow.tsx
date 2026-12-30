@@ -19,7 +19,7 @@ type RowProps = {
   more: boolean;
   layout: Layout;
   fullColour: boolean;
-  onPage: (pageId: string) => void;
+  onPage: (page: Page) => void;
   onMore: () => void;
   onTyping: () => void;
 };
@@ -42,7 +42,7 @@ export function FolderRow({
           page={page}
           layout={layout}
           fullColour={fullColour}
-          onPress={() => onPage(page.id)}
+          onPress={() => onPage(page)}
         />
       ))}
       {more ? (

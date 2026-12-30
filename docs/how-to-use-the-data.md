@@ -109,7 +109,7 @@ if (!result.canceled) {
 
 `domain/catalogue.ts` joins them. To add a word: add it to `folderWords.ts`, put its ID at the end of its page in `pages.ts`, save its picture as `assets/symbols/<word id>.png`, and add that picture to `components/symbolPictures.ts` and `CREDITS.md`. `pnpm test` finds a missing one.
 
-- To add a library word, add one line to its topic in `library/`. It needs no picture. The square shows the word without diacritics, so write `text` only when a mark must show.
+- To add a library word, add one line to its topic in `library/`, save its picture in `assets/symbols/library/`, and add that picture to `components/libraryPictures.ts` and `CREDITS.md`. The square shows the word without diacritics, so write `text` only when a mark must show.
 - Page IDs must be the ones in section 4.4, such as `food` and `people`.
 - `food`, `drinks`, `toys` and `openable` have `inFolderRow: false`, because only a word opens them.
 - After a release, add new words only at the end of a page, so no word moves (W11).

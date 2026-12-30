@@ -9,7 +9,7 @@ type Props = {
   folders: readonly Page[];
   layout: Layout;
   fullColour: boolean;
-  onPage: (pageId: string) => void;
+  onPage: (page: Page) => void;
   onBack: () => void;
 };
 
@@ -31,7 +31,7 @@ export function MoreScreen({ folders, layout, fullColour, onPage, onBack }: Prop
               layout={layout}
               roomy
               fullColour={fullColour}
-              onPress={() => onPage(page.id)}
+              onPress={() => onPage(page)}
             />
           </View>
         ))}

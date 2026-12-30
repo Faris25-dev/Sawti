@@ -1,9 +1,12 @@
 import type { ImageSourcePropType } from 'react-native';
+import { libraryPictures } from './libraryPictures';
 
-// Every built-in picture, by picture ID. A word without one shows only text.
+// Every built-in picture, by picture ID. A word without one shows only text. The
+// library's pictures are in libraryPictures.ts.
 // To change a picture, replace its file and keep the name. Credits are in
 // CREDITS.md and src/data/pictureCredits.ts.
 const pictures: Readonly<Record<string, ImageSourcePropType>> = {
+  ...libraryPictures,
   a_little: require('../../assets/symbols/a_little.png'),
   a_lot: require('../../assets/symbols/a_lot.png'),
   angry: require('../../assets/symbols/angry.png'),
