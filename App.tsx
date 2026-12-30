@@ -1,9 +1,14 @@
 import { useEffect } from 'react';
 import { Platform, StatusBar, StyleSheet, View } from 'react-native';
 import { BoardScreen } from './src/screens/BoardScreen';
-import { preloadWords, voiceFor } from './src/speech/speech';
+import { createOnlineVoice } from './src/speech/onlineVoice';
+import { preloadWords, setOnlineVoice, voiceFor } from './src/speech/speech';
+import { voiceServer } from './src/speech/voiceServer';
 import { sawti, useSawti } from './src/storage/sawti';
 import { colors } from './src/theme/tokens';
+
+// It speaks only after an adult agrees in the settings (P2).
+if (voiceServer) setOnlineVoice(createOnlineVoice(voiceServer));
 
 export default function App() {
   useEffect(() => {

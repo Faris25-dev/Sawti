@@ -114,16 +114,18 @@ if (!result.canceled) {
 
 ## Online Jordanian voice (Faris)
 
-The app never calls the voice company. It calls our small server, which holds the key and does not save the text (C18). Connect it once, in `App.tsx`:
+The app never calls the voice company. It calls our small server in `server/`, which holds the key and does not save the text (C18). One server gives both the web page and the voice:
 
-```ts
-setOnlineVoice({
-  getAudio: async (text, { dialect, voice, signal }) => {
-    // Call our server with fetch(url, { signal }) and return a link to the
-    // sound, or a data: URI.
-  },
-});
-```
+| File | What it does |
+|---|---|
+| `server/start.mjs` | Starts everything: `node server/start.mjs` |
+| `server/voiceApi.mjs` | `POST /api/sounds` with `{ text, voice }` answers with a link that starts to play while the rest is still made. `GET /api/voice` says if the key is there |
+| `src/speech/onlineVoice.ts` | The app's side, connected once in `App.tsx` |
+
+- `ELEVENLABS_API_KEY` goes in the server's secrets, never in a file. Without it, typed words use the device's voice.
+- `CHARACTERS_PER_DAY` stops a surprise bill. It is 2000 unless you change it.
+- Run only one machine. It keeps each sound in memory for five minutes, and another machine would not have it.
+- For the Android and iPad apps, set `EXPO_PUBLIC_VOICE_SERVER=https://<the live link>` before the build.
 
 `speak` already does the rest: it uses recordings first, asks the server only after an adult agreed (`sawti.allowOnlineVoice`), and moves to the device's voice after 2 seconds.
 
