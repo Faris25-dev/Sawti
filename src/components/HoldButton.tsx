@@ -13,7 +13,6 @@ type Props = {
   /** How to open it, for screen readers. The hint on screen is drawn below. */
   hint: string;
   onHint: (showing: boolean) => void;
-  onHolding: (holding: boolean) => void;
   onHeld: () => void;
 };
 
@@ -28,7 +27,6 @@ export function HoldButton({
   iconOnly,
   hint,
   onHint,
-  onHolding,
   onHeld,
 }: Props) {
   const [held, setHeld] = useState(0);
@@ -47,7 +45,6 @@ export function HoldButton({
     clearTimeout(hiding.current);
     clearInterval(filling.current);
     onHint(true);
-    onHolding(true);
     filling.current = setInterval(
       () => setHeld(Math.min(1, (Date.now() - from) / dimensions.adultHold)),
       step,
@@ -56,7 +53,6 @@ export function HoldButton({
   const release = () => {
     clearInterval(filling.current);
     setHeld(0);
-    onHolding(false);
     clearTimeout(hiding.current);
     hiding.current = setTimeout(() => onHint(false), dimensions.hintTime);
   };

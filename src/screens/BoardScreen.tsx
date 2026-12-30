@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppState, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Dialog } from '../components/adult/Dialog';
 import { RestoreBackup } from '../components/adult/RestoreBackup';
@@ -12,7 +12,6 @@ import { SentenceBar } from '../components/SentenceBar';
 import type { TileSquare, TileWord } from '../components/tileWord';
 import { WordGrid } from '../components/WordGrid';
 import { bodyPageId, phrasesPageId } from '../data/pages';
-import { autoSpeechDelay } from '../domain/autoSpeech';
 import type { BoardSquare, BoardWord, PhraseView } from '../domain/view';
 import { speak, voiceFor, stop, type SpeechRequest } from '../speech/speech';
 import { sawti, useSawti } from '../storage/sawti';
@@ -58,13 +57,7 @@ function Board() {
 
   const [view, setView] = useState<Place>(boardView);
   const [sentence, setSentence] = useState<readonly TileWord[]>([]);
-  const [speaking, setSpeaking] = useState(false);
-  // A word was added since the sentence was last said (B19).
-  const [waiting, setWaiting] = useState(false);
-  const [holding, setHolding] = useState(false);
   const [hinting, setHinting] = useState(false);
-  const [touches, setTouches] = useState(0);
-  const lastTouch = useRef(0);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [speechFailed, setSpeechFailed] = useState(false);
   const [typed, setTyped] = useState('');
@@ -94,7 +87,6 @@ function Board() {
     clearTimeout(opening.current);
     setView((now) => (now.name === 'adult' ? now : boardView));
     setSentence([]);
-    setWaiting(false);
     setTyped('');
   }, [profile.id]);
   useEffect(
@@ -114,11 +106,9 @@ function Board() {
     const request = {};
     latestRequest.current = request;
     setSpeechFailed(false);
-    setSpeaking(true);
     setSpeakingId(options.squareId ?? null);
     const finish = (failed: boolean) => {
       if (latestRequest.current !== request) return; // A newer tap took over.
-      setSpeaking(false);
       setSpeakingId(null);
       setSpeechFailed(failed);
       if (failed && options.showIfSilent) setLargeText(options.showIfSilent);
@@ -136,40 +126,6 @@ function Board() {
     );
   };
 
-  const saySentence = (options: { showIfSilent?: string } = {}) => {
-    setWaiting(false);
-    say(sentence, options);
-  };
-
-  const touched = () => {
-    lastTouch.current = Date.now();
-    if (waiting) setTouches((count) => count + 1);
-  };
-
-  // The whole sentence, once, after a quiet moment (B19).
-  const autoSpeech = useRef(saySentence);
-  useEffect(() => {
-    autoSpeech.current = saySentence;
-  });
-  const speakAfter = settings.speakOn === 'everyTap' ? settings.speakAfter : 0;
-  const inSetup = holding || view.name === 'adult';
-  useEffect(() => {
-    const delay = autoSpeechDelay({
-      waiting: waiting && !inSetup,
-      words: sentence.length,
-      speaking,
-      speakAfter,
-      sinceTouch: Date.now() - lastTouch.current,
-    });
-    if (delay === null) return;
-    const timer = setTimeout(() => {
-      // Never from a locked screen or another app.
-      if (AppState.currentState === 'active') autoSpeech.current();
-      else setWaiting(false);
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [waiting, inSetup, sentence, speaking, speakAfter, touches]);
-
   const pressWord = (word: TileWord) => {
     const now = Date.now();
     const repeated =
@@ -179,9 +135,6 @@ function Board() {
     if (settings.ignoreDoubleTaps && repeated) return;
 
     clearTimeout(opening.current);
-    // With "on touch", the word is pressed before the screen hears the touch.
-    lastTouch.current = now;
-    setWaiting(word.joinsSentence);
     if (word.joinsSentence) setSentence((current) => [...current, word]);
     if (!word.joinsSentence) {
       say([word], { squareId: word.symbolId, showIfSilent: word.text });
@@ -200,11 +153,8 @@ function Board() {
     }
   };
 
-  // A phrase is a full message, so the sentence does not follow it.
-  const sayPhrase = (phrase: PhraseView, squareId: string) => {
-    setWaiting(false);
+  const sayPhrase = (phrase: PhraseView, squareId: string) =>
     say([phrase], { squareId, showIfSilent: phrase.text });
-  };
 
   // Typed text uses the same voice, volume and speed as the squares (B5).
   const typedWord = (): TileWord => ({
@@ -218,7 +168,6 @@ function Board() {
   });
 
   const clearAll = () => {
-    setWaiting(false);
     setSentence([]);
     setSpeechFailed(false);
   };
@@ -270,14 +219,10 @@ function Board() {
         <TypingScreen
           text={typed}
           layout={layout}
-          onText={(text) => {
-            touched();
-            setTyped(text);
-          }}
+          onText={setTyped}
           onSpeak={() => say([typedWord()], { showIfSilent: typed.trim() })}
           onAdd={() => {
             setSentence((current) => [...current, typedWord()]);
-            setWaiting(true);
             setTyped('');
           }}
           onKeep={() => void sawti.addPhrase({ text: typed.trim() })}
@@ -375,7 +320,6 @@ function Board() {
       label={boardCopy.settings}
       hint={boardCopy.holdHint}
       onHint={setHinting}
-      onHolding={setHolding}
       icon="settings"
       iconOnly={!layout.wide}
       layout={layout}
@@ -383,11 +327,8 @@ function Board() {
       onHeld={() => {
         void stop();
         latestRequest.current = null;
-        setSpeaking(false);
         setSpeakingId(null);
-        setWaiting(false);
         setRevealing(false);
-        setHolding(false);
         setHinting(false);
         show({ name: 'adult' });
       }}
@@ -403,14 +344,7 @@ function Board() {
   }
 
   return (
-    <View
-      style={[styles.screen, previewFrameSpace(window.width, window.height)]}
-      // Hears every touch and takes none, to start the quiet moment again (B19).
-      onStartShouldSetResponderCapture={() => {
-        touched();
-        return false;
-      }}
-    >
+    <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
       <ScrollView
         style={styles.screen}
         contentContainerStyle={[styles.content, { padding: layout.padding }]}
@@ -425,7 +359,7 @@ function Board() {
           speechFailed={speechFailed}
           layout={layout}
           onSpeak={() =>
-            saySentence({
+            say(sentence, {
               showIfSilent: sentence.map((word) => word.text).join(' '),
             })
           }

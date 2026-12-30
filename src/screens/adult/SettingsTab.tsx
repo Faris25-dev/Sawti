@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AdultButton, Buttons, Choice, Note, Section } from '../../components/adult/controls';
 import { Dialog } from '../../components/adult/Dialog';
 import { EditGrid } from '../../components/adult/EditGrid';
-import { speakAfterChoices } from '../../domain/autoSpeech';
 import {
   isValidGrid,
   largestGridThatFits,
@@ -185,23 +184,6 @@ export function SettingsTab({ boardArea }: Props) {
           ]}
           onChange={(speakOn) => save({ speakOn })}
         />
-        {settings.speakOn === 'everyTap' ? (
-          <>
-            <Choice
-              label={adultCopy.speakAfter}
-              value={settings.speakAfter}
-              options={speakAfterChoices.map((value) => ({
-                value,
-                label:
-                  value === 0
-                    ? adultCopy.speakAfterOff
-                    : adultCopy.speakAfterSeconds[value],
-              }))}
-              onChange={(speakAfter) => save({ speakAfter })}
-            />
-            <Note>{adultCopy.speakAfterNote}</Note>
-          </>
-        ) : null}
       </Section>
 
       <Section title={adultCopy.touchTitle}>

@@ -1,5 +1,4 @@
 import { defaultProfileSettings } from '../data/defaultProfileSettings.ts';
-import { speakAfterChoices } from './autoSpeech.ts';
 import { isValidGrid, readyMadeGrid } from './grid.ts';
 import type { GridSize, Orientation, ProfileSettings } from './types.ts';
 
@@ -54,9 +53,6 @@ export function repairSettings(
     folderOverflow: pick('folderOverflow', defaults.folderOverflow),
     afterWord: pick('afterWord', defaults.afterWord),
     speakOn: pick('speakOn', defaults.speakOn),
-    speakAfter:
-      speakAfterChoices.find((seconds) => seconds === saved.speakAfter) ??
-      defaults.speakAfter,
     touch: pick('touch', defaults.touch),
     ignoreDoubleTaps: flag(saved.ignoreDoubleTaps, defaults.ignoreDoubleTaps),
     labels: pick('labels', defaults.labels),

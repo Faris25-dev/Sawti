@@ -4,7 +4,7 @@ export interface MigrationDatabase {
   withTransactionAsync(task: () => Promise<void>): Promise<void>;
 }
 
-export const currentDatabaseVersion = 4;
+export const currentDatabaseVersion = 5;
 
 // Version 2 stored a board size as a number of words.
 const oldGridColumns = `CASE
@@ -234,9 +234,12 @@ export const migrationSql: Record<number, string> = {
       value TEXT NOT NULL
     );
   `,
-  // The sentence says itself after a quiet moment (B19).
   4: `
     ALTER TABLE profile_settings ADD COLUMN speak_after REAL NOT NULL DEFAULT 3;
+  `,
+  // The setting that version 4 added is gone.
+  5: `
+    ALTER TABLE profile_settings DROP COLUMN speak_after;
   `,
 };
 

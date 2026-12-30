@@ -47,7 +47,6 @@ type SettingsRow = {
   folder_overflow: string;
   after_word: string;
   speak_on: string;
-  speak_after: number;
   touch: string;
   ignore_double_taps: number;
   labels: string;
@@ -297,9 +296,8 @@ export class ProfileStore {
         `INSERT OR REPLACE INTO profile_settings
           (profile_id, grid_columns, grid_rows, previous_columns, previous_rows,
            orientation, urgent_row, folder_overflow, after_word, speak_on, touch,
-           ignore_double_taps, labels, full_colour, look, volume, speed,
-           speak_after)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           ignore_double_taps, labels, full_colour, look, volume, speed)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         id,
         settings.gridSize.columns,
         settings.gridSize.rows,
@@ -317,7 +315,6 @@ export class ProfileStore {
         settings.look,
         settings.volume,
         settings.speed,
-        settings.speakAfter,
       );
     }
 
@@ -507,7 +504,6 @@ function decodeSettings(row: SettingsRow | null) {
           folderOverflow: row.folder_overflow,
           afterWord: row.after_word,
           speakOn: row.speak_on,
-          speakAfter: row.speak_after,
           touch: row.touch,
           ignoreDoubleTaps: row.ignore_double_taps === 1,
           labels: row.labels,

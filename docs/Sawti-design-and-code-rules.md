@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.12, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.13, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -93,7 +93,7 @@ Right to left. From top to bottom:
 
 ### 3.4 Motion and sound
 
-- **D13.** No surprise sounds, flashing, autoplay or confetti. The user's own sentence (B19) is the only sound that starts without a tap. Animation is off by default.
+- **D13.** No surprise sounds, flashing, autoplay or confetti. Animation is off by default.
 - **D14.** No action needs a swipe, a drag or two fingers. The only exception is a folder that an adult sets to scroll (W12).
 
 ---
@@ -219,7 +219,6 @@ Sizes 2, 4 and 16 are the same in both orientations.
 - **B3.** **انطق** speaks the chosen words exactly as they are, in order, and can be pressed again. The sentence stays until the user clears it.
 - **B4.** The pressed square shows a thick outline while it speaks.
 - **B5.** Typed text speaks the same way as symbols.
-- **B19.** When a sentence has two words or more and nobody touches the screen for 3 seconds, the app speaks the whole sentence by itself. Every touch starts the wait again. It speaks a sentence once, until a word is added. It never starts while another sound plays, after a quick phrase, in the adult area, or when the app is in the background. **انطق** works at any time. The adult can choose 2, 3, 5 or 10 seconds, or turn it off. It does not run when words speak only with **انطق**.
 
 ### 5.2 Words that open a page
 
@@ -283,7 +282,6 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Folder with more words than fit | Basic words only, **التالي** button, scroll | Basic words only |
 | After choosing a word | Stay in the folder, return to the board | Stay |
 | Speak on | Every tap, only **انطق** | Every tap |
-| Speak the whole sentence by itself | Off, or after 2, 3, 5 or 10 quiet seconds | After 3 seconds |
 | Touch | On touch, after a hold, on release. Ignore double taps. | On touch |
 | Square shows | Picture and word, picture only, word only | Picture and word |
 | Square colour | Border, full colour | Border |
@@ -419,7 +417,6 @@ type ProfileSettings = {
   folderOverflow: 'basic' | 'next' | 'scroll';
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
-  speakAfter: number;          // seconds, 0 = off (B19)
   touch: 'press' | 'hold' | 'release';
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';
@@ -535,7 +532,6 @@ A build is ready for a tester when all of these pass. Check sizes and layout in 
 - [ ] With page opening turned off for "أروح", it speaks and the main board stays open.
 - [ ] "أنا، بدي، أروح، البيت" is spoken exactly as chosen, with no word added or changed.
 - [ ] "بوجعني" speaks, then opens the body picture, and "إيدي بتوجعني" is said correctly.
-- [ ] Tap "بدي" then "مي" and wait: the sentence is spoken once after 3 seconds. A tap during the wait starts it again.
 - [ ] A quick phrase speaks with one tap.
 - [ ] Switching the listener changes "ساعدني" to "ساعديني" in text and voice, and nothing moves.
 

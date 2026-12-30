@@ -60,7 +60,6 @@ test('old data survives the move to columns and rows', async () => {
       folderOverflow: 'basic',
       afterWord: 'return',
       speakOn: 'speakButton',
-      speakAfter: 3,
       touch: 'hold',
       ignoreDoubleTaps: true,
       labels: 'word',
@@ -79,6 +78,27 @@ test('old data survives the move to columns and rows', async () => {
     assert.deepEqual(layout(2, 1).placements, [
       { symbolId: 'more', row: 1, column: 2, hidden: false },
     ]);
+  });
+});
+
+test('a profile saved with a setting that is gone still opens', async () => {
+  await withDatabase(async (database) => {
+    for (const version of [1, 2, 3, 4]) await database.execAsync(migrationSql[version]);
+    await database.runAsync(
+      "INSERT INTO profiles VALUES ('p1', 'سامي', 'jo', 'masculine', 'man', 1)",
+    );
+    await database.runAsync(
+      "INSERT INTO profile_settings VALUES ('p1', 4, 3, NULL, NULL, 'sideways', 1, 'next', 'stay', 'everyTap', 'press', 0, 'both', 0, 'adult', 1, 1, 5)",
+    );
+    await database.execAsync('PRAGMA user_version = 4');
+
+    await migrateDatabase(database);
+    const { profile, settings } = await new ProfileStore(database).loadProfile('p1');
+    assert.equal(profile.name, 'سامي');
+    assert.deepEqual(settings.gridSize, { columns: 4, rows: 3 });
+    assert.equal(settings.folderOverflow, 'next');
+    assert.equal(settings.speakOn, 'everyTap');
+    assert.equal('speakAfter' in settings, false);
   });
 });
 
