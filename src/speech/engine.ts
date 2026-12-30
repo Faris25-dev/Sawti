@@ -1,5 +1,6 @@
 // Chooses and plays one voice at a time. The sound itself is behind small
 // interfaces, so this order is tested without a device (C26).
+import { withDiacritics } from '../domain/pronunciation.ts';
 import type { Dialect } from '../domain/types.ts';
 import { planVoices, type Voice } from '../domain/voice.ts';
 import type { SpokenWord } from '../domain/wording.ts';
@@ -103,11 +104,15 @@ export class SpeechEngine {
             if (signal.aborted) return;
           }
         } else if (attempt.kind === 'online') {
-          const clip = await this.fetchOnline(attempt.text, request.dialect, signal);
+          const clip = await this.fetchOnline(
+            withDiacritics(attempt.text, request.dialect),
+            request.dialect,
+            signal,
+          );
           if (signal.aborted) return;
           await this.output.playClip(clip, options);
         } else {
-          await this.output.playDevice(attempt.text, {
+          await this.output.playDevice(withDiacritics(attempt.text, request.dialect), {
             ...options,
             dialect: request.dialect,
           });
