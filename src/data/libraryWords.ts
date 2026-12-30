@@ -60,9 +60,6 @@ export const libraryWords = [
   word('jump', 'verb', 'أنط'),
   word('dance', 'verb', 'أرقص'),
   word('swim', 'verb', 'أسبح'),
-  word('cook', 'verb', 'أطبخ'),
-  word('draw', 'verb', 'أرسم'),
-  word('write', 'verb', 'أكتب'),
   word('paint', 'verb', 'ألوّن'),
   word('sing', 'verb', 'أغني'),
   word('watch_tv', 'verb', 'أتفرج'),
@@ -151,4 +148,14 @@ export const libraryWords = [
   word('leg', 'thing', 'رجلي'),
   word('a_little', 'describe', 'شوي'),
   word('a_lot', 'describe', 'كثير'),
+
+  // Things people make or do
+  word('cake', 'thing', 'كيك'),
+  word('drawing', 'thing', 'رسمة'),
+  word('homework', 'thing', 'واجب'),
+  word('sandwich', 'thing', 'ساندويش'),
+  word('puzzle', 'thing', 'بازل'),
+  word('phone_call', 'thing', 'تلفون'),
+  word('visit', 'thing', 'زيارة'),
+  word('party', 'thing', 'حفلة'),
 ];

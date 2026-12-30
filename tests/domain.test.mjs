@@ -72,7 +72,7 @@ test('custom sizes start from a ready-made size on the bottom row', () => {
   // The empty squares take the next unused words of table 4.2, top row first.
   assert.deepEqual(
     [at(five, 1, 5), at(five, 2, 5), at(five, 3, 5), at(five, 4, 4)],
-    ['play', 'do', 'look', 'open'],
+    ['play', 'give_me', 'look', 'open'],
   );
   assert.equal(at(startingLayout({ columns: 1, rows: 1 }, 'upright', catalogue), 1, 1), 'want');
 });

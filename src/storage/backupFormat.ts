@@ -1,6 +1,7 @@
 // The backup file (C29). Pictures and recordings sit beside it as files.
 import { isValidGrid } from '../domain/grid.ts';
 import { usedMedia, type ProfileData } from '../domain/profileData.ts';
+import { replaceRetiredWords } from '../domain/retiredWords.ts';
 import { repairSettings } from '../domain/settings.ts';
 
 export const backupFormatVersion = 1;
@@ -167,10 +168,12 @@ export function parseBackup(text: string): Backup | BackupProblem {
     return 'damaged';
   }
   return createBackup(
-    value.profiles.map((data) => ({
-      ...data,
-      settings: repairSettings(data.settings),
-    })),
+    value.profiles.map((data) =>
+      replaceRetiredWords({
+        ...data,
+        settings: repairSettings(data.settings),
+      }),
+    ),
     new Date(value.savedAt),
   );
 }

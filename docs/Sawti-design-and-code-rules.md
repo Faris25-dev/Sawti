@@ -138,7 +138,7 @@ The rows and columns in this table are for the **upright** board. The sideways b
 | 3 | 2 | `drink` | أشرب | verb | | | `drinks` |
 | 3 | 3 | `play` | ألعب | verb | | | |
 | 3 | 4 | `more` | كمان | describe | | | |
-| 4 | 1 | `do` | أعمل | verb | | | `do` |
+| 4 | 1 | `give_me` | أعطيني | verb | | أعطوني | |
 | 4 | 2 | `look` | شوف | verb | شوفي | شوفوا | |
 | 4 | 3 | `open` | افتح | verb | افتحي | افتحوا | |
 | 4 | 4 | `come` | تعال | verb | تعالي | تعالوا | |
@@ -163,7 +163,7 @@ Row 1 is the top. The first word in each cell is the right-most square.
 |---|---|---|---|---|
 | 6 | أنا، إنت، كمان | بدي، أروح، ساعدني |  |  |
 | 12 | أنا، إنت، كمان، ساعدني | بدي، أروح، آكل، أشرب | لا، حمّام، خلص، بوجعني |  |
-| 24 | أنا، إنت، هاد، شو، وين، كمان | بدي، بحب، أروح، آكل، أشرب، ألعب | أعمل، شوف، افتح، تعال، ساعدني، استنى | لا، ما، خلص، حمّام، آه، بوجعني |
+| 24 | أنا، إنت، هاد، شو، وين، كمان | بدي، بحب، أروح، آكل، أشرب، ألعب | أعطيني، شوف، افتح، تعال، ساعدني، استنى | لا، ما، خلص، حمّام، آه، بوجعني |
 
 Sizes 2, 4 and 16 are the same in both orientations.
 
@@ -190,8 +190,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 |---|---|---|
 | `food` | الأكل | خبز، رز، جاج، بيض، جبنة، شوربة، تفاح، موز، شوكولاتة |
 | `drinks` | المشروبات | مي، حليب، عصير، شاي |
-| `do` | أعمل (agreed for now, may change) | كيك، رسمة، واجب، شاي، ساندويش، بازل، تلفون، زيارة، حفلة |
-| `verbs` | أفعال | أعطيني، آخذ، أحط، أقعد، أنام، أحكي، أسمع، أقرا، ألبس، أغسل |
+| `verbs` | أفعال | آخذ، أحط، أقعد، أنام، أحكي، أسمع، أقرا، ألبس، أغسل، أطبخ، أرسم، أكتب |
 | `feelings` | مشاعر ووصف | مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش، مش عاجبني، بردان، مشوّب، كبير، صغير |
 | `people` | أشخاص | ماما، بابا، أخوي، أختي، تيتا، سيدو، صاحبي، المعلمة |
 | `places` | أماكن | هون، هناك، البيت، المدرسة، الدكان، الحديقة، المستشفى |
@@ -202,6 +201,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 ### 4.5 Wording
 
 - **W8.** Write what people in Jordan say: "بدي مي", not "أريد ماء". Focus on words that differ between formal Arabic and the dialect, such as "أريد" and "بدي". A Jordanian speaker checks every built-in word and recording.
+- **W17.** Use the verb people really say with each thing: أطبخ كيك، أرسم رسمة، أكتب الواجب. Never use a general "أعمل" for all of them. The ID `do` is retired and never used again.
 - **W9.** One meaning is one symbol with one ID. Its wording changes by dialect: مي in Jordan, موية in Saudi Arabia, مية in Egypt.
 - **W10.** Words and positions may still change after testing with users. Keep them in data files, never in components.
 - **W11.** Once a layout is released, a new version never moves words for an existing profile unless the adult accepts it.
@@ -220,7 +220,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 
 ### 5.2 Words that open a page
 
-- **B6.** "آكل", "أشرب", "أروح", "أعمل" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
+- **B6.** "آكل", "أشرب", "أروح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener
@@ -272,7 +272,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Profiles | One board per user. Copy a profile as a start. | One profile |
 | Folders | Any number: add, rename, reorder, hide, choose a picture | The pages in 4.4 |
 | Words | Add, edit, hide, move | The words in 4.2 and 4.4 |
-| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `do`, `hurts` |
+| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `hurts` |
 | Board size | 2, 4, 6, 12, 16, 24, or custom columns and rows | 24 |
 | Word in each square | Any word, hidden, or empty | The layouts in section 4 |
 | Orientation | Sideways, upright | Sideways on a tablet, upright on a phone |

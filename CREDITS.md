@@ -50,7 +50,6 @@ Mulberry Symbols by Steve Lee, licensed under the Creative Commons Attribution-S
 | dates.png | dates.svg |  |
 | dentist.png | dentist_1a.svg |  |
 | dirty.png | dirty.svg |  |
-| do.png | move_,_to.svg |  |
 | doctor.png | doctor_1a.svg |  |
 | dog.png | dog.svg |  |
 | doll.png | doll.svg |  |

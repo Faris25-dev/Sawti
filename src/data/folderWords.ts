@@ -20,18 +20,7 @@ export const folderWords = [
   word('juice', 'thing', 'عصير'),
   word('tea', 'thing', 'شاي'),
 
-  // do
-  word('cake', 'thing', 'كيك'),
-  word('drawing', 'thing', 'رسمة'),
-  word('homework', 'thing', 'واجب'),
-  word('sandwich', 'thing', 'ساندويش'),
-  word('puzzle', 'thing', 'بازل'),
-  word('phone_call', 'thing', 'تلفون'),
-  word('visit', 'thing', 'زيارة'),
-  word('party', 'thing', 'حفلة'),
-
   // verbs
-  word('give_me', 'verb', 'أعطيني', { group: 'أعطوني' }),
   word('take', 'verb', 'آخذ'),
   word('put', 'verb', 'أحط'),
   word('sit', 'verb', 'أقعد'),
@@ -41,6 +30,9 @@ export const folderWords = [
   word('read', 'verb', 'أقرا'),
   word('get_dressed', 'verb', 'ألبس'),
   word('wash', 'verb', 'أغسل'),
+  word('cook', 'verb', 'أطبخ'),
+  word('draw', 'verb', 'أرسم'),
+  word('write', 'verb', 'أكتب'),
 
   // feelings
   word('happy', 'describe', 'مبسوط', { speakerWoman: 'مبسوطة' }),

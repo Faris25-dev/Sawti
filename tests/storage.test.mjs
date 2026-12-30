@@ -7,6 +7,7 @@ import {
   migrateDatabase,
   migrationSql,
 } from '../src/storage/migrations.ts';
+import { createBackup, parseBackup } from '../src/storage/backupFormat.ts';
 import { ProfileStore } from '../src/storage/profileStore.ts';
 import { createStore, withDatabase } from './helpers.mjs';
 import { SqliteTestDatabase } from './sqliteTestDatabase.mjs';
@@ -359,5 +360,46 @@ test('damaged and newer backups are refused, and an older good one is used', asy
     assert.notEqual(unsafe, good);
     folder.files.set('sawti-backup-1.json', unsafe);
     assert.equal((await store.readBackup()).result, 'damaged');
+  });
+});
+
+test('a board saved with a retired word shows the new one in its square', async () => {
+  await withDatabase(async (database, databasePath) => {
+    const { store } = createStore(database);
+    await store.start();
+    // What an older version of the app saved.
+    const old = (list) =>
+      list.map((item) => (item.symbolId === 'give_me' ? { ...item, symbolId: 'do' } : item));
+    await store.editBoard(old);
+    await store.editBoard((list) => setOpensPage(list, 'play', 'do'));
+    await store.changePage('do', { title: 'old page' });
+    assert.equal(find(store.getState(), 'give_me'), undefined);
+
+    const check = (state) => {
+      const { row, column, word } = find(state, 'give_me');
+      assert.deepEqual([row, column, word.opensPage], [3, 1, null]);
+      assert.equal(state.board.squares.length, 24);
+      assert.equal(find(state, 'play').word.opensPage, null);
+      assert.ok(![...state.board.folders.shown, ...state.board.folders.more]
+        .some((page) => page.id === 'do'));
+    };
+    await reopen(databasePath, async (next) => {
+      check(next.getState());
+      await next.editBoard((list) => clearSquare(list, { row: 1, column: 1 }));
+      assert.equal(next.getState().saveFailed, false);
+    });
+    await reopen(databasePath, (next) => {
+      assert.ok(find(next.getState(), 'give_me'));
+      assert.equal(find(next.getState(), 'i'), undefined);
+    });
+
+    const saved = await new ProfileStore(database).loadProfile(store.getState().profile.id);
+    const backup = createBackup(
+      [{ ...saved, layouts: saved.layouts.map((l) => ({ ...l, placements: old(l.placements) })) }],
+      new Date(),
+    );
+    const [restored] = parseBackup(JSON.stringify(backup)).profiles;
+    const ids = restored.layouts.flatMap((l) => l.placements.map((item) => item.symbolId));
+    assert.ok(ids.includes('give_me') && !ids.includes('do'));
   });
 });

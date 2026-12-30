@@ -70,7 +70,7 @@ export const mainBoard: readonly MainBoardSymbol[] = [
   word('play', 'verb', 'ألعب', 3, 3),
   word('more', 'describe', 'كمان', 3, 4),
 
-  word('do', 'verb', 'أعمل', 4, 1, { opensPage: 'do' }),
+  word('give_me', 'verb', 'أعطيني', 4, 1, { group: 'أعطوني' }),
   word('look', 'verb', 'شوف', 4, 2, { woman: 'شوفي', group: 'شوفوا' }),
   word('open', 'verb', 'افتح', 4, 3, { woman: 'افتحي', group: 'افتحوا' }),
   word('come', 'verb', 'تعال', 4, 4, { woman: 'تعالي', group: 'تعالوا' }),
@@ -98,7 +98,7 @@ export const mainBoard: readonly MainBoardSymbol[] = [
 export const sidewaysMainBoardRows = [
   ['i', 'you', 'this', 'what', 'where', 'more'],
   ['want', 'like', 'go', 'eat', 'drink', 'play'],
-  ['do', 'look', 'open', 'come', 'help', 'wait'],
+  ['give_me', 'look', 'open', 'come', 'help', 'wait'],
   ['no', 'not', 'stop', 'toilet', 'yes', 'hurts'],
 ] as const;
 

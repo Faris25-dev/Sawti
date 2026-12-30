@@ -55,7 +55,6 @@ const pictures: Readonly<Record<string, ImageSourcePropType>> = {
   dates: require('../../assets/symbols/dates.png'),
   dentist: require('../../assets/symbols/dentist.png'),
   dirty: require('../../assets/symbols/dirty.png'),
-  do: require('../../assets/symbols/do.png'),
   doctor: require('../../assets/symbols/doctor.png'),
   dog: require('../../assets/symbols/dog.png'),
   doll: require('../../assets/symbols/doll.png'),

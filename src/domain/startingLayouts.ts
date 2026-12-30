@@ -40,7 +40,7 @@ const startingRows: Record<Orientation, Record<ReadyMadeSize, Rows>> = {
     24: [
       ['i', 'you', 'this', 'what', 'where', 'more'],
       ['want', 'like', 'go', 'eat', 'drink', 'play'],
-      ['do', 'look', 'open', 'come', 'help', 'wait'],
+      ['give_me', 'look', 'open', 'come', 'help', 'wait'],
       ['no', 'not', 'stop', 'toilet', 'yes', 'hurts'],
     ],
   },
@@ -61,7 +61,7 @@ const startingRows: Record<Orientation, Record<ReadyMadeSize, Rows>> = {
       ['i', 'you', 'this', 'what'],
       ['want', 'like', 'go', 'where'],
       ['eat', 'drink', 'play', 'more'],
-      ['do', 'look', 'open', 'come'],
+      ['give_me', 'look', 'open', 'come'],
       ['help', 'wait', 'toilet', 'yes'],
       ['no', 'not', 'stop', 'hurts'],
     ],

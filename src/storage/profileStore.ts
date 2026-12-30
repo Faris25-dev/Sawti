@@ -1,4 +1,5 @@
 import type { ProfileData, SavedLayout } from '../domain/profileData.ts';
+import { replaceRetiredWords } from '../domain/retiredWords.ts';
 import { isValidGrid } from '../domain/grid.ts';
 import { repairSettings } from '../domain/settings.ts';
 import type {
@@ -166,7 +167,7 @@ export class ProfileStore {
     const repaired = decodeSettings(settings);
     const previousGrid = decodePreviousGrid(settings);
 
-    return {
+    return replaceRetiredWords({
       profile: decodeProfile(profile),
       settings: repaired,
       ...(previousGrid ? { previousGrid } : {}),
@@ -211,7 +212,7 @@ export class ProfileStore {
         }),
         hidden: row.hidden === 1,
       })),
-    };
+    });
   }
 
   /**

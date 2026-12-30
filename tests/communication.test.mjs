@@ -23,7 +23,7 @@ test('the approved Jordanian 24-word board uses its fixed right-to-left position
     ['i', 'you', 'this', 'what'],
     ['want', 'like', 'go', 'where'],
     ['eat', 'drink', 'play', 'more'],
-    ['do', 'look', 'open', 'come'],
+    ['give_me', 'look', 'open', 'come'],
     ['help', 'wait', 'toilet', 'yes'],
     ['no', 'not', 'stop', 'hurts'],
   ];
@@ -60,7 +60,7 @@ test('tablet layouts use the approved sideways order while phones remain upright
     [
       ['i', 'you', 'this', 'what', 'where', 'more'],
       ['want', 'like', 'go', 'eat', 'drink', 'play'],
-      ['do', 'look', 'open', 'come', 'help', 'wait'],
+      ['give_me', 'look', 'open', 'come', 'help', 'wait'],
       ['no', 'not', 'stop', 'toilet', 'yes', 'hurts'],
     ],
   );
@@ -86,7 +86,7 @@ test('built-in Arabic wording and listener variants match the approved forms', (
       ['drink', 'أشرب'],
       ['play', 'ألعب'],
       ['more', 'كمان'],
-      ['do', 'أعمل'],
+      ['give_me', 'أعطيني'],
       ['look', 'شوف'],
       ['open', 'افتح'],
       ['come', 'تعال'],
