@@ -24,10 +24,12 @@ type Props = {
   /** The space the board has, to offer only sizes that fit it (W14). */
   boardArea: { width: number; height: number };
   onClose: () => void;
+  /** Goes back to the board with the hidden words showing (S7). */
+  onShowAll: () => void;
 };
 
 /** Setup and editing, behind the adult lock (section 6). */
-export function AdultScreen({ boardArea, onClose }: Props) {
+export function AdultScreen({ boardArea, onClose, onShowAll }: Props) {
   const { profile, saveFailed, backup } = useSawti();
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('words');
   return (
@@ -36,7 +38,10 @@ export function AdultScreen({ boardArea, onClose }: Props) {
         <Text accessibilityRole="header" style={styles.title}>
           {adultCopy.title}
         </Text>
-        <AdultButton label={adultCopy.back} kind="strong" onPress={onClose} />
+        <Buttons>
+          <AdultButton label={adultCopy.showAll} onPress={onShowAll} />
+          <AdultButton label={adultCopy.back} kind="strong" onPress={onClose} />
+        </Buttons>
       </View>
       <View style={styles.tabs}>
         <Buttons>
@@ -88,6 +93,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.page },
   header: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: dimensions.gap,

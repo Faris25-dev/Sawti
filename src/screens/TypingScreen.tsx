@@ -11,11 +11,23 @@ type Props = {
   onSpeak: () => void;
   /** Puts the typed text in the sentence bar, after the chosen words. */
   onAdd: () => void;
+  /** Keeps the text as a quick phrase (B16). */
+  onKeep: () => void;
+  kept: boolean;
   onBack: () => void;
 };
 
 /** Typed text speaks the same way as symbols (B5). */
-export function TypingScreen({ text, layout, onText, onSpeak, onAdd, onBack }: Props) {
+export function TypingScreen({
+  text,
+  layout,
+  onText,
+  onSpeak,
+  onAdd,
+  onKeep,
+  kept,
+  onBack,
+}: Props) {
   const empty = text.trim().length === 0;
   return (
     <>
@@ -59,6 +71,14 @@ export function TypingScreen({ text, layout, onText, onSpeak, onAdd, onBack }: P
             layout={layout}
             disabled={empty}
             onPress={() => onText('')}
+          />
+        </View>
+        <View style={styles.row}>
+          <ControlButton
+            label={kept ? typingCopy.kept : typingCopy.keep}
+            layout={layout}
+            disabled={empty || kept}
+            onPress={onKeep}
           />
         </View>
       </View>

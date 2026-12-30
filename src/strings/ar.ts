@@ -34,6 +34,8 @@ export const typingCopy = {
   speak: 'انطق المكتوب',
   add: 'أضف للجملة',
   clear: 'امسح المكتوب',
+  keep: 'احفظها مع الجمل السريعة',
+  kept: 'محفوظة مع الجمل السريعة',
 } as const;
 
 export const bodyCopy = {
@@ -54,6 +56,7 @@ export const wordTypeNames = {
 
 export const adultCopy = {
   title: 'إعدادات صوتي',
+  showAll: 'أظهر الكلمات المخفية دقيقة',
   back: 'رجوع للوحة',
   cancel: 'إلغاء',
   save: 'احفظ',

@@ -45,6 +45,7 @@ export function SentenceBar({
       {speechFailed ? (
         <Text
           accessibilityLiveRegion="polite"
+          maxFontSizeMultiplier={dimensions.maxTextScale}
           style={[styles.failed, { fontSize: layout.controlText }]}
         >
           {boardCopy.speechUnavailable}
@@ -135,7 +136,9 @@ function Words({
       }
     >
       {sentence.length === 0 ? (
-        <Text style={[styles.hint, text]}>{boardCopy.sentenceEmpty}</Text>
+        <Text maxFontSizeMultiplier={dimensions.maxTextScale} style={[styles.hint, text]}>
+          {boardCopy.sentenceEmpty}
+        </Text>
       ) : (
         sentence.map((word, index) => (
           <View key={index} style={styles.word}>
@@ -146,7 +149,9 @@ function Words({
                 size={layout.sentencePicture}
               />
             ) : null}
-            <Text style={[styles.wordText, text]}>{word.text}</Text>
+            <Text maxFontSizeMultiplier={dimensions.maxTextScale} style={[styles.wordText, text]}>
+              {word.text}
+            </Text>
           </View>
         ))
       )}

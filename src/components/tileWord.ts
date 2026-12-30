@@ -6,6 +6,8 @@ export type TileWord = SpokenWord & {
   type: WordType;
   image?: string;
   hidden: boolean;
+  /** A hidden word that an adult is showing for a moment (S7). */
+  revealed?: boolean;
   /** The page it opens after speaking (B6), when that page has words. */
   opensPage: string | null;
   /** A quick phrase speaks, but does not join the sentence (B16). */

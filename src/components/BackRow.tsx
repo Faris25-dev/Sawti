@@ -28,6 +28,7 @@ export function BackRow({ title, layout, onBack, turn }: Props) {
       />
       <Text
         accessibilityRole="header"
+        maxFontSizeMultiplier={dimensions.maxTextScale}
         style={[styles.title, { fontSize: layout.backText }]}
       >
         {title}

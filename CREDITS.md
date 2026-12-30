@@ -255,3 +255,7 @@ Shared under the Creative Commons Attribution-ShareAlike 4.0 License.
 | here.png |
 | more.png |
 | not.png |
+
+# Credits: words
+
+The main word list uses the Universal Core vocabulary of Project Core, Center for Literacy and Disability Studies, University of North Carolina at Chapel Hill, as a reference. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). See https://www.project-core.com.
