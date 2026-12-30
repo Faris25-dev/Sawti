@@ -1,1 +1,0 @@
-export { childProfiles, categories, symbolCards } from './localData';

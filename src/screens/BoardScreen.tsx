@@ -1,309 +1,394 @@
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import * as Speech from 'expo-speech';
+import { useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Dialog } from '../components/adult/Dialog';
+import { RestoreBackup } from '../components/adult/RestoreBackup';
+import { ControlButton } from '../components/ControlButton';
+import { FolderRow } from '../components/FolderRow';
+import { LargeSentence } from '../components/LargeSentence';
+import { ListenerSwitch } from '../components/ListenerSwitch';
+import { SentenceBar } from '../components/SentenceBar';
+import type { TileSquare, TileWord } from '../components/tileWord';
+import { WordGrid } from '../components/WordGrid';
+import { bodyPageId, phrasesPageId } from '../data/pages';
+import type { BoardSquare, BoardWord, PhraseView } from '../domain/view';
+import { speak, voiceFor, stop, type SpeechRequest } from '../speech/speech';
+import { sawti, useSawti } from '../storage/sawti';
+import { adultCopy, boardCopy } from '../strings/ar';
+import { previewFrameSpace } from '../theme/previewFrame';
+import { colors, dimensions, phoneLayout, tabletLayout } from '../theme/tokens';
+import { AdultScreen } from './adult/AdultScreen';
+import { BodyScreen } from './BodyScreen';
+import { MoreScreen } from './MoreScreen';
+import { PageScreen } from './PageScreen';
+import { addPhrases } from './phrasesPage';
+import { TypingScreen } from './TypingScreen';
 
-import SymbolCard from '../components/SymbolCard';
-import { categories, childProfiles, symbolCards } from '../data';
-import { RootStackParamList } from '../navigation';
-import type { SymbolCard as SymbolCardType } from '../types';
+/** Time to see the pressed square before its page opens (B4, B6). */
+const pageDelay = 700;
+const doubleTapTime = 400;
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Board'>;
+type Place =
+  | { name: 'board' | 'more' | 'typing' | 'adult' }
+  | { name: 'page'; pageId: string };
 
-export default function BoardScreen({ navigation, route }: Props) {
-  const selectedChild = childProfiles.find((child) => child.id === route.params.childId);
-  const gridColumns = selectedChild?.gridColumns ?? 3;
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
-  const [selectedSymbols, setSelectedSymbols] = useState<SymbolCardType[]>([]);
-  const childSymbols = symbolCards
-    .filter((symbol) => symbol.childId === route.params.childId)
-    .filter((symbol) => selectedCategoryId === null || symbol.categoryId === selectedCategoryId)
-    .sort((first, second) => first.order - second.order);
-  const sentenceText =
-    selectedSymbols.length > 0
-      ? selectedSymbols.map((symbol) => symbol.wordArabic).join(' ')
-      : 'الجملة ستظهر هنا';
+const boardView: Place = { name: 'board' };
 
-  const handleSpeak = () => {
-    if (selectedSymbols.length === 0) {
-      return;
-    }
+export function BoardScreen() {
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.screen}>
+        <Board />
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}
 
-    Speech.speak(selectedSymbols.map((symbol) => symbol.wordArabic).join(' '), {
-      language: 'ar',
-    });
+function Board() {
+  const { board, settings, profile, quickPhrases, painPhrases, onlineVoiceAllowed, firstOpen, backup } =
+    useSawti();
+  const window = useWindowDimensions();
+  const [space, setSpace] = useState({ width: window.width, height: window.height });
+  const layout =
+    Math.min(space.width, space.height) >= dimensions.tabletShortSide
+      ? tabletLayout
+      : phoneLayout;
+
+  const [view, setView] = useState<Place>(boardView);
+  const [sentence, setSentence] = useState<readonly TileWord[]>([]);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [speechFailed, setSpeechFailed] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [holdHint, setHoldHint] = useState(false);
+  const [boardArea, setBoardArea] = useState({ width: 0, height: 0 });
+  const [largeText, setLargeText] = useState<string | null>(null);
+  const latestRequest = useRef<object | null>(null);
+  const opening = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const lastTap = useRef({ id: '', time: 0 });
+
+  const show = (next: Place) => {
+    clearTimeout(opening.current);
+    setView(next);
   };
 
-  return (
-    <View style={styles.screen}>
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
+  // Another profile has its own folders and its own conversation.
+  useEffect(() => {
+    clearTimeout(opening.current);
+    setView((now) => (now.name === 'adult' ? now : boardView));
+    setSentence([]);
+    setTyped('');
+  }, [profile.id]);
+  useEffect(
+    () => () => {
+      clearTimeout(opening.current);
+      clearTimeout(hintTimer.current);
+    },
+    [],
+  );
+
+  // Speaking ---------------------------------------------------------------
+
+  const say = (
+    words: SpeechRequest['words'],
+    options: { squareId?: string; showIfSilent?: string } = {},
+  ) => {
+    const request = {};
+    latestRequest.current = request;
+    setSpeechFailed(false);
+    setSpeakingId(options.squareId ?? null);
+    const finish = (failed: boolean) => {
+      if (latestRequest.current !== request) return; // A newer tap took over.
+      setSpeakingId(null);
+      setSpeechFailed(failed);
+      if (failed && options.showIfSilent) setLargeText(options.showIfSilent);
+    };
+    void speak(
+      {
+        words,
+        dialect: profile.dialect,
+        voice: voiceFor(profile),
+        volume: settings.volume,
+        speed: settings.speed,
+        onlineAllowed: onlineVoiceAllowed,
+      },
+      { onEnd: () => finish(false), onError: () => finish(true) },
+    );
+  };
+
+  const pressWord = (word: TileWord) => {
+    const now = Date.now();
+    const repeated =
+      lastTap.current.id === word.symbolId &&
+      now - lastTap.current.time < doubleTapTime;
+    lastTap.current = { id: word.symbolId, time: now };
+    if (settings.ignoreDoubleTaps && repeated) return;
+
+    clearTimeout(opening.current);
+    if (word.joinsSentence) setSentence((current) => [...current, word]);
+    if (!word.joinsSentence) {
+      say([word], { squareId: word.symbolId, showIfSilent: word.text });
+    } else if (settings.speakOn === 'everyTap') {
+      say([word], { squareId: word.symbolId });
+    }
+
+    const { opensPage } = word;
+    if (opensPage) {
+      opening.current = setTimeout(
+        () => setView({ name: 'page', pageId: opensPage }),
+        pageDelay,
+      );
+    } else if (view.name === 'page' && settings.afterWord === 'return') {
+      setView(boardView);
+    }
+  };
+
+  const sayPhrase = (phrase: PhraseView, squareId: string) =>
+    say([phrase], { squareId, showIfSilent: phrase.text });
+
+  // Typed text uses the same voice, volume and speed as the squares (B5).
+  const typedWord = (): TileWord => ({
+    symbolId: 'typed',
+    text: typed.trim(),
+    spoken: typed.trim(),
+    type: 'social',
+    hidden: false,
+    opensPage: null,
+    joinsSentence: true,
+  });
+
+  const clearAll = () => {
+    setSentence([]);
+    setSpeechFailed(false);
+  };
+
+  // Words ------------------------------------------------------------------
+
+  /** A word with no page, or an empty page, must not lead to a blank screen. */
+  const hasWords = (pageId: string) => {
+    const found = sawti.page(pageId);
+    if (!found || found.page.hidden) return false;
+    if (pageId === bodyPageId) return painPhrases.length > 0;
+    return (
+      found.screens.some((squares) => squares.length > 0) ||
+      (pageId === phrasesPageId && quickPhrases.some((phrase) => !phrase.hidden))
+    );
+  };
+
+  const tileWord = (word: BoardWord): TileWord => ({
+    ...word,
+    opensPage: word.opensPage && hasWords(word.opensPage) ? word.opensPage : null,
+    joinsSentence: true,
+  });
+  const tileSquare = (square: BoardSquare): TileSquare => ({
+    ...square,
+    word: tileWord(square.word),
+  });
+
+  // Drawing ----------------------------------------------------------------
+
+  const grid = { layout, settings, speakingId, onWord: pressWord };
+  const page = view.name === 'page' ? sawti.page(view.pageId) : null;
+
+  const drawPage = () => {
+    if (view.name === 'more') {
+      return (
+        <MoreScreen
+          folders={board.folders.more}
+          layout={layout}
+          fullColour={settings.fullColour}
+          onPage={(pageId) => show({ name: 'page', pageId })}
+          onBack={() => show(boardView)}
+        />
+      );
+    }
+    if (view.name === 'typing') {
+      return (
+        <TypingScreen
+          text={typed}
+          layout={layout}
+          onText={setTyped}
+          onSpeak={() => say([typedWord()], { showIfSilent: typed.trim() })}
+          onAdd={() => {
+            setSentence((current) => [...current, typedWord()]);
+            setTyped('');
+          }}
+          onBack={() => show(boardView)}
+        />
+      );
+    }
+    if (!page) return null;
+    if (page.page.id === bodyPageId) {
+      return (
+        <BodyScreen
+          title={page.page.title}
+          phrases={painPhrases}
+          beside={space.width > space.height}
+          layout={layout}
+          settings={settings}
+          speakingId={speakingId}
+          onPhrase={sayPhrase}
+          onBack={() => show(boardView)}
+        />
+      );
+    }
+    const words = page.screens.map((squares) => squares.map(tileSquare));
+    return (
+      <PageScreen
+        key={page.page.id}
+        title={page.page.title}
+        grid={page.grid}
+        screens={
+          page.page.id === phrasesPageId
+            ? addPhrases(
+                words,
+                quickPhrases.map((phrase) => ({
+                  ...phrase,
+                  type: 'social',
+                  opensPage: null,
+                  joinsSentence: false,
+                })),
+                page.grid,
+                settings.folderOverflow === 'basic',
+              )
+            : words
+        }
+        {...grid}
+        onBack={() => show(boardView)}
+      />
+    );
+  };
+
+  const drawBoard = () => (
+    <>
+      <View
+        style={styles.board}
+        onLayout={(event) => {
+          const { width, height } = event.nativeEvent.layout;
+          setBoardArea({ width, height });
+        }}
       >
-        <View style={styles.content}>
-          <View style={styles.childInfoCard}>
-            <Text style={styles.childInfoText}>
-              الطفل: {selectedChild ? selectedChild.name : 'غير موجود'}
-            </Text>
-            <Text style={styles.childInfoText}>الأعمدة: {gridColumns}</Text>
-          </View>
-
-          <View style={styles.sentenceSection}>
-            <View style={styles.sentenceBar}>
-              <Text style={styles.sentenceText}>{sentenceText}</Text>
-            </View>
-            <View style={styles.controlsRow}>
-              <Pressable
-                style={styles.speakButton}
-                onPress={handleSpeak}
-                disabled={selectedSymbols.length === 0}
-              >
-                <Text style={styles.speakButtonText}>Speak</Text>
-              </Pressable>
-              <Pressable
-                style={styles.undoButton}
-                onPress={() => setSelectedSymbols((current) => current.slice(0, -1))}
-                disabled={selectedSymbols.length === 0}
-              >
-                <Text style={styles.undoButtonText}>Undo</Text>
-              </Pressable>
-              <Pressable
-                style={styles.clearButton}
-                onPress={() => setSelectedSymbols([])}
-                disabled={selectedSymbols.length === 0}
-              >
-                <Text style={styles.clearButtonText}>Clear</Text>
-              </Pressable>
-            </View>
-            <Pressable
-              style={styles.manageButton}
-              onPress={() => navigation.navigate('ManageSymbols', { childId: route.params.childId })}
-            >
-              <Text style={styles.manageButtonText}>إدارة الرموز</Text>
-            </Pressable>
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>التصنيفات</Text>
-            <Text style={styles.categoryHint}>اسحب لاختيار التصنيف</Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.pills}
-            >
-              <Pressable
-                style={[styles.pill, selectedCategoryId === null && styles.pillSelected]}
-                onPress={() => setSelectedCategoryId(null)}
-              >
-                <Text
-                  style={[styles.pillText, selectedCategoryId === null && styles.pillTextSelected]}
-                >
-                  الكل
-                </Text>
-              </Pressable>
-              {categories.map((category) => (
-                <Pressable
-                  key={category.id}
-                  style={[styles.pill, selectedCategoryId === category.id && styles.pillSelected]}
-                  onPress={() => setSelectedCategoryId(category.id)}
-                >
-                  <Text
-                    style={[
-                      styles.pillText,
-                      selectedCategoryId === category.id && styles.pillTextSelected,
-                    ]}
-                  >
-                    {category.nameArabic}
-                  </Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>الرموز</Text>
-            <View style={styles.symbolGrid}>
-              {childSymbols.map((symbol) => (
-                <View
-                  key={symbol.id}
-                  style={[styles.symbolCard, { width: `${100 / gridColumns}%` }]}
-                >
-                  <SymbolCard
-                    symbol={symbol}
-                    onPress={() => setSelectedSymbols((current) => [...current, symbol])}
-                  />
-                </View>
-              ))}
-            </View>
-          </View>
+        <WordGrid
+          grid={board.grid}
+          squares={board.squares.map(tileSquare)}
+          label={boardCopy.mainBoard}
+          {...grid}
+        />
+      </View>
+      {board.urgentRow.length > 0 ? (
+        <View style={styles.urgentRow}>
+          <WordGrid
+            grid={{ columns: board.urgentRow.length, rows: 1 }}
+            squares={board.urgentRow.map((word, index) => ({
+              row: 1,
+              column: index + 1,
+              word: tileWord(word),
+            }))}
+            label={boardCopy.urgent}
+            {...grid}
+          />
         </View>
+      ) : null}
+      <FolderRow
+        shown={board.folders.shown}
+        more={board.folders.more.length > 0}
+        layout={layout}
+        fullColour={settings.fullColour}
+        onPage={(pageId) => show({ name: 'page', pageId })}
+        onMore={() => show({ name: 'more' })}
+        onTyping={() => show({ name: 'typing' })}
+      />
+    </>
+  );
+
+  // A short press only says how to open it, so the board is never covered (H7).
+  const settingsButton = (
+    <ControlButton
+      label={holdHint ? boardCopy.holdHint : boardCopy.settings}
+      icon="settings"
+      iconOnly={!layout.wide && !holdHint}
+      layout={layout}
+      width={layout.wide ? layout.controlWidth : layout.turnWidth}
+      onPress={() => {
+        setHoldHint(true);
+        clearTimeout(hintTimer.current);
+        hintTimer.current = setTimeout(() => setHoldHint(false), dimensions.adultHold);
+      }}
+      longPressDelay={dimensions.adultHold}
+      onLongPress={() => {
+        void stop();
+        setSpeakingId(null);
+        setHoldHint(false);
+        show({ name: 'adult' });
+      }}
+    />
+  );
+
+  if (view.name === 'adult') {
+    return (
+      <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
+        <AdultScreen boardArea={boardArea} onClose={() => show(boardView)} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[styles.content, { padding: layout.padding }]}
+        onLayout={(event) => {
+          const { width, height } = event.nativeEvent.layout;
+          setSpace({ width, height });
+        }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <SentenceBar
+          sentence={sentence}
+          speechFailed={speechFailed}
+          layout={layout}
+          onSpeak={() =>
+            say(sentence, {
+              showIfSilent: sentence.map((word) => word.text).join(' '),
+            })
+          }
+          onUndo={() => setSentence((current) => current.slice(0, -1))}
+          onClear={clearAll}
+          stacked={space.width < dimensions.wideSentenceBar}
+          settingsButton={settingsButton}
+        >
+          <ListenerSwitch
+            listener={profile.listener}
+            layout={layout}
+            onChange={(listener) => void sawti.updateProfile({ listener })}
+          />
+        </SentenceBar>
+        {drawPage() ?? drawBoard()}
       </ScrollView>
+      {/* The first time only: start new, or bring back a copy (S10). */}
+      {firstOpen && backup.supported ? (
+        <Dialog
+          title={adultCopy.firstOpen}
+          cancelLabel={adultCopy.startNew}
+          onClose={() => void sawti.updateSettings({})}
+        >
+          <RestoreBackup />
+        </Dialog>
+      ) : null}
+      {largeText === null ? null : (
+        <LargeSentence
+          text={largeText}
+          layout={layout}
+          onClose={() => setLargeText(null)}
+        />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  scrollView: {
-    width: '100%',
-    flex: 1,
-  },
-  scrollContent: {
-    paddingVertical: 16,
-  },
-  content: {
-    width: '100%',
-    maxWidth: 480,
-    alignSelf: 'center',
-    paddingHorizontal: 16,
-    gap: 18,
-  },
-  childInfoCard: {
-    backgroundColor: '#f3f4f6',
-    borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    gap: 6,
-  },
-  childInfoText: {
-    color: '#111827',
-    fontSize: 16,
-    fontWeight: '600',
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  sentenceSection: {
-    gap: 10,
-  },
-  sentenceBar: {
-    backgroundColor: '#111827',
-    borderRadius: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-  },
-  sentenceText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: '700',
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  sentenceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  controlsRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: 10,
-  },
-  speakButton: {
-    backgroundColor: '#dbeafe',
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-  },
-  speakButtonText: {
-    color: '#1d4ed8',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  manageButton: {
-    alignSelf: 'flex-end',
-    backgroundColor: '#f3f4f6',
-    borderRadius: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderWidth: 1,
-    borderColor: '#e5e7eb',
-  },
-  manageButtonText: {
-    color: '#111827',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  undoButton: {
-    backgroundColor: '#e5e7eb',
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-  },
-  undoButtonText: {
-    color: '#111827',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  clearButton: {
-    backgroundColor: '#e5e7eb',
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-  },
-  clearButtonText: {
-    color: '#111827',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  section: {
-    width: '100%',
-    gap: 10,
-  },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  pills: {
-    flexDirection: 'row',
-    gap: 8,
-    paddingHorizontal: 4,
-    paddingVertical: 4,
-  },
-  pill: {
-    backgroundColor: '#f3f4f6',
-    borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 999,
-    paddingVertical: 10,
-    paddingHorizontal: 18,
-    flexShrink: 0,
-    alignSelf: 'flex-start',
-  },
-  pillSelected: {
-    backgroundColor: '#111827',
-    borderColor: '#111827',
-  },
-  pillText: {
-    color: '#111827',
-    fontSize: 14,
-    fontWeight: '600',
-    includeFontPadding: false,
-  },
-  pillTextSelected: {
-    color: '#fff',
-  },
-  categoryHint: {
-    marginTop: 0,
-    color: '#6b7280',
-    fontSize: 12,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  symbolGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginHorizontal: -6,
-  },
-  symbolCard: {
-    marginBottom: 12,
-  },
+  screen: { flex: 1, backgroundColor: colors.page },
+  board: { flexGrow: 1, flexShrink: 0 },
+  content: { flexGrow: 1, gap: dimensions.gap },
+  urgentRow: { height: dimensions.urgentRowHeight },
 });

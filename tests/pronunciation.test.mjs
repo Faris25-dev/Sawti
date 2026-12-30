@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { pronunciationJo } from '../src/data/pronunciation.ts';
+import { builtInCatalogue } from '../src/domain/catalogue.ts';
+import { withDiacritics } from '../src/domain/pronunciation.ts';
+import { SpeechEngine } from '../src/speech/engine.ts';
+
+const bare = (text) => text.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا');
+const read = (text) => withDiacritics(text, 'jo');
+
+test('every built-in word and phrase has diacritics for the voice', () => {
+  const missing = [...builtInCatalogue.symbols.values(), ...builtInCatalogue.phrases]
+    .flatMap(({ wording: { jo } }) => [jo.base, jo.feminine, jo.plural])
+    .filter(Boolean)
+    .flatMap((form) => form.text.split(' '))
+    .filter((word) => read(word) === word);
+  assert.deepEqual(missing, []);
+});
+
+test('only diacritics change, never the letters', () => {
+  for (const [shown, spoken] of Object.entries(pronunciationJo)) {
+    assert.equal(bare(spoken), bare(shown));
+  }
+  assert.equal(bare(read('بدي 2 كنافة، هسا!')), 'بدي 2 كنافة، هسا!');
+});
+
+test('words are read from a sentence, joined to و, or typed without hamza', () => {
+  assert.equal(read('بدي مي'), 'بِدِّي مَيّ');
+  assert.equal(read('وبطني'), 'وْبَطْنِي');
+  assert.equal(read('وين'), 'وِين');
+  assert.equal(read('اروح'), 'أَرُوح');
+  assert.equal(read('حمّام'), 'حَمَّام');
+});
+
+test('forms that look alike stay apart, and typed vowels are kept', () => {
+  assert.equal(read('استنى'), 'اِسْتَنَّى');
+  assert.equal(read('استني'), 'اِسْتَنِّي');
+  assert.equal(read('إنت'), 'إِنْتَ');
+  assert.equal(read('إنتِ'), 'إِنْتِ');
+  assert.equal(read('سمحتَ'), 'سمحتَ');
+  assert.equal(withDiacritics('بدي', 'eg'), 'بدي');
+});
+
+test('the online and device voices both get the diacritics', async () => {
+  const heard = [];
+  const engine = new SpeechEngine({
+    recorded: () => undefined,
+    generated: () => undefined,
+    playClip: async () => { throw new Error('offline'); },
+    playDevice: async (text) => { heard.push(['device', text]); },
+  });
+  engine.setOnlineVoice({
+    getAudio: async (text) => { heard.push(['online', text]); return 'data:,'; },
+  });
+  await engine.speak(
+    { words: [{ symbolId: 'typed', text: 'بدي مي', spoken: 'بدي مي' }], dialect: 'jo', onlineAllowed: true },
+    { onError: assert.fail },
+  );
+  assert.deepEqual(heard, [['online', 'بِدِّي مَيّ'], ['device', 'بِدِّي مَيّ']]);
+});

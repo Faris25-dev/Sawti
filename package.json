@@ -2,29 +2,41 @@
   "name": "sawti",
   "version": "1.0.0",
   "main": "index.ts",
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.19",
+    "expo": "~58.1.5",
+    "expo-audio": "~58.0.12",
+    "expo-file-system": "~58.0.18",
+    "expo-image-picker": "~58.0.10",
+    "expo-localization": "~58.0.5",
+    "expo-speech": "~58.0.4",
+    "expo-sqlite": "~58.0.20",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test-reporter=spec --test tests/*.test.mjs",
+    "check": "pnpm typecheck && pnpm test",
+    "audio:index": "node scripts/index-audio.mjs",
+    "audio:missing": "node --experimental-strip-types scripts/list-missing-audio.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "build:apk": "expo prebuild --platform android --clean && cd android && ./gradlew assembleRelease"
   },
-  "dependencies": {
-    "@react-navigation/native": "^7.2.4",
-    "@react-navigation/native-stack": "^7.15.1",
-    "expo": "~54.0.33",
-    "expo-speech": "~14.0.8",
-    "expo-status-bar": "~3.0.9",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-native": "0.81.5",
-    "react-native-gesture-handler": "~2.28.0",
-    "react-native-safe-area-context": "~5.6.0",
-    "react-native-screens": "~4.16.0",
-    "react-native-web": "^0.21.0"
-  },
-  "devDependencies": {
-    "@types/react": "~19.1.0",
-    "typescript": "~5.9.2"
-  },
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=22.13"
+  }
 }
