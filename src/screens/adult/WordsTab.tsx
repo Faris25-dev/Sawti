@@ -38,6 +38,7 @@ export function WordsTab({ onDragging }: Props) {
   const [moving, setMoving] = useState(false);
   const [target, setTarget] = useState<Square | null>(null);
   const [picking, setPicking] = useState(false);
+  const [topicId, setTopicId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [warning, setWarning] = useState<BoardChange | null>(null);
   const [undo, setUndo] = useState<(() => Promise<void>) | null>(null);
@@ -284,6 +285,8 @@ export function WordsTab({ onDragging }: Props) {
       {picking ? (
         <WordPicker
           title={adultCopy.addExisting}
+          topicId={topicId}
+          onTopic={setTopicId}
           onPick={({ symbolId }) => {
             setPicking(false);
             put(symbolId);

@@ -1,8 +1,8 @@
 import { word } from './word.ts';
 
 // Extra words with pictures. They are on no page: an adult finds them in the
-// editor and chooses where they go. A Jordanian speaker still has to check
-// أشوت، حرام، بوت and لزقة (W8).
+// editor and chooses where they go. The words by topic are in library/.
+// A Jordanian speaker still has to check أشوت، حرام، بوت and لزقة (W8).
 export const libraryWords = [
   // More food
   word('yogurt', 'thing', 'لبن'),

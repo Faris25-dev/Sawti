@@ -1,5 +1,6 @@
 import { painPhrases } from '../data/bodyParts.ts';
 import { folderWords } from '../data/folderWords.ts';
+import { topicWords } from '../data/library/index.ts';
 import { libraryWords } from '../data/libraryWords.ts';
 import { mainBoard, type MainBoardSymbol } from '../data/mainBoard.ts';
 import { pages } from '../data/pages.ts';
@@ -59,7 +60,7 @@ export function createCatalogue(content: {
 
 /** Everything that ships with the app (sections 4.2 and 4.4). */
 export const builtInCatalogue: Catalogue = createCatalogue({
-  folderWords: [...folderWords, ...libraryWords],
+  folderWords: [...folderWords, ...libraryWords, ...topicWords],
   pages,
   phrases: [...quickPhrases, ...painPhrases],
 });

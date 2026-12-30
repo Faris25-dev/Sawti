@@ -2,18 +2,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { pronunciationJo } from '../src/data/pronunciation.ts';
 import { builtInCatalogue } from '../src/domain/catalogue.ts';
+import { pickWords } from '../src/domain/library.ts';
 import { withDiacritics } from '../src/domain/pronunciation.ts';
 import { SpeechEngine } from '../src/speech/engine.ts';
 
 const bare = (text) => text.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا');
+const vowels = /[\u064B-\u0652]/;
 const read = (text) => withDiacritics(text, 'jo');
 
 test('every built-in word and phrase has a checked spelling for the voice', () => {
   const missing = [...builtInCatalogue.symbols.values(), ...builtInCatalogue.phrases]
     .flatMap(({ wording: { jo } }) => [jo.base, jo.feminine, jo.plural])
     .filter(Boolean)
-    .flatMap((form) => form.text.split(' '))
-    .filter((word) => read(word) === word && pronunciationJo[word] !== word);
+    .flatMap((form) => (form.spoken ?? form.text).split(' '))
+    .filter((word) => !vowels.test(read(word)) && pronunciationJo[word] === undefined);
   assert.deepEqual(missing, []);
 });
 
@@ -58,4 +60,21 @@ test('the online and device voices both get the diacritics', async () => {
     { onError: assert.fail },
   );
   assert.deepEqual(heard, [['online', 'بِدِّي my'], ['device', 'بِدِّي مي']]);
+});
+
+test('library words help typed text, and the checked list wins', () => {
+  assert.equal(read('كتاب'), 'كْتَاب');
+  assert.equal(read('أكل'), 'آكُل');
+  // "ألفّ" and "ألف" look the same without the shadda, so neither is guessed.
+  assert.equal(read('ألف'), 'ألف');
+});
+
+test('search finds a word by its own text first, then by its formal name', () => {
+  const word = (symbolId, text, find) => ({ symbolId, text, find, builtIn: true });
+  const words = [word('cat', 'بسة'), word('a', 'مصاري', 'نقود'), word('b', 'نقود زمان')];
+  assert.deepEqual(pickWords(words, [], null, 'نقود').map((item) => item.symbolId), ['b', 'a']);
+  assert.deepEqual(
+    pickWords(words, [{ id: 't', title: 't', words: ['a', 'gone'] }], 't', '').map((item) => item.symbolId),
+    ['a'],
+  );
 });

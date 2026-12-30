@@ -32,6 +32,8 @@ export type SymbolItem = {
   image: string;
   wording: Partial<Record<Dialect, Wording>>;
   builtIn: boolean;
+  /** Other names an adult may search for, such as the formal Arabic one. */
+  find?: string;
   urgent?: boolean;
   /** The page this word opens unless an adult changes it (B6). */
   opensPage?: string;

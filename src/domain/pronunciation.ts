@@ -1,3 +1,4 @@
+import { topicWords } from '../data/library/index.ts';
 import { pronunciationJo } from '../data/pronunciation.ts';
 import type { Dialect } from './types.ts';
 
@@ -11,22 +12,34 @@ const bare = (word: string) => word.replace(allMarks, '');
 const loose = (word: string) =>
   bare(word).replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 
-function indexBy(key: (word: string) => string): Map<string, string> {
+function indexBy(
+  key: (word: string) => string,
+  spellings: readonly (readonly [string, string])[],
+): Map<string, string> {
   const index = new Map<string, string>();
   const unclear = new Set<string>();
-  for (const [word, spoken] of Object.entries(pronunciationJo)) {
+  for (const [word, spoken] of spellings) {
     const name = key(word);
     // Two words that look the same, such as استنى and استني, are not guessed.
-    if (index.has(name)) unclear.add(name);
+    if (index.has(name) && index.get(name) !== spoken) unclear.add(name);
     index.set(name, spoken);
   }
   for (const name of unclear) index.delete(name);
   return index;
 }
 
-const written = new Map(Object.entries(pronunciationJo));
-const bareWords = indexBy(bare);
-const looseWords = indexBy(loose);
+const checked = Object.entries(pronunciationJo);
+const written = new Map(checked);
+const bareWords = indexBy(bare, checked);
+const looseWords = indexBy(loose, checked);
+// The single words of the library also help typed text. The list above wins.
+const libraryForms = topicWords
+  .flatMap(({ wording: { jo } }) => [jo?.base, jo?.feminine, jo?.plural])
+  .flatMap((form): [string, string][] =>
+    form?.spoken && !form.text.includes(' ') ? [[form.text, form.spoken]] : [],
+  );
+const bareLibrary = indexBy(bare, libraryForms);
+const looseLibrary = indexBy(loose, libraryForms);
 
 function find(word: string): string | undefined {
   return (
@@ -36,7 +49,9 @@ function find(word: string): string | undefined {
       ? word
       : (written.get(bare(word)) ??
         bareWords.get(bare(word)) ??
-        looseWords.get(loose(word))))
+        looseWords.get(loose(word)) ??
+        bareLibrary.get(bare(word)) ??
+        looseLibrary.get(loose(word))))
   );
 }
 

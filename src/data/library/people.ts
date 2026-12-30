@@ -1,0 +1,46 @@
+import { topic } from './topic.ts';
+
+export const people = [
+  topic('family', 'عيلة وناس', 'person', [
+    'mum', 'dad', 'brother', 'sister', 'grandma', 'grandpa', 'friend',
+    ['my_family', 'عِيلْتِي', { find: 'عائلتي أسرتي' }], ['my_parents', 'أَهْلِي'],
+    ['my_son', 'اِبْنِي'], ['my_daughter', 'بِنْتِي'], ['my_husband', 'جُوزِي', { find: 'زوجي' }], ['my_wife', 'مَرْتِي', { find: 'زوجتي' }],
+    ['uncle_paternal', 'عَمُّو', { find: 'عم' }], ['aunt_paternal', 'عَمْتُو', { find: 'عمة' }], ['uncle_maternal', 'خَالُو', { find: 'خال' }], ['aunt_maternal', 'خَالْتُو', { find: 'خالة' }],
+    ['cousin_m', 'اِبِن عَمِّي'], ['cousin_f', 'بِنْت عَمِّي'], ['cousin_m_maternal', 'اِبِن خَالِي'], ['cousin_f_maternal', 'بِنْت خَالِي'],
+    ['my_siblings', 'إِخْوَاتِي'], ['twin', 'تَوْأَم'], ['friend_f', 'صَاحِبْتِي', { find: 'صديقتي' }], ['friends', 'صْحَابِي', { find: 'أصدقائي' }],
+    ['baby', 'بِيبِي', { find: 'رضيع طفل' }], ['boy', 'وَلَد'], ['girl', 'بِنْت'], ['kids', 'وْلَاد', { find: 'أطفال' }],
+    ['man', 'زَلَمِة', { find: 'رجل' }], ['woman', 'مَرَة', { find: 'امرأة' }], ['young_man', 'شَبّ', { find: 'شاب' }], ['young_woman', 'صَبِيِّة', { find: 'شابة' }],
+    ['old_man', 'خِتْيَار', { find: 'عجوز مسن' }], ['old_woman', 'خِتْيَارَة', { find: 'عجوز مسنة' }], ['neighbour', 'جَارْنَا', { find: 'جار' }], ['neighbour_f', 'جَارِتْنَا', { find: 'جارة' }],
+    ['people_word', 'نَاس'], ['stranger', 'شَخْص غَرِيب'],
+  ]),
+  topic('jobs', 'شغل ومهن', 'person', [
+    'teacher', 'doctor', 'nurse', 'dentist',
+    ['teacher_m', 'الأُسْتَاذ', { find: 'المعلم' }], ['doctor_f', 'دُكْتُورَة'], ['nurse_m', 'مُمَرِّض'], ['headteacher', 'المُدِيرَة', { find: 'المدير' }],
+    ['speech_therapist', 'أَخِصَّائِيِّة النُّطُق', { find: 'معالجة' }], ['physiotherapist', 'أَخِصَّائِي العِلَاج الطَّبِيعِي'], ['occupational_therapist', 'أَخِصَّائِيِّة العِلَاج الوَظِيفِي'],
+    ['pharmacist', 'صِيدَلَانِي'], ['policeman', 'شُرْطِي'], ['fireman', 'رَجُل إِطْفَا', { find: 'إطفائي' }], ['soldier', 'جُنْدِي', { find: 'جيش' }], ['bus_driver', 'شُوفِير', { find: 'سائق' }],
+    ['pilot', 'طَيَّار'], ['engineer', 'مُهَنْدِس'], ['builder', 'عَامِل بِنَا'], ['carpenter', 'نَجَّار'], ['electrician', 'كَهْرَبْجِي', { find: 'كهربائي' }],
+    ['plumber', 'مَوَاسِرْجِي', { find: 'سباك' }], ['mechanic', 'مِيكَانِيكِي'], ['cook_person', 'شِيف', { find: 'طباخ' }], ['baker', 'خَبَّاز'], ['butcher', 'لَحَّام', { find: 'جزار' }],
+    ['barber', 'حَلَّاق'], ['seller', 'بَيَّاع', { find: 'بائع' }], ['farmer', 'مُزَارِع'], ['cleaner', 'عَامِل نَظَافِة'], ['guard', 'حَارِس'], ['waiter', 'جَرْسُون', { find: 'نادل' }],
+    ['imam', 'شِيخ الجَامِع', { find: 'إمام' }], ['priest', 'خُورِي', { find: 'قسيس' }], ['singer', 'مُغَنِّي'], ['actor', 'مُمَثِّل'], ['artist', 'رَسَّام'], ['footballer', 'لَاعِب فُطْبُول'], ['coach', 'مُدَرِّب'],
+    ['king', 'مَلِك'], ['queen', 'مَلِكَة'], ['prince', 'أَمِير'], ['princess', 'أَمِيرَة'], ['superhero', 'بَطَل'],
+  ]),
+  topic('body_library', 'جسم', 'thing', [
+    'head', 'eye', 'ear', 'tooth', 'throat', 'chest', 'tummy', 'back', 'arm', 'leg',
+    ['my_body', 'جِسْمِي'], ['hair', 'شَعْرِي'], ['face', 'وِجْهِي', { find: 'وجه' }], ['forehead', 'جْبِينِي', { find: 'جبهة' }], ['eyebrows', 'حَوَاجْبِي'], ['eyelashes', 'رْمُوشِي'],
+    ['nose', 'مُنْخَارِي', { find: 'أنف خشم' }], ['mouth', 'ثُمِّي', { find: 'فم تمي' }], ['lips', 'شْفَافِي', { find: 'شفاه' }], ['tongue', 'لْسَانِي'], ['cheek', 'خَدِّي'], ['chin', 'دَقْنِي', { find: 'ذقن لحية' }],
+    ['neck', 'رَقَبْتِي'], ['shoulder', 'كِتْفِي'], ['elbow', 'كُوعِي', { find: 'مرفق' }], ['hand', 'كَفِّي', { find: 'يد' }], ['finger', 'إِصْبَعِي'], ['nails', 'أَضَافْرِي', { find: 'أظافر' }],
+    ['knee', 'رُكُبْتِي'], ['foot', 'قَدَمِي'], ['toe', 'إِصْبَع رِجْلِي'], ['heel', 'كَعْبِي'], ['skin', 'جِلْدِي', { find: 'بشرة' }], ['bone', 'عَظْمِي'], ['heart', 'قَلْبِي'], ['stomach', 'مِعِدْتِي'], ['belly_button', 'سُرِّتِي'],
+    ['moustache', 'شَنَب', { find: 'شارب' }],
+  ]),
+  topic('health', 'صحة', 'thing', [
+    'hurts', 'hospital', 'plaster', 'wheelchair',
+    ['medicine_word', 'دَوَا', { find: 'دواء علاج' }], ['pill', 'حَبِّة دَوَا', { find: 'قرص' }], ['syrup', 'شَرَاب الدَّوَا'], ['injection', 'إِبْرِة', { find: 'حقنة' }], ['vaccine', 'مَطْعُوم', { find: 'تطعيم لقاح' }],
+    ['drops', 'قَطْرَة'], ['inhaler', 'بَخَّاخ', { find: 'ربو' }], ['thermometer', 'مِيزَان حَرَارَة'], ['bandage', 'شَاش', { find: 'ضمادة' }], ['cast', 'جِبْس'], ['crutches', 'عُكَّازَات'], ['walker', 'وُوكَر', { find: 'مشاية' }],
+    ['hearing_aid', 'سَمَّاعِة أُذُن', { find: 'سماعات طبية' }], ['braces', 'تَقْوِيم أَسْنَان'], ['ambulance', 'إِسْعَاف'], ['clinic', 'عِيَادِة'], ['pharmacy', 'صِيدَلِيِّة'], ['blood_test', 'فَحْص دَم'],
+    ['fever', 'حَرَارَة', { type: 'refuse', find: 'حمى سخونة' }], ['a_cold', 'رَشِح', { type: 'refuse', find: 'زكام' }], ['flu', 'إِنْفْلْوَنْزَا', { type: 'refuse' }], ['cough_noun', 'قَحَّة', { type: 'refuse', find: 'سعال' }],
+    ['headache', 'وَجَع رَاس', { type: 'refuse', find: 'صداع' }], ['stomach_ache', 'مَغِص', { type: 'refuse' }], ['i_vomited', 'اِسْتَفْرَغِت', { type: 'refuse', find: 'تقيأت' }], ['nausea', 'نَفْسِي لَاعْيِة', { type: 'refuse', find: 'غثيان' }],
+    ['diarrhoea', 'إِسْهَال', { type: 'refuse' }], ['constipation', 'إِمْسَاك', { type: 'refuse' }], ['wound', 'جُرُح', { type: 'refuse' }], ['blood', 'دَمّ', { type: 'refuse' }], ['burn', 'حَرِق', { type: 'refuse' }], ['swollen', 'وَارِم', { type: 'refuse', find: 'منتفخ' }],
+    ['it_itches', 'بِحِكّْنِي', { type: 'refuse', find: 'حكة' }], ['allergy', 'حَسَاسِيِّة', { type: 'refuse' }], ['i_fell', 'وْقِعِت', { type: 'refuse', find: 'سقطت' }], ['cant_breathe', 'مِش قَادِر أَتْنَفَّس', { speakerWoman: 'مِش قَادْرَة أَتْنَفَّس', type: 'refuse' }],
+    ['need_doctor', 'بِدِّي دُكْتُور', { type: 'refuse' }], ['emergency', 'طَوَارِئ', { type: 'refuse' }], ['pain_word', 'وَجَع', { type: 'refuse', find: 'ألم' }], ['feel_unwell', 'حَاسِس حَالِي تَعْبَان', { speakerWoman: 'حَاسِّة حَالِي تَعْبَانِة', type: 'refuse' }],
+  ]),
+];

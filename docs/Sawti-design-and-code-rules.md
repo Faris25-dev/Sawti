@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.14, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.15, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -201,7 +201,13 @@ Sizes 2, 4 and 16 are the same in both orientations.
 
 **Quick phrases:** أعطيني وقت، ما فهمت، عيدها لو سمحت، مش هيك قصدي، بدي دواي، بدي أرتاح، احكي مع أهلي.
 
-### 4.5 Wording
+### 4.5 Word library
+
+- **W19.** The library holds more than 1,400 everyday Jordanian words, by topic. They are on no board until an adult adds them, so a new profile still starts with the 24 words in 4.2. A word that is not in the library can be typed or added by the adult.
+- **W20.** In the editor, **اختار كلمة موجودة** opens the topics. A search looks in all of them and also accepts the formal Arabic name, so "قطة" finds "بسة". The next word starts in the topic that was open last.
+- **W21.** A library word may have no picture yet. Its square then shows only the word, also when the profile shows pictures only. The adult can choose a picture for it (S11).
+
+### 4.6 Wording
 
 - **W8.** Write what people in Jordan say: "بدي مي", not "أريد ماء". Focus on words that differ between formal Arabic and the dialect, such as "أريد" and "بدي". A Jordanian speaker checks every built-in word and recording.
 - **W17.** Use the verb people really say with each thing: أطبخ كيك، أرسم رسمة، أكتب الواجب. Never use a general "أعمل" for all of them. The ID `do` is retired and never used again.

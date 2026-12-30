@@ -305,6 +305,9 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'متفاجئ': 'مِتْفَاجِئ',
   'متفاجئة': 'مِتْفَاجْئِة',
 
+  // The month
+  'آب': 'آب',
+
   // Greetings
   'مرحبا': 'مَرْحَبَا',
   'باي': 'بَاي',

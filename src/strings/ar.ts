@@ -67,6 +67,8 @@ export const adultCopy = {
   saveFailed: 'التعديل ظاهر، بس ما انحفظ على الجهاز. جرّب تعدّل مرة ثانية.',
   search: 'دوّر على كلمة',
   nothingFound: 'ما في كلمة بهالاسم.',
+  allTopics: 'كل المواضيع',
+  myWords: 'كلمات أضفتها',
 
   tabWords: 'الكلمات',
   tabFolders: 'المجلدات',

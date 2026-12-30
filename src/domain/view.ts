@@ -24,6 +24,8 @@ export type BoardWord = SpokenWord & {
   opensPage: string | null;
   /** Mark it in edit mode: this is the Jordanian wording (C8). */
   missingDialect: boolean;
+  /** Other names an adult may search for. */
+  find?: string;
 };
 
 export type BoardSquare = { row: number; column: number; word: BoardWord };
@@ -70,6 +72,7 @@ function boardWord(
     hidden,
     opensPage: opensPage === undefined ? (symbol.opensPage ?? null) : opensPage,
     missingDialect: chooseForm(symbol, data.profile).missingDialect,
+    ...(symbol.find ? { find: symbol.find } : {}),
   };
 }
 

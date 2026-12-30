@@ -3,6 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { amounts, bodyParts, painPhraseId } from '../src/data/bodyParts.ts';
+import { libraryTopics, topicWords } from '../src/data/library/index.ts';
 import { bodyPageId } from '../src/data/pages.ts';
 import { builtInCatalogue } from '../src/domain/catalogue.ts';
 import { AppStore } from '../src/storage/appStore.ts';
@@ -45,12 +46,14 @@ test('every body part has its full sentences', () => {
   assert.equal(arm.wording.jo.base.text, 'إيدي بتوجعني');
 });
 
-test('every word has a picture, listed in the code and in the credits', async () => {
+test('every word outside the library has a picture, listed in the code and in the credits', async () => {
+  const library = new Set(topicWords.map((word) => word.id));
   const withoutPicture = ['not_adj', 'labneh', 'mansaf'];
   const code = await readFile(path.join(root, 'src/components/symbolPictures.ts'), 'utf8');
   const credits = await readFile(path.join(root, 'CREDITS.md'), 'utf8');
   const images = new Set(
     [...builtInCatalogue.symbols.values(), ...builtInCatalogue.phrases]
+      .filter((item) => !library.has(item.id))
       .map((item) => item.image)
       .filter((image) => image && !withoutPicture.includes(image)),
   );
@@ -89,4 +92,29 @@ test('a preview saves nothing, and turning the board forgets the old size', asyn
   });
   assert.ok(!store.getState().canRestoreBoard);
   assert.ok(store.words().some((word) => word.symbolId === 'bread'));
+});
+
+test('the library shows every word once and says what it shows', () => {
+  const { symbols } = builtInCatalogue;
+  const listed = libraryTopics.flatMap((topic) => {
+    assert.equal(new Set(topic.words).size, topic.words.length, topic.id);
+    return topic.words;
+  });
+  for (const id of listed) assert.ok(symbols.has(id), id);
+  // A second "تلفون", from an older version.
+  const missing = [...symbols.keys()].filter((id) => !listed.includes(id));
+  assert.deepEqual(missing, ['phone_call']);
+
+  const bare = (text) => text.replace(/[\u064B-\u0652\u0670]/g, '');
+  const texts = new Set();
+  for (const { id, wording } of symbols.values()) {
+    const { text } = wording.jo.base;
+    if (id !== 'phone_call') assert.ok(!texts.has(text), `${text} is there twice`);
+    texts.add(text);
+  }
+  for (const { wording } of topicWords) {
+    for (const form of [wording.jo.base, wording.jo.feminine, wording.jo.plural]) {
+      if (form?.spoken) assert.equal(bare(form.spoken), bare(form.text));
+    }
+  }
 });

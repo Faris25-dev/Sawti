@@ -104,10 +104,12 @@ if (!result.canceled) {
 | `folderWords.ts` | The words on the folder pages |
 | `pages.ts` | The folders and the order of their words |
 | `libraryWords.ts` | Extra words with pictures. They are on no page until an adult adds them in the editor |
+| `library/` | The big word library, one file for each group of topics. Each word has its ID and its spelling with diacritics. `find` holds other names to search for |
 | `bodyParts.ts` | The body page and its full sentences |
 
 `domain/catalogue.ts` joins them. To add a word: add it to `folderWords.ts`, put its ID at the end of its page in `pages.ts`, save its picture as `assets/symbols/<word id>.png`, and add that picture to `components/symbolPictures.ts` and `CREDITS.md`. `pnpm test` finds a missing one.
 
+- To add a library word, add one line to its topic in `library/`. It needs no picture. The square shows the word without diacritics, so write `text` only when a mark must show.
 - Page IDs must be the ones in section 4.4, such as `food` and `people`.
 - `food`, `drinks`, `toys` and `openable` have `inFolderRow: false`, because only a word opens them.
 - After a release, add new words only at the end of a page, so no word moves (W11).
