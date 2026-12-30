@@ -31,19 +31,7 @@ export const libraryWords = [
   word('labneh', 'thing', 'لبنة'),
   word('mansaf', 'thing', 'منسف'),
 
-  // Things to play with
-  word('ball', 'thing', 'طابة'),
-  word('doll', 'thing', 'عروسة'),
-  word('toy_car', 'thing', 'سيارة لعبة'),
-  word('blocks', 'thing', 'مكعبات'),
-  word('teddy', 'thing', 'دبدوب'),
-  word('bubbles', 'thing', 'فقاعات'),
-  word('balloon', 'thing', 'بالون'),
-  word('swing', 'thing', 'مرجيحة'),
-  word('slide', 'thing', 'سحسيلة'),
-  word('bicycle', 'thing', 'بسكليت'),
-  word('music', 'thing', 'موسيقى'),
-  word('colours', 'thing', 'ألوان'),
+  // More things
   word('phone', 'thing', 'تلفون'),
 
   // Things to open
@@ -154,7 +142,6 @@ export const libraryWords = [
   word('drawing', 'thing', 'رسمة'),
   word('homework', 'thing', 'واجب'),
   word('sandwich', 'thing', 'ساندويش'),
-  word('puzzle', 'thing', 'بازل'),
   word('phone_call', 'thing', 'تلفون'),
   word('visit', 'thing', 'زيارة'),
   word('party', 'thing', 'حفلة'),

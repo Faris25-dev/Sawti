@@ -41,6 +41,8 @@ export type ProfileSettings = {
   urgentRow: boolean;
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
+  /** Seconds before the whole sentence is said by itself. 0 is off (B19). */
+  speakAfter: number;
   touch: 'press' | 'hold' | 'release';
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';

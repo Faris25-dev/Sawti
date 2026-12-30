@@ -16,6 +16,10 @@ type Props = {
   textSize?: number;
   /** Shows only the icon. Screen readers still read the label. */
   iconOnly?: boolean;
+  /** What a screen reader says, when the label alone is not enough. */
+  spokenLabel?: string;
+  onPressIn?: () => void;
+  onPressOut?: () => void;
   onLongPress?: () => void;
   longPressDelay?: number;
 };
@@ -32,6 +36,9 @@ export function ControlButton({
   width,
   textSize = layout.controlText,
   iconOnly = false,
+  spokenLabel = label,
+  onPressIn,
+  onPressOut,
   onLongPress,
   longPressDelay,
 }: Props) {
@@ -39,11 +46,13 @@ export function ControlButton({
   return (
     <Pressable
       onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
       onLongPress={onLongPress}
       delayLongPress={longPressDelay}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={spokenLabel}
       accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.button,

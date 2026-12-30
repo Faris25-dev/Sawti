@@ -25,7 +25,7 @@ export const boardCopy = {
   next: 'التالي',
   previous: 'السابق',
   settings: 'إعدادات',
-  holdHint: 'اضغط 3 ثواني',
+  holdHint: 'لتفتح الإعدادات، خلّي إصبعك على الزر 3 ثواني',
 } as const;
 
 export const typingCopy = {
@@ -161,6 +161,10 @@ export const adultCopy = {
   afterWord: 'بعد اختيار كلمة من مجلد',
   afterStay: 'خليك بالمجلد',
   afterReturn: 'ارجع للوحة',
+  speakAfter: 'يحكي الجملة كاملة لحاله بعد آخر كلمة',
+  speakAfterOff: 'لا',
+  speakAfterSeconds: { 2: 'بعد ثانيتين', 3: 'بعد 3 ثواني', 5: 'بعد 5 ثواني', 10: 'بعد 10 ثواني' },
+  speakAfterNote: 'كل لمسة بتبدأ العد من جديد، والجملة بتنحكى مرة وحدة. زر «انطق» بيشتغل بأي وقت.',
   speakOn: 'متى يحكي',
   speakEvery: 'مع كل لمسة',
   speakButton: 'بس مع زر انطق',
