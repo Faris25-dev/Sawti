@@ -11,9 +11,6 @@ export function defaultSettings(
     orientation,
     gridSize: readyMadeGrid(defaultProfileSettings.gridSize, orientation),
     folderOverflow: 'basic',
-    // Section 6 says "Shown", and H1 depends on it on small boards. data/ still
-    // says false. This line can go when that file is updated.
-    urgentRow: true,
   };
 }
 

@@ -3,6 +3,7 @@ import { folderWords } from '../data/folderWords.ts';
 import { libraryWords } from '../data/libraryWords.ts';
 import { mainBoard, type MainBoardSymbol } from '../data/mainBoard.ts';
 import { pages } from '../data/pages.ts';
+import { quickPhrases } from '../data/quickPhrases.ts';
 import type {
   BuiltInPage,
   Catalogue,
@@ -60,5 +61,5 @@ export function createCatalogue(content: {
 export const builtInCatalogue: Catalogue = createCatalogue({
   folderWords: [...folderWords, ...libraryWords],
   pages,
-  phrases: [...painPhrases],
+  phrases: [...quickPhrases, ...painPhrases],
 });
