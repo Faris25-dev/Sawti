@@ -8,12 +8,12 @@ import { SpeechEngine } from '../src/speech/engine.ts';
 const bare = (text) => text.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا');
 const read = (text) => withDiacritics(text, 'jo');
 
-test('every built-in word and phrase has diacritics for the voice', () => {
+test('every built-in word and phrase has a checked spelling for the voice', () => {
   const missing = [...builtInCatalogue.symbols.values(), ...builtInCatalogue.phrases]
     .flatMap(({ wording: { jo } }) => [jo.base, jo.feminine, jo.plural])
     .filter(Boolean)
     .flatMap((form) => form.text.split(' '))
-    .filter((word) => read(word) === word);
+    .filter((word) => read(word) === word && pronunciationJo[word] !== word);
   assert.deepEqual(missing, []);
 });
 

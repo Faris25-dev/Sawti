@@ -1,5 +1,6 @@
 // How the voice should read each Jordanian word. Never shown on screen (C16).
 // Key: the word on the square. Value: the spelling with diacritics.
+// Some have no diacritics, because the voice says them better that way.
 // To fix a word that sounds wrong, change its value here. A Jordanian speaker
 // checks every one (W8).
 export const pronunciationJo: Readonly<Record<string, string>> = {
@@ -47,7 +48,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'جاج': 'جَاج',
   'بيض': 'بِيض',
   'جبنة': 'جِبْنِة',
-  'شوربة': 'شُورَبَة',
+  'شوربة': 'شوربة',
   'تفاح': 'تُفَّاح',
   'موز': 'مُوز',
   'شوكولاتة': 'شُوكُولَاتَة',
@@ -101,7 +102,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'صاحبي': 'صَاحْبِي',
   'المعلمة': 'المُعَلِّمِة',
   'هون': 'هُون',
-  'هناك': 'هُنَاك',
+  'هناك': 'هْنَاك',
   'البيت': 'البِيت',
   'عالبيت': 'عَالبِيت',
   'المدرسة': 'المَدْرَسِة',
@@ -194,7 +195,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'عنب': 'عِنَب',
   'فراولة': 'فَرَاوْلَة',
   'بطيخ': 'بَطِّيخ',
-  'بندورة': 'بَنَّدُورَة',
+  'بندورة': 'بندورة',
   'خيار': 'خْيَار',
   'بطاطا': 'بَطَاطَا',
   'جزر': 'جَزَر',
@@ -232,14 +233,14 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'تلفون': 'تَلِفُون',
   'الباب': 'البَاب',
   'الشباك': 'الشُّبَّاك',
-  'العلبة': 'العُلْبِة',
+  'العلبة': 'العِلْبِة',
   'التلفزيون': 'التِّلِفِزْيُون',
   'الشنطة': 'الشَّنْطَة',
   'التلاجة': 'التَّلَّاجِة',
   'تخت': 'تَخِت',
   'حرام': 'حْرَام',
   'كرسي': 'كُرْسِي',
-  'طاولة': 'طَاوِلِة',
+  'طاولة': 'طاولة',
   'معلقة': 'مَعْلَقَة',
   'شوكة': 'شُوكِة',
   'صحن': 'صَحِن',
@@ -250,7 +251,7 @@ export const pronunciationJo: Readonly<Record<string, string>> = {
   'منشفة': 'مَنْشَفِة',
   'محارم': 'مَحَارِم',
   'دوش': 'دُوش',
-  'دش': 'دُشّ',
+  'دش': 'دُش',
   'بلوزة': 'بْلُوزِة',
   'بنطلون': 'بَنْطَلُون',
   'فستان': 'فُسْتَان',
