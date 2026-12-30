@@ -73,4 +73,27 @@ export const folderWords = [
   word('when', 'question', 'متى'),
   word('why', 'question', 'ليش'),
   word('how', 'question', 'كيف'),
+
+  // toys
+  word('ball', 'thing', 'طابة'),
+  word('doll', 'thing', 'عروسة'),
+  word('toy_car', 'thing', 'سيارة لعبة'),
+  word('blocks', 'thing', 'مكعبات'),
+  word('teddy', 'thing', 'دبدوب'),
+  word('puzzle', 'thing', 'بازل'),
+  word('bubbles', 'thing', 'فقاعات'),
+  word('balloon', 'thing', 'بالون'),
+  word('swing', 'thing', 'مرجيحة'),
+  word('slide', 'thing', 'سحسيلة'),
+  word('bicycle', 'thing', 'بسكليت'),
+  word('music', 'thing', 'موسيقى'),
+  word('colours', 'thing', 'ألوان'),
+
+  // openable
+  word('door', 'thing', 'الباب'),
+  word('window', 'thing', 'الشباك'),
+  word('box', 'thing', 'العلبة'),
+  word('tv', 'thing', 'التلفزيون'),
+  word('school_bag', 'thing', 'الشنطة'),
+  word('fridge', 'thing', 'التلاجة'),
 ];
