@@ -44,6 +44,11 @@ export const dimensions = {
 
   speakingRing: 4,
   textLineHeight: 1.3,
+  // How far the device's larger text can grow around the board. More would
+  // push words out of their squares (D4, C22). The adult area has no limit.
+  maxTextScale: 1.2,
+  // How long hidden words stay on the board after "show all" (S7).
+  revealTime: 60000,
   largeTextPadding: 32,
 
   // Below this width, a tablet puts the buttons under the sentence bar.
@@ -62,7 +67,7 @@ export const dimensions = {
   adultDialog: 520,
   adultDialogPicture: 240,
   adultPickerTile: 116,
-  typingHeight: 160,
+  typingHeight: 144,
 
   // The drawn body, and how tall it must be for its parts to be touched.
   bodyRatio: 0.5,

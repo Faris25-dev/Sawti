@@ -33,8 +33,8 @@ export function ListenerSwitch({ listener, layout, onChange }: Props) {
           pressed && styles.pressed,
         ]}
       >
-        <Text style={[styles.title, { fontSize: layout.controlText }]}>{boardCopy.listener}</Text>
-        <Text style={[styles.text, { fontSize: layout.speakText }]}>{now.label}</Text>
+        <Text maxFontSizeMultiplier={dimensions.maxTextScale} style={[styles.title, { fontSize: layout.controlText }]}>{boardCopy.listener}</Text>
+        <Text maxFontSizeMultiplier={dimensions.maxTextScale} style={[styles.text, { fontSize: layout.speakText }]}>{now.label}</Text>
       </Pressable>
     );
   }
@@ -61,7 +61,7 @@ export function ListenerSwitch({ listener, layout, onChange }: Props) {
               pressed && styles.pressed,
             ]}
           >
-            <Text style={[styles.text, { fontSize: layout.controlText }]}>{choice.label}</Text>
+            <Text maxFontSizeMultiplier={dimensions.maxTextScale} style={[styles.text, { fontSize: layout.controlText }]}>{choice.label}</Text>
           </Pressable>
         );
       })}

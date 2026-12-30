@@ -57,7 +57,12 @@ export function ControlButton({
     >
       {icon ? <Icon name={icon} size={layout.controlIcon} color={color} /> : picture}
       {iconOnly ? null : (
-        <Text style={[styles.text, { color, fontSize: textSize }]}>{label}</Text>
+        <Text
+          maxFontSizeMultiplier={dimensions.maxTextScale}
+          style={[styles.text, { color, fontSize: textSize }]}
+        >
+          {label}
+        </Text>
       )}
     </Pressable>
   );

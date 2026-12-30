@@ -117,7 +117,12 @@ export function FolderButton({
                 <WordPicture image={page.image} id={pictureId} />
               </View>
             ) : null}
-            <Text style={[styles.text, { fontSize: layout.folderText }]}>{page.title}</Text>
+            <Text
+              maxFontSizeMultiplier={layout.wide ? dimensions.maxTextScale : 1}
+              style={[styles.text, { fontSize: layout.folderText }]}
+            >
+              {page.title}
+            </Text>
           </View>
         </>
       )}

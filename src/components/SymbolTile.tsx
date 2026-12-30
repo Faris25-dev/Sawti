@@ -66,6 +66,7 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
           borderColor: colors[word.type],
           backgroundColor: settings.fullColour ? fills[word.type] : colors.surface,
         },
+        word.revealed && styles.revealed,
         pressed && styles.pressed,
       ]}
     >
@@ -76,6 +77,7 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
       ) : null}
       {showWord ? (
         <Text
+          maxFontSizeMultiplier={dimensions.maxTextScale}
           style={[
             styles.word,
             { fontSize: wordSize, lineHeight: wordSize * dimensions.textLineHeight },
@@ -119,6 +121,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: dimensions.radius,
   },
+  revealed: { borderStyle: 'dashed' },
   pressed: { backgroundColor: colors.pressed },
   picture: { flex: 1, width: '100%', minHeight: 0, paddingTop: 2 },
   word: { flexShrink: 0, color: colors.heading, fontWeight: '700', textAlign: 'center' },
