@@ -22,6 +22,7 @@ test('every page a word opens exists and has something to show', () => {
     eat: 'food',
     drink: 'drinks',
     play: 'toys',
+    open: 'openable',
     hurts: 'body',
   });
   for (const pageId of Object.values(opens)) {
