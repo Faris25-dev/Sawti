@@ -32,11 +32,12 @@ The app is tablet-first: Android tablets, then iPad, then phones. It uses Expo S
 
 1. The first time: open [replit.com/import](https://replit.com/import), choose **GitHub**, pick this repository and import the `main` branch. If Agent offers to change or migrate the code, decline. That costs credits and is not needed.
 2. Press **Run**. It installs the packages and shows the app. Try one word.
-3. Choose **Publish**, then **Static**. The build command is `pnpm install --frozen-lockfile && pnpm build:web` and the public directory is `dist`. Static hosting is free, and only data transfer is charged.
-4. Open the live link once on each tablet with internet and wait a minute. After that it also opens offline.
-5. For a new version: pull `main` in Replit's **Git** pane, then **Publish** again. Close Sawti on the tablet and open it again to get it.
+3. For the online voice of typed words, add the secret `ELEVENLABS_API_KEY`. Never write the key in a file. Without it everything else works, and typed words use the device's voice.
+4. Choose **Publish**, then **Autoscale**. The build and run commands are already filled in. Under **Adjust settings**, set **Max machines** to 1 and choose the smallest machine. Check that the secret is in the Publishing pane too, because the live app does not get the editor's secrets by itself.
+5. Open the live link once on each tablet with internet and wait a minute. After that it also opens offline.
+6. For a new version: pull `main` in Replit's **Git** pane, then **Publish** again. Close Sawti on the tablet and open it again to get it.
 
-Stop the workflow when you finish. Edit and test on a laptop or in GitHub when you can, because Replit Agent is what uses most of the credit.
+Stop the workflow when you finish. Edit and test on a laptop or in GitHub when you can, because Replit Agent uses the most credit. Autoscale sleeps when nobody opens the page. It has a small monthly fee and then charges for use.
 
 ## How we work
 

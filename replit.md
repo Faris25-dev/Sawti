@@ -1,6 +1,6 @@
 # Sawti: guide for Replit Agent
 
-Arabic AAC app (Jordanian). Expo SDK 58, React Native, strict TypeScript, pnpm, Node 22.13+. Data stays on the device: no backend, no login, no Replit database.
+Arabic AAC app (Jordanian). Expo SDK 58, React Native, strict TypeScript, pnpm, Node 22.13+. Data stays on the device: no login, no Replit database. The small server in `server/` only sends the web page and makes the online voice. It saves nothing.
 
 ## Before you write code
 
@@ -14,7 +14,7 @@ Arabic AAC app (Jordanian). Expo SDK 58, React Native, strict TypeScript, pnpm, 
 |---|---|
 | `src/components/`, `src/theme/`, the Board, Page, Phrases, BodyMap and Typing screens | Jana |
 | `src/data/`, `src/strings/`, the Edit and Settings screens | Faris |
-| `src/domain/`, `src/storage/`, `src/speech/`, `App.tsx`, `package.json`, `app.json`, `scripts/`, `tests/` | Hashim |
+| `src/domain/`, `src/storage/`, `src/speech/`, `App.tsx`, `package.json`, `app.json`, `server/`, `scripts/`, `tests/` | Hashim |
 
 ## Commands
 
@@ -30,7 +30,7 @@ Arabic AAC app (Jordanian). Expo SDK 58, React Native, strict TypeScript, pnpm, 
 ## Do not
 
 - Do not change `.replit`, `pnpm-lock.yaml` or the build command. Publishing needs no fixes: see "Publish from Replit" in `README.md`.
-- Do not add packages, upgrade Expo, or turn on databases, AI Integrations, or Autoscale and Reserved VM publishing.
+- Do not add packages, upgrade Expo, or turn on databases, AI Integrations or Reserved VM publishing. Publish with Autoscale and 1 machine.
 - Do not save data anywhere but `sawti` in `src/storage/sawti.ts`, or play sound anywhere but `src/speech/speech.ts`.
 - Do not put Arabic text in components or screens. It goes in `src/strings/` or `src/data/`.
 - Do not test in a browser or redesign screens unless the task says so. Finish with a list of changed files, in under 5 lines.

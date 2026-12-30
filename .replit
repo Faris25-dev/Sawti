@@ -34,16 +34,6 @@ localPort = 5000
 externalPort = 80
 
 [deployment]
-deploymentTarget = "static"
+deploymentTarget = "autoscale"
 build = "pnpm install --frozen-lockfile && pnpm build:web"
-publicDir = "dist"
-
-[[deployment.responseHeaders]]
-path = "/*"
-name = "Cross-Origin-Embedder-Policy"
-value = "credentialless"
-
-[[deployment.responseHeaders]]
-path = "/*"
-name = "Cross-Origin-Opener-Policy"
-value = "same-origin"
+run = "node server/start.mjs"
