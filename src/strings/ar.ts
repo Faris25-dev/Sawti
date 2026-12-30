@@ -87,6 +87,7 @@ export const adultCopy = {
   wordText: 'الكلمة',
   originalText: 'رجّع الكلمة الأصلية',
   picture: 'الصورة',
+  otherPictures: 'صور ثانية لهالكلمة',
   fromGallery: 'صورة من المعرض',
   fromSawti: 'صورة من صوتي',
   originalPicture: 'رجّع الصورة الأصلية',

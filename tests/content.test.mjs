@@ -5,6 +5,7 @@ import test from 'node:test';
 import { amounts, bodyParts, painPhraseId } from '../src/data/bodyParts.ts';
 import { libraryTopics, topicWords } from '../src/data/library/index.ts';
 import { bodyPageId } from '../src/data/pages.ts';
+import { pictureChoices } from '../src/data/pictureChoices.ts';
 import { builtInCatalogue } from '../src/domain/catalogue.ts';
 import { AppStore } from '../src/storage/appStore.ts';
 import { catalogue } from './helpers.mjs';
@@ -48,7 +49,7 @@ test('every body part has its full sentences', () => {
 
 test('every word has a picture, listed in the code and in the credits', async () => {
   const withoutPicture = ['not_adj', 'labneh', 'mansaf'];
-  const files = ['symbolPictures.ts', 'libraryPictures.ts'];
+  const files = ['symbolPictures.ts', 'libraryPictures.ts', 'choicePictures.ts'];
   const code = (
     await Promise.all(
       files.map((file) => readFile(path.join(root, 'src/components', file), 'utf8')),
@@ -66,6 +67,20 @@ test('every word has a picture, listed in the code and in the credits', async ()
   for (const [, file] of code.matchAll(/symbols\/([\w/-]+\.png)'/g)) {
     await access(path.join(root, 'assets/symbols', file));
     assert.ok(credits.includes(`| ${file} |`), `${file} has no credit`);
+  }
+});
+
+test('every other picture an adult can choose is there', async () => {
+  const file = path.join(root, 'src/components/choicePictures.ts');
+  const code = await readFile(file, 'utf8');
+  assert.ok(pictureChoices.apple.length >= 2);
+  for (const [id, images] of Object.entries(pictureChoices)) {
+    assert.ok(builtInCatalogue.symbols.has(id), id);
+    assert.equal(new Set(images).size, images.length, id);
+    for (const image of images) {
+      assert.ok(!builtInCatalogue.symbols.has(image), `${image} is also a word`);
+      assert.ok(code.includes(`/choices/${image}.png'`), `${image} is not in the code`);
+    }
   }
 });
 

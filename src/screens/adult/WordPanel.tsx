@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { AdultButton, Buttons, Choice, Note, SavedField } from '../../components/adult/controls';
 import { Dialog } from '../../components/adult/Dialog';
 import { PictureButtons } from '../../components/adult/PictureButtons';
+import { PictureChoices } from '../../components/adult/PictureChoices';
+import { builtInCatalogue } from '../../domain/catalogue';
 import type { Page } from '../../domain/types';
 import type { BoardWord } from '../../domain/view';
 import { sawti } from '../../storage/sawti';
@@ -37,6 +39,8 @@ export function WordPanel({
   const [deleting, setDeleting] = useState(false);
   const { symbolId } = word;
   const change = sawti.wordChange(symbolId);
+  const original = builtInCatalogue.symbols.get(symbolId)?.image || symbolId;
+  const restorePicture = () => void sawti.changeWord(symbolId, { image: null });
   return (
     <>
       <SavedField
@@ -55,11 +59,14 @@ export function WordPanel({
       <Note>{adultCopy.picture}</Note>
       <PictureButtons
         onPicture={(image) => void sawti.changeWord(symbolId, { image })}
-        onRestore={
-          change.image === undefined
-            ? undefined
-            : () => void sawti.changeWord(symbolId, { image: null })
-        }
+        onRestore={change.image === undefined ? undefined : restorePicture}
+      />
+      <PictureChoices
+        symbolId={symbolId}
+        original={original}
+        current={change.image ?? original}
+        onPicture={(image) => void sawti.changeWord(symbolId, { image })}
+        onOriginal={restorePicture}
       />
       <Buttons>
         <AdultButton label={adultCopy.move} onPress={onMove} />
