@@ -72,7 +72,11 @@ export const mainBoard: readonly MainBoardSymbol[] = [
 
   word('give_me', 'verb', 'أعطيني', 4, 1, { group: 'أعطوني' }),
   word('look', 'verb', 'شوف', 4, 2, { woman: 'شوفي', group: 'شوفوا' }),
-  word('open', 'verb', 'افتح', 4, 3, { woman: 'افتحي', group: 'افتحوا' }),
+  word('open', 'verb', 'افتح', 4, 3, {
+    woman: 'افتحي',
+    group: 'افتحوا',
+    opensPage: 'openable',
+  }),
   word('come', 'verb', 'تعال', 4, 4, { woman: 'تعالي', group: 'تعالوا' }),
 
   word('help', 'verb', 'ساعدني', 5, 1, {

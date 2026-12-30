@@ -88,4 +88,12 @@ export const folderWords = [
   word('bicycle', 'thing', 'بسكليت'),
   word('music', 'thing', 'موسيقى'),
   word('colours', 'thing', 'ألوان'),
+
+  // openable
+  word('door', 'thing', 'الباب'),
+  word('window', 'thing', 'الشباك'),
+  word('box', 'thing', 'العلبة'),
+  word('tv', 'thing', 'التلفزيون'),
+  word('school_bag', 'thing', 'الشنطة'),
+  word('fridge', 'thing', 'التلاجة'),
 ];

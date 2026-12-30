@@ -135,5 +135,11 @@ export const pages: readonly BuiltInPage[] = [
       'colours',
     ],
   },
+  {
+    id: 'openable',
+    title: 'شو نفتح؟',
+    inFolderRow: false,
+    words: ['door', 'window', 'box', 'tv', 'school_bag', 'fridge'],
+  },
   { id: bodyPageId, title: 'وين الوجع؟', inFolderRow: false, words: [] },
 ];

@@ -34,14 +34,6 @@ export const libraryWords = [
   // More things
   word('phone', 'thing', 'تلفون'),
 
-  // Things to open
-  word('door', 'thing', 'الباب'),
-  word('window', 'thing', 'الشباك'),
-  word('box', 'thing', 'العلبة'),
-  word('tv', 'thing', 'التلفزيون'),
-  word('school_bag', 'thing', 'الشنطة'),
-  word('fridge', 'thing', 'التلاجة'),
-
   // More verbs
   word('run', 'verb', 'أركض'),
   word('walk', 'verb', 'أمشي'),

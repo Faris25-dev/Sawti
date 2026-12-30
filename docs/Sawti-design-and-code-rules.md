@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.11, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.12, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -140,7 +140,7 @@ The rows and columns in this table are for the **upright** board. The sideways b
 | 3 | 4 | `more` | كمان | describe | | | |
 | 4 | 1 | `give_me` | أعطيني | verb | | أعطوني | |
 | 4 | 2 | `look` | شوف | verb | شوفي | شوفوا | |
-| 4 | 3 | `open` | افتح | verb | افتحي | افتحوا | |
+| 4 | 3 | `open` | افتح | verb | افتحي | افتحوا | `openable` |
 | 4 | 4 | `come` | تعال | verb | تعالي | تعالوا | |
 | 5 | 1 | `help` | ساعدني | verb | ساعديني | ساعدوني | |
 | 5 | 2 | `wait` | استنى | verb | استني | استنوا | |
@@ -195,6 +195,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 | `people` | أشخاص | ماما، بابا، أخوي، أختي، تيتا، سيدو، صاحبي، المعلمة |
 | `places` | أماكن | هون، هناك، البيت، المدرسة، الدكان، الحديقة، المستشفى |
 | `toys` | ألعاب | طابة، عروسة، سيارة لعبة، مكعبات، دبدوب، بازل، فقاعات، بالون، مرجيحة، سحسيلة، بسكليت، موسيقى، ألوان |
+| `openable` | شو نفتح؟ | الباب، الشباك، العلبة، التلفزيون، الشنطة، التلاجة |
 | `phrases` | أسئلة وجمل | مين، متى، ليش، كيف, then the quick phrases |
 
 **Quick phrases:** أعطيني وقت، ما فهمت، عيدها لو سمحت، مش هيك قصدي، بدي دواي، بدي أرتاح، احكي مع أهلي.
@@ -222,7 +223,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 
 ### 5.2 Words that open a page
 
-- **B6.** "آكل", "أشرب", "أروح", "ألعب" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
+- **B6.** "آكل", "أشرب", "أروح", "ألعب", "افتح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener
@@ -274,7 +275,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Profiles | One board per user. Copy a profile as a start. | One profile |
 | Folders | Any number: add, rename, reorder, hide, choose a picture | The pages in 4.4 |
 | Words | Add, edit, hide, move | The words in 4.2 and 4.4 |
-| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `play`, `hurts` |
+| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `play`, `open`, `hurts` |
 | Board size | 2, 4, 6, 12, 16, 24, or custom columns and rows | 24 |
 | Word in each square | Any word, hidden, or empty | The layouts in section 4 |
 | Orientation | Sideways, upright | Sideways on a tablet, upright on a phone |
@@ -530,7 +531,7 @@ A build is ready for a tester when all of these pass. Check sizes and layout in 
 - [ ] In airplane mode, open the app, build "بدي مي" and hear it.
 - [ ] A Jordanian speaker approved every built-in word and recording.
 - [ ] Tapping quickly 20 times does not crash, freeze or build a queue of sounds.
-- [ ] "آكل" speaks in full, then opens food. "أشرب" opens drinks. "أروح" opens places. "ألعب" opens toys.
+- [ ] "آكل" speaks in full, then opens food. "أشرب" opens drinks. "أروح" opens places. "ألعب" opens toys. "افتح" opens things to open.
 - [ ] With page opening turned off for "أروح", it speaks and the main board stays open.
 - [ ] "أنا، بدي، أروح، البيت" is spoken exactly as chosen, with no word added or changed.
 - [ ] "بوجعني" speaks, then opens the body picture, and "إيدي بتوجعني" is said correctly.
