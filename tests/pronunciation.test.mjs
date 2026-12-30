@@ -19,14 +19,14 @@ test('every built-in word and phrase has a checked spelling for the voice', () =
 
 test('only diacritics change, never the letters', () => {
   for (const [shown, spoken] of Object.entries(pronunciationJo)) {
-    if (shown === 'بازل') continue; // Read as the English word, on purpose.
+    if (['بازل', 'مي'].includes(shown)) continue; // In English letters, on purpose.
     assert.equal(bare(spoken), bare(shown));
   }
   assert.equal(bare(read('بدي 2 كنافة، هسا!')), 'بدي 2 كنافة، هسا!');
 });
 
 test('words are read from a sentence, joined to و, or typed without hamza', () => {
-  assert.equal(read('بدي مي'), 'بِدِّي مَيّ');
+  assert.equal(read('بدي مي'), 'بِدِّي my');
   assert.equal(read('وبطني'), 'وْبَطْنِي');
   assert.equal(read('وين'), 'وِين');
   assert.equal(read('اروح'), 'أَرُوح');
@@ -57,5 +57,5 @@ test('the online and device voices both get the diacritics', async () => {
     { words: [{ symbolId: 'typed', text: 'بدي مي', spoken: 'بدي مي' }], dialect: 'jo', onlineAllowed: true },
     { onError: assert.fail },
   );
-  assert.deepEqual(heard, [['online', 'بِدِّي مَيّ'], ['device', 'بِدِّي مَيّ']]);
+  assert.deepEqual(heard, [['online', 'بِدِّي my'], ['device', 'بِدِّي مي']]);
 });

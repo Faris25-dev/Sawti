@@ -119,10 +119,10 @@ export class SpeechEngine {
           if (signal.aborted) return;
           await this.output.playClip(clip, options);
         } else {
-          await this.output.playDevice(withDiacritics(attempt.text, request.dialect), {
-            ...options,
-            dialect: request.dialect,
-          });
+          await this.output.playDevice(
+            withDiacritics(attempt.text, request.dialect, 'device'),
+            { ...options, dialect: request.dialect },
+          );
         }
         if (!signal.aborted) callbacks.onEnd?.();
         return;
