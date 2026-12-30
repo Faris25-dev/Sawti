@@ -77,6 +77,7 @@ type PageRow = {
   image: string | null;
   position: number | null;
   hidden: number;
+  in_folder_row: number;
 };
 
 type PageWordRow = {
@@ -100,7 +101,7 @@ type ChangeRow = {
   audio: string | null;
 };
 
-type PhraseRow = Omit<PageRow, 'title'> & {
+type PhraseRow = Omit<PageRow, 'title' | 'in_folder_row'> & {
   text: string | null;
   audio: string | null;
 };
@@ -144,6 +145,9 @@ export class ProfileStore {
     const pageWords = await all<PageWordRow>(
       'SELECT * FROM page_words WHERE profile_id = ? ORDER BY slot',
     );
+    const removedWords = await all<{ page_id: string; symbol_id: string }>(
+      'SELECT * FROM removed_page_words WHERE profile_id = ? ORDER BY rowid',
+    );
     const added = await all<AddedWordRow>(
       'SELECT * FROM added_words WHERE profile_id = ? ORDER BY rowid',
     );
@@ -163,6 +167,12 @@ export class ProfileStore {
         hidden: row.hidden === 1,
       });
       folders.set(row.page_id, words);
+    }
+    const removed = new Map<string, string[]>();
+    for (const { page_id: pageId, symbol_id: symbolId } of removedWords) {
+      removed.set(pageId, [...(removed.get(pageId) ?? []), symbolId]);
+      // A page can have lost every word.
+      if (!folders.has(pageId)) folders.set(pageId, []);
     }
     const repaired = decodeSettings(settings);
     const previousGrid = decodePreviousGrid(settings);
@@ -185,7 +195,11 @@ export class ProfileStore {
           )
           .map(decodePlacement),
       })),
-      folders: [...folders].map(([pageId, words]) => ({ pageId, words })),
+      folders: [...folders].map(([pageId, words]) => ({
+        pageId,
+        words,
+        ...(removed.has(pageId) ? { removed: removed.get(pageId) } : {}),
+      })),
       pages: pages.map((row) => ({
         id: row.id,
         ...defined({
@@ -194,6 +208,7 @@ export class ProfileStore {
           order: row.position,
         }),
         hidden: row.hidden === 1,
+        ...(row.in_folder_row === 0 ? { inFolderRow: false } : {}),
       })),
       addedWords: added.flatMap(decodeAddedWord),
       changes: Object.fromEntries(
@@ -328,7 +343,17 @@ export class ProfileStore {
 
     if (after.folders !== before?.folders) {
       await run('DELETE FROM page_words WHERE profile_id = ?', id);
+      await run('DELETE FROM removed_page_words WHERE profile_id = ?', id);
       for (const folder of after.folders) {
+        for (const symbolId of folder.removed ?? []) {
+          await run(
+            `INSERT INTO removed_page_words (profile_id, page_id, symbol_id)
+             VALUES (?, ?, ?)`,
+            id,
+            folder.pageId,
+            symbolId,
+          );
+        }
         for (const word of folder.words) {
           await run(
             `INSERT INTO page_words (profile_id, page_id, symbol_id, slot, hidden)
@@ -347,14 +372,15 @@ export class ProfileStore {
       await run('DELETE FROM pages WHERE profile_id = ?', id);
       for (const page of after.pages) {
         await run(
-          `INSERT INTO pages (profile_id, id, title, image, position, hidden)
-           VALUES (?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO pages (profile_id, id, title, image, position, hidden, in_folder_row)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
           id,
           page.id,
           page.title ?? null,
           page.image ?? null,
           page.order ?? null,
           Number(page.hidden),
+          Number(page.inFolderRow ?? true),
         );
       }
     }

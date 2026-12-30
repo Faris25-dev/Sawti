@@ -59,7 +59,7 @@ Keep the whole `word` in the sentence bar, not only its text. That way the recor
 | Changes a word | `sawti.changeWord('bread', { text, image, audio })`. `null` brings the original back |
 | Adds a word | `const id = await sawti.addWord({ text, type, image })`, then `editBoard` or `editFolder` |
 | Deletes an added word | `const undo = await sawti.deleteWord(id)`. Call `undo()` to bring it back |
-| Edits folders | `addPage`, `changePage`, `reorderPages`, `deletePage`, and `editFolder` with `addToFolder` or `moveInFolder` from `domain/folders` |
+| Edits folders | `addPage` (with `inFolderRow: false` for a page that only a word opens), `changePage`, `reorderPages`, `deletePage`, and `editFolder` with `addToFolder` or `moveInFolder` from `domain/folders` |
 | Edits quick phrases | `addPhrase`, `changePhrase`, `deletePhrase` |
 | Manages profiles | `profiles`, `addProfile`, `copyProfile`, `openProfile`, `deleteProfile`, `updateProfile` |
 | Searches | `matchesSearch(word.text, query)` from `domain/search` |

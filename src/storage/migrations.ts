@@ -4,7 +4,7 @@ export interface MigrationDatabase {
   withTransactionAsync(task: () => Promise<void>): Promise<void>;
 }
 
-export const currentDatabaseVersion = 5;
+export const currentDatabaseVersion = 6;
 
 // Version 2 stored a board size as a number of words.
 const oldGridColumns = `CASE
@@ -240,6 +240,17 @@ export const migrationSql: Record<number, string> = {
   // The setting that version 4 added is gone.
   5: `
     ALTER TABLE profile_settings DROP COLUMN speak_after;
+  `,
+  // A page an adult made can open from a word only (S13). Starting words can
+  // be taken off a built-in page (S3).
+  6: `
+    ALTER TABLE pages ADD COLUMN in_folder_row INTEGER NOT NULL DEFAULT 1;
+    CREATE TABLE removed_page_words (
+      profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+      page_id TEXT NOT NULL,
+      symbol_id TEXT NOT NULL,
+      PRIMARY KEY (profile_id, page_id, symbol_id)
+    );
   `,
 };
 

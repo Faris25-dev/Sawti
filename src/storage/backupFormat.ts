@@ -96,6 +96,10 @@ function isProfileData(value: unknown): value is ProfileData {
       value.folders,
       (folder) =>
         isText(folder.pageId) &&
+        optional(
+          folder.removed,
+          (ids) => Array.isArray(ids) && ids.every(isText),
+        ) &&
         listOf(
           folder.words,
           (word) =>
@@ -111,6 +115,7 @@ function isProfileData(value: unknown): value is ProfileData {
         optional(page.title, isTextOrEmpty) &&
         optional(page.image, isImage) &&
         optional(page.order, Number.isFinite) &&
+        optional(page.inFolderRow, (shown) => typeof shown === 'boolean') &&
         typeof page.hidden === 'boolean',
     ) &&
     listOf(

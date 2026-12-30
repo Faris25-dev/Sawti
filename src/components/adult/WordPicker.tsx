@@ -25,7 +25,11 @@ type Props = {
   /** The open topic. It is kept outside, so the next word starts there. */
   topicId?: string | null;
   onTopic?: (topicId: string | null) => void;
-  onPick: (word: BoardWord) => void;
+  /** Picks one word and closes. Without it, the adult can choose many. */
+  onPick?: (word: BoardWord) => void;
+  onPickMany?: (symbolIds: readonly string[]) => void;
+  /** Words that are already there, so they are not offered again. */
+  exclude?: ReadonlySet<string>;
   onClose: () => void;
 };
 
@@ -39,9 +43,12 @@ export function WordPicker({
   topicId = null,
   onTopic,
   onPick,
+  onPickMany,
+  exclude,
   onClose,
 }: Props) {
   const [query, setQuery] = useState('');
+  const [chosen, setChosen] = useState<readonly string[]>([]);
   const window = useWindowDimensions();
   const inside =
     Math.min(window.width - dimensions.adultPadding * 2, dimensions.adultList) -
@@ -54,7 +61,21 @@ export function WordPicker({
   );
   const all = sawti
     .words()
-    .filter((word) => !picturesOnly || hasPicture(word.image, word.symbolId));
+    .filter(
+      (word) =>
+        !exclude?.has(word.symbolId) &&
+        (!picturesOnly || hasPicture(word.image, word.symbolId)),
+    );
+  const press = (word: BoardWord) => {
+    if (onPick) onPick(word);
+    else {
+      setChosen((now) =>
+        now.includes(word.symbolId)
+          ? now.filter((id) => id !== word.symbolId)
+          : [...now, word.symbolId],
+      );
+    }
+  };
   const topics = [
     ...libraryTopics,
     ...(all.some((word) => !word.builtIn)
@@ -66,7 +87,19 @@ export function WordPicker({
   const choosingTopic = onTopic !== undefined && !searching && !topic;
   const words = choosingTopic ? [] : pickWords(all, topics, topicId, query);
   return (
-    <Dialog title={title} tall onClose={onClose}>
+    <Dialog
+      title={title}
+      tall
+      confirm={
+        onPickMany && chosen.length > 0
+          ? {
+              label: `${adultCopy.addChosen} (${chosen.length})`,
+              onPress: () => onPickMany(chosen),
+            }
+          : undefined
+      }
+      onClose={onClose}
+    >
       <Field label={adultCopy.search} value={query} onChange={setQuery} />
       {onTopic && topic && !searching ? (
         <View style={styles.topic}>
@@ -93,6 +126,7 @@ export function WordPicker({
           // A list cannot change its number of columns, so turning starts a new one.
           key={`${columns}:${topicId}:${query}`}
           data={words}
+          extraData={chosen}
           numColumns={columns}
           keyExtractor={(word) => word.symbolId}
           keyboardShouldPersistTaps="handled"
@@ -101,12 +135,14 @@ export function WordPicker({
           columnWrapperStyle={styles.row}
           renderItem={({ item }) => (
             <Pressable
-              onPress={() => onPick(item)}
+              onPress={() => press(item)}
               accessibilityRole="button"
               accessibilityLabel={item.text}
+              accessibilityState={onPick ? {} : { selected: chosen.includes(item.symbolId) }}
               style={({ pressed }) => [
                 styles.word,
                 { borderColor: colors[item.type] },
+                chosen.includes(item.symbolId) && styles.chosen,
                 pressed && styles.pressed,
               ]}
             >
@@ -146,6 +182,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   pressed: { backgroundColor: colors.pressed },
+  chosen: {
+    borderWidth: dimensions.controlBorder * 2,
+    borderColor: colors.heading,
+    backgroundColor: colors.pressed,
+  },
   picture: { width: dimensions.adultPicture, height: dimensions.adultPicture },
   text: {
     color: colors.heading,

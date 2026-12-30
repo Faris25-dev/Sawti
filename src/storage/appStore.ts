@@ -353,7 +353,12 @@ export class AppStore {
     return () => this.undo(before, (data) => restoreWord(data, before, symbolId));
   }
 
-  async addPage(page: { title: string; image?: string }): Promise<string> {
+  async addPage(page: {
+    title: string;
+    image?: string;
+    /** false: only a word opens it (S13). */
+    inFolderRow?: boolean;
+  }): Promise<string> {
     const id = newId('page');
     await this.edit((data) => addPage(data, this.options.catalogue, id, page));
     return id;
@@ -361,7 +366,7 @@ export class AppStore {
 
   changePage(
     pageId: string,
-    change: { title?: string; image?: string; hidden?: boolean },
+    change: { title?: string; image?: string; hidden?: boolean; inFolderRow?: boolean },
   ): Promise<void> {
     return this.edit((data) => changePage(data, pageId, change));
   }
@@ -385,6 +390,7 @@ export class AppStore {
     return this.edit((data) =>
       saveFolder(
         data,
+        this.options.catalogue,
         pageId,
         change(folderWords(data, this.options.catalogue, pageId)),
       ),

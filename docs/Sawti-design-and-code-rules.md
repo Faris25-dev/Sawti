@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.17, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.18, 31 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -299,7 +299,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 
 - **S1.** The app works well with no setup. Options are one short list with plain Arabic names.
 - **S2.** An adult can change a word's text, picture, voice and position. A picture from the device's gallery can replace any default picture (S11).
-- **S3.** **Hide** is the main action. **Delete** is only for words and folders the adult added. It asks first and can be undone. Built-in words and folders can only be hidden.
+- **S3.** **Hide** is the main action. **Delete** is only for words and folders the adult added. It asks first and can be undone. Built-in words and folders can only be hidden. On any page, also a built-in one, the adult can add words, move them, and take a word off the page. The word itself stays in the app, and this can be undone.
 - **S4.** Hiding an urgent word, or the urgent row, first shows a warning that explains why it matters.
 - **S5.** Moving a word is deliberate, and only in the adult area. There are two ways: turn on move mode, choose the word, choose its new place, confirm. Or drag it (W18).
 - **S6.** Every change saves at once. Before a change of board size, save the old board and offer **رجّع اللوحة السابقة** (restore the previous board).
@@ -309,6 +309,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 - **S10.** On first open, offer **ابدأ من جديد** (start new) and **رجّع نسخة محفوظة** (restore a backup). Restoring is also in the adult area. The adult chooses the folder, sees the profile names and the backup date, then confirms. Restoring never replaces an existing profile without asking.
 - **S11.** **صورة من المعرض** (picture from the gallery) is in the word editor and the folder editor. The adult chooses a picture, crops it to a square, sees a preview and saves. It replaces the default symbol in that profile only. The word, voice and position do not change. **رجّع الصورة الأصلية** (restore the original picture) brings the default back.
 - **S12.** The settings button is easy to find. A short press shows how to open it, and the button fills while it is held.
+- **S13.** The adult can make a new page and fill it with words. **صفحة جديدة** is beside the list of pages, and under **بتفتح صفحة** in a word. A page made from a word opens from that word, and can also show with the folders under the board. The adult then chooses many words at once. An empty page never opens. The adult can rename or delete the page (S3).
 
 ---
 

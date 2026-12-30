@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { addToFolder } from '../src/domain/folders.ts';
+import { addToFolder, moveInFolder } from '../src/domain/folders.ts';
 import { clearSquare, moveWord, placeWord, setOpensPage } from '../src/domain/layoutEditing.ts';
 import {
   currentDatabaseVersion,
@@ -212,6 +212,70 @@ test('an adult can add, change, hide, delete and undo', async () => {
       await again.changeWord('bread', { image: null });
       const original = again.page('food').screens[0].find((s) => s.word.symbolId === 'bread');
       assert.equal(original.word.image, 'bread');
+    });
+  });
+});
+
+test('a page made for a word keeps its words and stays out of the folder row', async () => {
+  await withDatabase(async (database, databasePath) => {
+    const { store, folder } = createStore(database);
+    await store.start();
+    const id = await store.addPage({ title: 'المزرعة', inFolderRow: false });
+    await store.editBoard((words) => setOpensPage(words, 'where', id));
+    await store.editFolder(id, (words) => addToFolder(words, ['bread', 'who']));
+    await store.chooseBackupFolder();
+    const check = (state, page) => {
+      assert.equal(find(state, 'where').word.opensPage, id);
+      const row = [...state.board.folders.shown, ...state.board.folders.more];
+      assert.ok(!row.some((item) => item.id === id));
+      assert.equal(page.page.title, 'المزرعة');
+      assert.deepEqual(page.screens[0].map((s) => s.word.symbolId), ['bread', 'who']);
+    };
+    await reopen(databasePath, async (again) => check(again.getState(), again.page(id)));
+
+    await withDatabase(async (fresh) => {
+      const { store: next } = createStore(fresh, { folder });
+      await next.start();
+      const found = await next.readBackup();
+      await next.restoreBackup(found.backup, found.folderUri, 'keepBoth');
+      check(next.getState(), next.page(id));
+      const undo = await next.deletePage(id);
+      assert.equal(next.page(id), null);
+      await undo();
+      check(next.getState(), next.page(id));
+      await next.changePage(id, { inFolderRow: true });
+      const { shown, more } = next.getState().board.folders;
+      assert.ok([...shown, ...more].some((item) => item.id === id));
+    });
+  });
+});
+
+test('a built-in page can lose, gain and reorder words', async () => {
+  await withDatabase(async (database, databasePath) => {
+    const { store, folder } = createStore(database);
+    await store.start();
+    const ids = (from, page) => from.page(page).screens[0].map((s) => s.word.symbolId);
+    await store.editFolder('food', (words) => words.filter((w) => w.symbolId !== 'rice'));
+    await store.editFolder('food', (words) => addToFolder(words, ['who']));
+    await store.editFolder('food', (words) => moveInFolder(words, 'soup', 1));
+    await store.editFolder('people', () => []);
+    const food = ['bread', 'soup', 'chicken', 'egg', 'cheese', 'apple', 'who'];
+    assert.deepEqual(ids(store, 'food'), food);
+    await store.chooseBackupFolder();
+
+    await withDatabase(async (fresh) => {
+      const { store: next } = createStore(fresh, { folder });
+      await next.start();
+      const found = await next.readBackup();
+      await next.restoreBackup(found.backup, found.folderUri, 'keepBoth');
+      assert.deepEqual(ids(next, 'food'), food);
+      assert.deepEqual(ids(next, 'people'), []);
+    });
+    await reopen(databasePath, async (again) => {
+      assert.deepEqual(ids(again, 'food'), food);
+      assert.deepEqual(ids(again, 'people'), []);
+      await again.editFolder('food', (words) => addToFolder(words, ['rice']));
+      assert.equal(ids(again, 'food').at(-1), 'rice');
     });
   });
 });

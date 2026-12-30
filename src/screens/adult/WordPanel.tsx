@@ -14,6 +14,7 @@ type Props = {
   /** The pages it can open, or null in a folder. */
   pages: readonly Page[] | null;
   onOpensPage: (pageId: string | null) => void;
+  onNewPage: () => void;
   onHidden: (hidden: boolean) => void;
   onMove: () => void;
   onReplace?: () => void;
@@ -26,6 +27,7 @@ export function WordPanel({
   word,
   pages,
   onOpensPage,
+  onNewPage,
   onHidden,
   onMove,
   onReplace,
@@ -81,15 +83,21 @@ export function WordPanel({
         )}
       </Buttons>
       {pages ? (
-        <Choice
-          label={adultCopy.opensPage}
-          value={word.opensPage ?? noPage}
-          options={[
-            { value: noPage, label: adultCopy.opensNothing },
-            ...pages.map(({ id, title }) => ({ value: id, label: title })),
-          ]}
-          onChange={(id) => onOpensPage(id === noPage ? null : id)}
-        />
+        <>
+          <Choice
+            label={adultCopy.opensPage}
+            // A page that was deleted opens nothing.
+            value={pages.find(({ id }) => id === word.opensPage)?.id ?? noPage}
+            options={[
+              { value: noPage, label: adultCopy.opensNothing },
+              ...pages.map(({ id, title }) => ({ value: id, label: title })),
+            ]}
+            onChange={(id) => onOpensPage(id === noPage ? null : id)}
+          />
+          <Buttons>
+            <AdultButton label={adultCopy.addPage} onPress={onNewPage} />
+          </Buttons>
+        </>
       ) : null}
       {deleting ? (
         <Dialog

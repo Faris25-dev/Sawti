@@ -78,6 +78,15 @@ export function FoldersTab() {
         />
         {page.builtIn ? null : (
           <AdultButton
+            label={page.inFolderRow ? adultCopy.takeFromRow : adultCopy.putInRow}
+            spokenLabel={`${page.inFolderRow ? adultCopy.takeFromRow : adultCopy.putInRow}: ${page.title}`}
+            onPress={() =>
+              void sawti.changePage(page.id, { inFolderRow: !page.inFolderRow })
+            }
+          />
+        )}
+        {page.builtIn ? null : (
+          <AdultButton
             label={adultCopy.deleteFolder}
             kind="danger"
             onPress={() => setDeleting(page)}

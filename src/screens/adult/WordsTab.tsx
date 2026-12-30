@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { AdultButton, Buttons, Choice, Note } from '../../components/adult/controls';
+import { AdultButton, Buttons, Choice, Note, SavedField } from '../../components/adult/controls';
 import { Dialog } from '../../components/adult/Dialog';
 import { EditGrid, type Square } from '../../components/adult/EditGrid';
 import { WordPicker } from '../../components/adult/WordPicker';
@@ -15,11 +15,13 @@ import {
   setOpensPage,
   setWordHidden,
 } from '../../domain/layoutEditing';
+import { overflowWords } from '../../domain/startingLayouts';
 import type { Placement } from '../../domain/types';
 import type { BoardSquare, BoardWord } from '../../domain/view';
 import { sawti, useSawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
+import { NewPageForm } from './NewPageForm';
 import { NewWordForm } from './NewWordForm';
 import { PhrasesEditor } from './PhrasesEditor';
 import { WordPanel } from './WordPanel';
@@ -40,13 +42,20 @@ export function WordsTab({ onDragging }: Props) {
   const [picking, setPicking] = useState(false);
   const [topicId, setTopicId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [adding, setAdding] = useState(false);
+  /** The word that opens the new page, or 'row' for a folder. */
+  const [newPage, setNewPage] = useState<'word' | 'row' | null>(null);
   const [warning, setWarning] = useState<BoardChange | null>(null);
-  const [undo, setUndo] = useState<(() => Promise<void>) | null>(null);
+  const [undo, setUndo] = useState<{
+    label: string;
+    run: () => Promise<void>;
+  } | null>(null);
 
   const { grid } = board;
   const capacity = grid.columns * grid.rows;
   const onBoard = pageId === mainPageId;
   const pages = sawti.pages().filter((page) => page.id !== bodyPageId);
+  const page = pages.find(({ id }) => id === pageId);
   const words = new Map(sawti.words().map((word) => [word.symbolId, word]));
 
   const folder = onBoard ? [] : sawti.folderWords(pageId);
@@ -82,6 +91,7 @@ export function WordsTab({ onDragging }: Props) {
   };
   const openPage = (id: string) => {
     deselect();
+    setUndo(null);
     setScreen(0);
     setPageId(id);
   };
@@ -131,22 +141,32 @@ export function WordsTab({ onDragging }: Props) {
     setTarget(null);
   };
 
-  // A folder's own starting words come back by themselves, so only hide them.
+  // A main word that the board has no room for stays in its folder (W7).
   const canRemove =
     word !== undefined &&
     !onBoard &&
-    !builtInCatalogue.mainWords.includes(word.symbolId) &&
-    !builtInCatalogue.pages
-      .find((page) => page.id === pageId)
-      ?.words.includes(word.symbolId);
+    !overflowWords(pageId, sawti.boardPlacements(), builtInCatalogue).includes(
+      word.symbolId,
+    );
   const remove = () => {
     if (!word || !selected) return;
     const { symbolId } = word;
     if (onBoard) changeBoard((list) => clearSquare(list, selected));
     else {
+      const old = folder.find((item) => item.symbolId === symbolId);
       void sawti.editFolder(pageId, (list) =>
         list.filter((item) => item.symbolId !== symbolId),
       );
+      setUndo({
+        label: adultCopy.removed,
+        run: () =>
+          sawti.editFolder(pageId, (list) =>
+            // Its square may have another word by now.
+            old && !list.some((item) => item.slot === old.slot || item.symbolId === symbolId)
+              ? [...list, old]
+              : addToFolder(list, [symbolId]),
+          ),
+      });
     }
   };
 
@@ -156,6 +176,34 @@ export function WordsTab({ onDragging }: Props) {
         <>
           <Note>{adultCopy.chooseSquare}</Note>
           <Note>{adultCopy.dragSquare}</Note>
+          {onBoard ? null : (
+            <>
+              {folder.length === 0 && pageId !== phrasesPageId ? (
+                <Note>{adultCopy.emptyPage}</Note>
+              ) : null}
+              <Buttons>
+                <AdultButton
+                  label={adultCopy.addWords}
+                  kind="strong"
+                  onPress={() => setAdding(true)}
+                />
+              </Buttons>
+              {used > capacity && settings.folderOverflow === 'basic' ? (
+                <Note>{adultCopy.hiddenScreens}</Note>
+              ) : null}
+            </>
+          )}
+          {page && !page.builtIn ? (
+            <>
+              <SavedField
+                key={page.id}
+                label={adultCopy.pageName}
+                value={page.title}
+                onChange={(title) => void sawti.changePage(page.id, { title })}
+              />
+              <Note>{adultCopy.pageHelp}</Note>
+            </>
+          ) : null}
         </>
       );
     }
@@ -204,12 +252,13 @@ export function WordsTab({ onDragging }: Props) {
         onOpensPage={(id) =>
           void sawti.editBoard((list) => setOpensPage(list, word.symbolId, id))
         }
+        onNewPage={() => setNewPage('word')}
         onHidden={setHidden}
         onMove={() => setMoving(true)}
         onReplace={onBoard ? () => setPicking(true) : undefined}
         onRemove={onBoard || canRemove ? remove : undefined}
         onDeleted={(restore) => {
-          setUndo(() => restore);
+          setUndo({ label: adultCopy.deleted, run: restore });
           deselect();
         }}
       />
@@ -228,12 +277,15 @@ export function WordsTab({ onDragging }: Props) {
         ]}
         onChange={openPage}
       />
+      <Buttons>
+        <AdultButton label={adultCopy.addPage} onPress={() => setNewPage('row')} />
+      </Buttons>
       {undo ? (
         <Buttons>
           <AdultButton
-            label={`${adultCopy.deleted} ${adultCopy.undo}`}
+            label={`${undo.label} ${adultCopy.undo}`}
             onPress={() => {
-              void undo();
+              void undo.run();
               setUndo(null);
             }}
           />
@@ -292,6 +344,33 @@ export function WordsTab({ onDragging }: Props) {
             put(symbolId);
           }}
           onClose={() => setPicking(false)}
+        />
+      ) : null}
+      {adding ? (
+        <WordPicker
+          title={adultCopy.addWords}
+          topicId={topicId}
+          onTopic={setTopicId}
+          exclude={new Set(folder.map((item) => item.symbolId))}
+          onPickMany={(symbolIds) => {
+            setAdding(false);
+            void sawti.editFolder(pageId, (list) => addToFolder(list, symbolIds));
+          }}
+          onClose={() => setAdding(false)}
+        />
+      ) : null}
+      {newPage ? (
+        <NewPageForm
+          word={newPage === 'word' ? word?.text : undefined}
+          onAdded={(id) => {
+            if (newPage === 'word' && word) {
+              void sawti.editBoard((list) => setOpensPage(list, word.symbolId, id));
+            }
+            setNewPage(null);
+            openPage(id);
+            setAdding(true);
+          }}
+          onClose={() => setNewPage(null)}
         />
       ) : null}
       {creating ? (

@@ -26,6 +26,8 @@ export type PageChange = {
   image?: string;
   order?: number;
   hidden: boolean;
+  /** false: only a word opens this added page. Built-in pages ignore it. */
+  inFolderRow?: boolean;
 };
 
 export type PhraseChange = {
@@ -38,7 +40,12 @@ export type PhraseChange = {
 };
 
 export type SavedLayout = Omit<Layout, 'profileId'>;
-export type SavedFolder = { pageId: string; words: readonly FolderWord[] };
+export type SavedFolder = {
+  pageId: string;
+  words: readonly FolderWord[];
+  /** Starting words of a built-in page that an adult took off it. */
+  removed?: readonly string[];
+};
 
 export type ProfileData = {
   profile: Profile;
@@ -333,7 +340,7 @@ export function profilePages(data: ProfileData, catalogue: Catalogue): Page[] {
       order: page.order ?? builtIn.length + index,
       hidden: page.hidden,
       builtIn: false,
-      inFolderRow: true,
+      inFolderRow: page.inFolderRow ?? true,
     }));
   return [...builtIn, ...added].sort((a, b) => a.order - b.order);
 }
@@ -357,7 +364,7 @@ export function addPage(
   data: ProfileData,
   catalogue: Catalogue,
   id: string,
-  page: { title: string; image?: string },
+  page: { title: string; image?: string; inFolderRow?: boolean },
 ): ProfileData {
   const title = page.title.trim();
   if (!title) throw new Error('A folder needs a name.');
@@ -366,6 +373,7 @@ export function addPage(
     title,
     order: last + 1,
     ...(page.image === undefined ? {} : { image: page.image }),
+    ...(page.inFolderRow === undefined ? {} : { inFolderRow: page.inFolderRow }),
   });
 }
 
@@ -410,23 +418,28 @@ export function restorePage(
   };
 }
 
+const startingWords = (catalogue: Catalogue, pageId: string) =>
+  catalogue.pages.find((page) => page.id === pageId)?.words ?? [];
+
 /** A folder's words, with the main words this board has no room for (W7). */
 export function folderWords(
   data: ProfileData,
   catalogue: Catalogue,
   pageId: string,
 ): FolderWord[] {
-  const starting =
-    catalogue.pages.find((page) => page.id === pageId)?.words ?? [];
-  const saved =
-    data.folders.find((folder) => folder.pageId === pageId)?.words ?? [];
-  return addToFolder(addToFolder(saved, starting), [
+  const saved = data.folders.find((folder) => folder.pageId === pageId);
+  const starting = startingWords(catalogue, pageId).filter(
+    (symbolId) => !saved?.removed?.includes(symbolId),
+  );
+  return addToFolder(addToFolder(saved?.words ?? [], starting), [
     ...overflowWords(pageId, boardPlacements(data, catalogue), catalogue),
   ]);
 }
 
+/** Give every word of the folder. A missing starting word stays off it. */
 export function saveFolder(
   data: ProfileData,
+  catalogue: Catalogue,
   pageId: string,
   words: readonly FolderWord[],
 ): ProfileData {
@@ -436,11 +449,13 @@ export function saveFolder(
   ) {
     throw new Error('Two words cannot share a place in a folder.');
   }
+  const present = new Set(words.map((word) => word.symbolId));
+  const removed = startingWords(catalogue, pageId).filter((id) => !present.has(id));
   return {
     ...data,
     folders: [
       ...data.folders.filter((folder) => folder.pageId !== pageId),
-      { pageId, words: [...words] },
+      { pageId, words: [...words], ...(removed.length > 0 ? { removed } : {}) },
     ],
   };
 }
