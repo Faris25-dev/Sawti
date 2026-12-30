@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.9, 28 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.10, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -239,7 +239,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 
 ### 5.5 Quick phrases
 
-- **B16.** A quick phrase speaks in full with one tap and does not join the sentence bar. Users and adults can add their own.
+- **B16.** A quick phrase speaks in full with one tap and does not join the sentence bar. Users and adults can add their own: a typed sentence can be kept as a quick phrase from the typing page.
 
 ### 5.6 Voice order
 
@@ -293,7 +293,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 - **S4.** Hiding an urgent word, or the urgent row, first shows a warning that explains why it matters.
 - **S5.** Moving a word is deliberate: turn on move mode, choose the word, choose its new place, confirm.
 - **S6.** Every change saves at once. Before a change of board size, save the old board and offer **رجّع اللوحة السابقة** (restore the previous board).
-- **S7.** **Show all** reveals hidden words for a moment, so an adult can point to them. Then they hide again.
+- **S7.** **Show all** reveals hidden words for a moment, so an adult can point to them. Then they hide again. The button is in the adult area, and the words show for one minute with a dashed border.
 - **S8.** No option can remove **انطق**, make a touch area smaller than 48 dp, or mute the app without a visible sign.
 - **S9.** **Backup on this device** keeps a copy that stays after the app is deleted. The adult chooses a folder once, such as one inside Documents. After that, the app updates the copy after every change. After the first edit, remind the adult once if backup is off.
 - **S10.** On first open, offer **ابدأ من جديد** (start new) and **رجّع نسخة محفوظة** (restore a backup). Restoring is also in the adult area. The adult chooses the folder, sees the profile names and the backup date, then confirms. Restoring never replaces an existing profile without asking.
@@ -500,7 +500,7 @@ type ProfileSettings = {
 |---|---|
 | Mulberry | Yes. CC BY-SA 4.0: give credit, and share edited symbols under the same licence. |
 | Tawasol | Not yet. Its licence terms conflict, so Mada must confirm in writing first. |
-| ARASAAC | No. Non-commercial only. |
+| ARASAAC | Only while Sawti is free, with credit. Replace these pictures or get permission before charging. |
 | PCS | No. It belongs to Tobii Dynavox. |
 
 The main word list uses the Universal Core from the University of North Carolina as a reference (CC BY 4.0). Credit it in `CREDITS.md`.

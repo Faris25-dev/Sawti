@@ -15,6 +15,7 @@ import type { GridSize, Orientation, ProfileSettings } from '../../domain/types'
 import { sawti, useSawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
+import { OnlineVoiceSetting } from './OnlineVoiceSetting';
 
 const commonSizes: readonly ReadyMadeSize[] = [12, 16, 24]; // W13
 const largeSizes: readonly ReadyMadeSize[] = [2, 4, 6];
@@ -249,6 +250,7 @@ export function SettingsTab({ boardArea }: Props) {
           onChange={(speed) => save({ speed })}
         />
         <Note>{adultCopy.voiceNote}</Note>
+        <OnlineVoiceSetting />
       </Section>
       {hidingRow ? (
         <Dialog

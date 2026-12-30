@@ -59,17 +59,27 @@ function Board() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [speechFailed, setSpeechFailed] = useState(false);
   const [typed, setTyped] = useState('');
+  const [revealing, setRevealing] = useState(false);
   const [holdHint, setHoldHint] = useState(false);
   const [boardArea, setBoardArea] = useState({ width: 0, height: 0 });
   const [largeText, setLargeText] = useState<string | null>(null);
   const latestRequest = useRef<object | null>(null);
   const opening = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastTap = useRef({ id: '', time: 0 });
 
   const show = (next: Place) => {
     clearTimeout(opening.current);
     setView(next);
+  };
+
+  /** Hidden words come back for a moment, then hide by themselves (S7). */
+  const showAll = () => {
+    setRevealing(true);
+    clearTimeout(revealTimer.current);
+    revealTimer.current = setTimeout(() => setRevealing(false), dimensions.revealTime);
+    show(boardView);
   };
 
   // Another profile has its own folders and its own conversation.
@@ -83,6 +93,7 @@ function Board() {
     () => () => {
       clearTimeout(opening.current);
       clearTimeout(hintTimer.current);
+      clearTimeout(revealTimer.current);
     },
     [],
   );
@@ -175,8 +186,10 @@ function Board() {
     );
   };
 
+  const reveal = <Word extends { hidden: boolean }>(word: Word) =>
+    revealing && word.hidden ? { ...word, hidden: false, revealed: true } : word;
   const tileWord = (word: BoardWord): TileWord => ({
-    ...word,
+    ...reveal(word),
     opensPage: word.opensPage && hasWords(word.opensPage) ? word.opensPage : null,
     joinsSentence: true,
   });
@@ -213,6 +226,8 @@ function Board() {
             setSentence((current) => [...current, typedWord()]);
             setTyped('');
           }}
+          onKeep={() => void sawti.addPhrase({ text: typed.trim() })}
+          kept={quickPhrases.some((phrase) => phrase.text === typed.trim())}
           onBack={() => show(boardView)}
         />
       );
@@ -243,7 +258,7 @@ function Board() {
             ? addPhrases(
                 words,
                 quickPhrases.map((phrase) => ({
-                  ...phrase,
+                  ...reveal(phrase),
                   type: 'social',
                   opensPage: null,
                   joinsSentence: false,
@@ -319,6 +334,7 @@ function Board() {
         void stop();
         setSpeakingId(null);
         setHoldHint(false);
+        setRevealing(false);
         show({ name: 'adult' });
       }}
     />
@@ -327,7 +343,7 @@ function Board() {
   if (view.name === 'adult') {
     return (
       <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
-        <AdultScreen boardArea={boardArea} onClose={() => show(boardView)} />
+        <AdultScreen boardArea={boardArea} onClose={() => show(boardView)} onShowAll={showAll} />
       </View>
     );
   }

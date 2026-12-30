@@ -36,7 +36,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-  if (new URL(request.url).origin !== self.location.origin) return;
+  const address = new URL(request.url);
+  if (address.origin !== self.location.origin) return;
+  if (address.pathname.startsWith('/api/')) return; // The online voice.
   event.respondWith(answer(request));
 });
 
