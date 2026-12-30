@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Platform, StatusBar, StyleSheet, View } from 'react-native';
 import { BoardScreen } from './src/screens/BoardScreen';
+import { folderName, moreFolder } from './src/screens/folderNames';
 import { createOnlineVoice } from './src/speech/onlineVoice';
 import { preloadWords, setOnlineVoice, voiceFor } from './src/speech/speech';
 import { voiceServer } from './src/speech/voiceServer';
@@ -26,7 +27,11 @@ export default function App() {
   const voice = voiceFor(profile);
   useEffect(() => {
     preloadWords(
-      [...board.squares.map((square) => square.word), ...board.urgentRow],
+      [
+        ...board.squares.map((square) => square.word),
+        ...board.urgentRow,
+        ...[...board.folders.shown, moreFolder, ...board.folders.more].map(folderName),
+      ],
       voice,
     );
   }, [board, voice]);

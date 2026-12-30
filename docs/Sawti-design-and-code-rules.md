@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.14, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.16, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -224,6 +224,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 ### 5.2 Words that open a page
 
 - **B6.** "آكل", "أشرب", "أروح", "ألعب", "افتح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
+- **B20.** A folder button, and **المزيد**, says its name while it opens. The name does not join the sentence. A folder that an adult renamed says its new name. If the profile speaks only with **انطق**, folder buttons stay silent.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener

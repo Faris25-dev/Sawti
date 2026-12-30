@@ -12,6 +12,7 @@ import { SentenceBar } from '../components/SentenceBar';
 import type { TileSquare, TileWord } from '../components/tileWord';
 import { WordGrid } from '../components/WordGrid';
 import { bodyPageId, phrasesPageId } from '../data/pages';
+import type { Page } from '../domain/types';
 import type { BoardSquare, BoardWord, PhraseView } from '../domain/view';
 import { speak, voiceFor, stop, type SpeechRequest } from '../speech/speech';
 import { sawti, useSawti } from '../storage/sawti';
@@ -20,6 +21,7 @@ import { previewFrameSpace } from '../theme/previewFrame';
 import { colors, dimensions, phoneLayout, tabletLayout } from '../theme/tokens';
 import { AdultScreen } from './adult/AdultScreen';
 import { BodyScreen } from './BodyScreen';
+import { folderName, moreFolder } from './folderNames';
 import { MoreScreen } from './MoreScreen';
 import { PageScreen } from './PageScreen';
 import { addPhrases } from './phrasesPage';
@@ -153,6 +155,13 @@ function Board() {
     }
   };
 
+  /** The folder says its name while it opens (B20). It is not in the sentence. */
+  const openFolder = (folder: Pick<Page, 'id' | 'title'>, next: Place) => {
+    show(next);
+    if (settings.speakOn === 'everyTap') say([folderName(folder)]);
+  };
+  const openPage = (page: Page) => openFolder(page, { name: 'page', pageId: page.id });
+
   const sayPhrase = (phrase: PhraseView, squareId: string) =>
     say([phrase], { squareId, showIfSilent: phrase.text });
 
@@ -209,7 +218,7 @@ function Board() {
           folders={board.folders.more}
           layout={layout}
           fullColour={settings.fullColour}
-          onPage={(pageId) => show({ name: 'page', pageId })}
+          onPage={openPage}
           onBack={() => show(boardView)}
         />
       );
@@ -308,8 +317,8 @@ function Board() {
         more={board.folders.more.length > 0}
         layout={layout}
         fullColour={settings.fullColour}
-        onPage={(pageId) => show({ name: 'page', pageId })}
-        onMore={() => show({ name: 'more' })}
+        onPage={openPage}
+        onMore={() => openFolder(moreFolder, { name: 'more' })}
         onTyping={() => show({ name: 'typing' })}
       />
     </>
