@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AdultButton, Buttons, Note } from '../../components/adult/controls';
 import { sawti, useSawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
@@ -32,6 +32,7 @@ type Props = {
 export function AdultScreen({ boardArea, onClose, onShowAll }: Props) {
   const { profile, saveFailed, backup } = useSawti();
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('words');
+  const [dragging, setDragging] = useState(false);
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
@@ -74,11 +75,13 @@ export function AdultScreen({ boardArea, onClose, onShowAll }: Props) {
       <ScrollView
         // Each tab starts at its top. Another profile starts it afresh.
         key={`${tab}:${profile.id}`}
+        // A browser holds the page still by itself (dragSurface.web.ts).
+        scrollEnabled={Platform.OS === 'web' || !dragging}
         style={styles.screen}
         contentContainerStyle={[styles.content, tab !== 'words' && styles.list]}
         keyboardShouldPersistTaps="handled"
       >
-        {tab === 'words' ? <WordsTab /> : null}
+        {tab === 'words' ? <WordsTab onDragging={setDragging} /> : null}
         {tab === 'folders' ? <FoldersTab /> : null}
         {tab === 'settings' ? <SettingsTab boardArea={boardArea} /> : null}
         {tab === 'profiles' ? <ProfilesTab /> : null}

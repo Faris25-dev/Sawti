@@ -1,9 +1,19 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type GestureResponderEvent,
+} from 'react-native';
+import { squareAt } from '../../domain/grid';
 import type { GridSize } from '../../domain/types';
 import type { BoardSquare, BoardWord } from '../../domain/view';
 import { adultCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
 import { WordPicture } from '../WordPicture';
+import { useDragSurface } from './dragSurface';
 
 export type Square = { row: number; column: number };
 
@@ -16,8 +26,21 @@ type Props = {
   target?: Square | null;
   /** Without it the grid is only a picture of the board. */
   onSquare?: (square: Square, word: BoardWord | undefined) => void;
+  /** A word was held, dragged and dropped on another square (W18). */
+  onDrop?: (from: Square, to: Square) => void;
+  /** The page around the grid must not scroll during a drag. */
+  onDragging?: (dragging: boolean) => void;
   /** Small squares for a preview. */
   small?: boolean;
+};
+
+type Drag = {
+  from: Square;
+  /** Where the finger was when the square was lifted. */
+  x: number;
+  y: number;
+  board: { x: number; y: number; width: number; height: number } | null;
+  following: boolean;
 };
 
 const count = (length: number) => Array.from({ length }, (_, index) => index + 1);
@@ -32,14 +55,72 @@ export function EditGrid({
   selected,
   target,
   onSquare,
+  onDrop,
+  onDragging,
   small = false,
 }: Props) {
+  const surface = useRef<ComponentRef<typeof View>>(null);
+  const drag = useRef<Drag | null>(null);
+  const [lifted, setLifted] = useState<Square | null>(null);
+  const [over, setOver] = useState<Square | null>(null);
+  const [shift] = useState(() => new Animated.ValueXY());
+  useDragSurface(surface, drag);
+
+  const lift = (from: Square, event: GestureResponderEvent) => {
+    const { pageX, pageY } = event.nativeEvent;
+    const started: Drag = { from, x: pageX, y: pageY, board: null, following: false };
+    drag.current = started;
+    surface.current?.measure((_x, _y, width, height, x, y) => {
+      started.board = { x, y, width, height };
+    });
+    shift.setValue({ x: 0, y: 0 });
+    setLifted(from);
+    onDragging?.(true);
+  };
+  const end = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    setLifted(null);
+    setOver(null);
+    onDragging?.(false);
+  };
+  const under = (event: GestureResponderEvent): Square | null => {
+    const { pageX: x, pageY: y } = event.nativeEvent;
+    const board = drag.current?.board;
+    return board ? squareAt({ x, y }, board, grid) : null;
+  };
+  const follow = (event: GestureResponderEvent) => {
+    if (!drag.current) return;
+    const { pageX, pageY } = event.nativeEvent;
+    shift.setValue({ x: pageX - drag.current.x, y: pageY - drag.current.y });
+    const next = under(event);
+    setOver((now) => (next && same(next, now) ? now : next));
+  };
+  const drop = (event: GestureResponderEvent) => {
+    const from = drag.current?.from;
+    const to = under(event);
+    end();
+    // Outside the board, or back in its own place, nothing changes.
+    if (from && to && !same(from, to)) onDrop?.(from, to);
+  };
+
   const words = new Map(
     squares.map(({ row, column, word }) => [`${row}:${column}`, word]),
   );
   const minimum = small ? dimensions.touchTarget : dimensions.squareMin;
   return (
     <View
+      ref={surface}
+      collapsable={false}
+      // The held square gives the finger to the grid when it starts to move.
+      onMoveShouldSetResponderCapture={() => drag.current !== null}
+      onResponderGrant={() => {
+        if (drag.current) drag.current.following = true;
+      }}
+      onResponderMove={follow}
+      onResponderRelease={drop}
+      onResponderTerminationRequest={() => false}
+      onResponderTerminate={end}
       accessibilityLabel={label}
       style={[
         styles.grid,
@@ -47,47 +128,72 @@ export function EditGrid({
       ]}
     >
       {count(grid.rows).map((row) => (
-        <View key={row} style={styles.row}>
+        <View key={row} style={[styles.row, lifted?.row === row && styles.above]}>
           {count(grid.columns).map((column) => {
             const word = words.get(`${row}:${column}`);
             const square = { row, column };
-            const chosen = same(square, selected) || same(square, target);
+            const held = same(square, lifted);
+            const chosen =
+              held || same(square, over) || same(square, selected) || same(square, target);
             return (
-              <Pressable
+              <Animated.View
                 key={column}
-                disabled={!onSquare}
-                onPress={() => onSquare?.(square, word)}
-                accessibilityRole={onSquare ? 'button' : 'image'}
-                accessibilityState={{ selected: chosen }}
-                accessibilityLabel={
-                  word
-                    ? word.hidden
-                      ? `${word.text}، ${adultCopy.hidden}`
-                      : word.text
-                    : `${adultCopy.emptySquare} ${row}، ${column}`
-                }
-                style={({ pressed }) => [
-                  styles.square,
-                  word ? { borderColor: colors[word.type] } : styles.empty,
-                  pressed && styles.pressed,
-                  chosen && styles.chosen,
+                style={[
+                  styles.place,
+                  held && styles.above,
+                  held && {
+                    transform: [
+                      ...shift.getTranslateTransform(),
+                      { scale: dimensions.dragScale },
+                    ],
+                  },
                 ]}
               >
-                {word ? (
-                  <>
-                    <View style={[styles.picture, word.hidden && styles.faded]}>
-                      <WordPicture image={word.image} id={word.symbolId} />
-                    </View>
-                    {small ? null : (
-                      <Text style={styles.text}>
-                        {word.hidden ? `${word.text} (${adultCopy.hidden})` : word.text}
-                      </Text>
-                    )}
-                  </>
-                ) : onSquare ? (
-                  <Text style={styles.plus}>+</Text>
-                ) : null}
-              </Pressable>
+                <Pressable
+                  disabled={!onSquare}
+                  onPress={() => onSquare?.(square, word)}
+                  delayLongPress={dimensions.dragHold}
+                  onLongPress={
+                    onDrop && word ? (event) => lift(square, event) : undefined
+                  }
+                  onPressOut={() => {
+                    // Let go without moving. After a move, the grid has the finger.
+                    setTimeout(() => {
+                      if (drag.current && !drag.current.following) end();
+                    }, 0);
+                  }}
+                  accessibilityRole={onSquare ? 'button' : 'image'}
+                  accessibilityState={{ selected: chosen }}
+                  accessibilityLabel={
+                    word
+                      ? word.hidden
+                        ? `${word.text}، ${adultCopy.hidden}`
+                        : word.text
+                      : `${adultCopy.emptySquare} ${row}، ${column}`
+                  }
+                  style={({ pressed }) => [
+                    styles.square,
+                    word ? { borderColor: colors[word.type] } : styles.empty,
+                    pressed && styles.pressed,
+                    chosen && styles.chosen,
+                  ]}
+                >
+                  {word ? (
+                    <>
+                      <View style={[styles.picture, word.hidden && styles.faded]}>
+                        <WordPicture image={word.image} id={word.symbolId} />
+                      </View>
+                      {small ? null : (
+                        <Text style={styles.text}>
+                          {word.hidden ? `${word.text} (${adultCopy.hidden})` : word.text}
+                        </Text>
+                      )}
+                    </>
+                  ) : onSquare ? (
+                    <Text style={styles.plus}>+</Text>
+                  ) : null}
+                </Pressable>
+              </Animated.View>
             );
           })}
         </View>
@@ -99,6 +205,8 @@ export function EditGrid({
 const styles = StyleSheet.create({
   grid: { flexGrow: 1, gap: dimensions.gap },
   row: { flex: 1, flexDirection: 'row', gap: dimensions.gap },
+  place: { flex: 1 },
+  above: { zIndex: 1 },
   square: {
     flex: 1,
     alignItems: 'center',

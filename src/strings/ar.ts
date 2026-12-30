@@ -79,6 +79,7 @@ export const adultCopy = {
   mainBoard: 'اللوحة الرئيسية',
   choosePage: 'شو بدك تعدّل؟',
   chooseSquare: 'المس مربع لتعدّله، أو مربع فاضي لتضيف كلمة.',
+  dragSquare: 'لتبدّل كلمتين: اضغط على مربع ضغطة طويلة، واسحبه فوق الثاني.',
   hidden: 'مخفية',
   emptySquare: 'مربع فاضي',
   wordText: 'الكلمة',

@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.13, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.14, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -94,7 +94,7 @@ Right to left. From top to bottom:
 ### 3.4 Motion and sound
 
 - **D13.** No surprise sounds, flashing, autoplay or confetti. Animation is off by default.
-- **D14.** No action needs a swipe, a drag or two fingers. The only exception is a folder that an adult sets to scroll (W12).
+- **D14.** No action needs a swipe, a drag or two fingers. The only exception is a folder that an adult sets to scroll (W12). In the editor, dragging (W18) is a second way, never the only one.
 
 ---
 
@@ -183,6 +183,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 - **W14.** For a custom size, the adult chooses the columns and rows, such as 3 × 3 or 7 × 5. The most is 8 × 6 sideways or 6 × 8 upright. The ready-made sizes work on every tablet. For custom sizes, offer only those that fit the screen with squares of at least 72 × 72 dp and no scrolling (D4, D5), so a small tablet or a phone offers fewer.
 - **W15.** A custom size starts from the largest ready-made size that fits inside it, lined up with the bottom row. "بوجعني" goes to the bottom left. Empty squares fill with the next words from table 4.2, in order. When all 24 words are used, the other squares stay empty for the adult to fill. The urgent row shows whenever any of the four urgent words is not on the board. If no ready-made size fits, fill from "بدي", then "كمان", then table 4.2.
 - **W16.** In any size, the adult chooses the word in each square, and can add, move, swap, hide or leave a square empty. Each profile has its own grid.
+- **W18.** In the editor, the adult can hold a square, drag it onto another and let go. The two words swap places, and no other word moves. On an empty square, the word just moves there. Outside the grid, nothing changes. It works on the main board and in every folder. On the user's own board, a long press never moves anything.
 
 ### 4.4 Folder pages, starting words
 
@@ -293,7 +294,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 - **S2.** An adult can change a word's text, picture, voice and position. A picture from the device's gallery can replace any default picture (S11).
 - **S3.** **Hide** is the main action. **Delete** is only for words and folders the adult added. It asks first and can be undone. Built-in words and folders can only be hidden.
 - **S4.** Hiding an urgent word, or the urgent row, first shows a warning that explains why it matters.
-- **S5.** Moving a word is deliberate: turn on move mode, choose the word, choose its new place, confirm.
+- **S5.** Moving a word is deliberate, and only in the adult area. There are two ways: turn on move mode, choose the word, choose its new place, confirm. Or drag it (W18).
 - **S6.** Every change saves at once. Before a change of board size, save the old board and offer **رجّع اللوحة السابقة** (restore the previous board).
 - **S7.** **Show all** reveals hidden words for a moment, so an adult can point to them. Then they hide again. The button is in the adult area, and the words show for one minute with a dashed border.
 - **S8.** No option can remove **انطق**, make a touch area smaller than 48 dp, or mute the app without a visible sign.

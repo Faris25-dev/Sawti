@@ -57,6 +57,8 @@ export const dimensions = {
 
   // The adult area.
   adultHold: 3000,
+  dragHold: 400,
+  dragScale: 1.05,
   hintTime: 5000,
   hintWidth: 260,
   holdBar: 8,

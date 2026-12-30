@@ -63,3 +63,20 @@ export function largestGridThatFits(
     rows: Math.min(largest.rows, fit(boardArea.height)),
   };
 }
+
+/** The square under a finger, or null outside the board. Column 1 is right-most. */
+export function squareAt(
+  point: { x: number; y: number },
+  board: { x: number; y: number; width: number; height: number },
+  grid: GridSize,
+): { row: number; column: number } | null {
+  const fromRight = board.x + board.width - point.x;
+  const fromTop = point.y - board.y;
+  if (fromRight < 0 || fromTop < 0 || fromRight >= board.width || fromTop >= board.height) {
+    return null;
+  }
+  return {
+    row: Math.floor((fromTop / board.height) * grid.rows) + 1,
+    column: Math.floor((fromRight / board.width) * grid.columns) + 1,
+  };
+}

@@ -9,7 +9,7 @@ import {
   moveInFolder,
   wordsNotShown,
 } from '../src/domain/folders.ts';
-import { largestGridThatFits, readyMadeGrid } from '../src/domain/grid.ts';
+import { largestGridThatFits, readyMadeGrid, squareAt } from '../src/domain/grid.ts';
 import {
   clearSquare,
   hidesUrgentWord,
@@ -30,6 +30,15 @@ const at = (layout, row, column) =>
   layout.find((item) => item.row === row && item.column === column)?.symbolId;
 const speaking = { dialect: 'jo', speaker: 'masculine', listener: 'man' };
 const help = catalogue.symbols.get('help');
+
+test('a finger finds the square under it, from the right', () => {
+  const board = { x: 100, y: 50, width: 600, height: 400 };
+  const grid = { columns: 6, rows: 4 };
+  assert.deepEqual(squareAt({ x: 690, y: 60 }, board, grid), { row: 1, column: 1 });
+  assert.deepEqual(squareAt({ x: 110, y: 440 }, board, grid), { row: 4, column: 6 });
+  assert.equal(squareAt({ x: 90, y: 60 }, board, grid), null);
+  assert.equal(squareAt({ x: 300, y: 451 }, board, grid), null);
+});
 
 test('ready-made sizes have the columns and rows of section 4.1', () => {
   const sizes = [2, 4, 6, 12, 16, 24];

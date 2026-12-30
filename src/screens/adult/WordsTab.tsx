@@ -26,8 +26,10 @@ import { WordPanel } from './WordPanel';
 
 type BoardChange = (placements: readonly Placement[]) => readonly Placement[];
 
+type Props = { onDragging: (dragging: boolean) => void };
+
 /** Edits the words of the board and of every folder (S2 to S5, W16). */
-export function WordsTab() {
+export function WordsTab({ onDragging }: Props) {
   const { board, settings } = useSawti();
   const window = useWindowDimensions();
   const [pageId, setPageId] = useState<string>(mainPageId);
@@ -116,15 +118,14 @@ export function WordsTab() {
     }
   };
 
-  const confirmMove = () => {
-    if (!word || !target) return;
-    const { symbolId } = word;
-    if (onBoard) void sawti.editBoard((list) => moveWord(list, symbolId, target, grid));
+  /** Moves a word. If the square is taken, the two swap and no other moves. */
+  const moveTo = (symbolId: string, to: Square) => {
+    if (onBoard) void sawti.editBoard((list) => moveWord(list, symbolId, to, grid));
     else {
-      const slot = slotOf(target);
+      const slot = slotOf(to);
       void sawti.editFolder(pageId, (list) => moveInFolder(list, symbolId, slot));
     }
-    setSelected(target);
+    setSelected(to);
     setMoving(false);
     setTarget(null);
   };
@@ -149,7 +150,14 @@ export function WordsTab() {
   };
 
   const drawPanel = () => {
-    if (!selected) return <Note>{adultCopy.chooseSquare}</Note>;
+    if (!selected) {
+      return (
+        <>
+          <Note>{adultCopy.chooseSquare}</Note>
+          <Note>{adultCopy.dragSquare}</Note>
+        </>
+      );
+    }
     if (moving && word) {
       const other = wordAt(target);
       return (
@@ -164,7 +172,9 @@ export function WordsTab() {
               }
               kind="strong"
               disabled={!target}
-              onPress={confirmMove}
+              onPress={() => {
+                if (target) moveTo(word.symbolId, target);
+              }}
             />
             <AdultButton
               label={adultCopy.cancel}
@@ -261,6 +271,11 @@ export function WordsTab() {
               if (moving) setTarget(square);
               else setSelected(square);
             }}
+            onDrop={(from, to) => {
+              const dropped = wordAt(from);
+              if (dropped) moveTo(dropped.symbolId, to);
+            }}
+            onDragging={onDragging}
           />
         </View>
         <View style={[styles.panel, beside && styles.panelBeside]}>{drawPanel()}</View>
