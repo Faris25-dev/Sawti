@@ -40,17 +40,33 @@ function find(word: string): string | undefined {
   );
 }
 
+function spellingFor(word: string, voice: 'ours' | 'device'): string | undefined {
+  const spelling = find(word);
+  return voice === 'device' && spelling && /[a-z]/i.test(spelling)
+    ? undefined
+    : spelling;
+}
+
 /**
  * The text to send to a voice. It adds diacritics to the words it knows and
  * never adds, removes or reorders a word (H5). The screen keeps the original.
+ *
+ * A few words are in English letters, because Sara and Majdi say them right
+ * only that way. The device's Arabic voice would not, so it gets the original.
  */
-export function withDiacritics(text: string, dialect: Dialect): string {
+export function withDiacritics(
+  text: string,
+  dialect: Dialect,
+  voice: 'ours' | 'device' = 'ours',
+): string {
   if (dialect !== 'jo') return text;
   return text.replace(arabicWord, (word) => {
-    const known = find(word);
+    const known = spellingFor(word, voice);
     if (known !== undefined) return known;
     // "وبدي" is "و" joined to a known word.
-    const joined = word.startsWith('و') ? find(word.slice(1)) : undefined;
+    const joined = word.startsWith('و')
+      ? spellingFor(word.slice(1), voice)
+      : undefined;
     return joined === undefined ? word : `وْ${joined}`;
   });
 }
