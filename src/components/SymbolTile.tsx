@@ -24,7 +24,9 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
     layout.wordMax,
     // Both sides count, so a long word fits in a tall, narrow square.
     Math.max(
-      layout.wordMin,
+      // A square under the smallest size (D5) happens only when a sideways board
+      // is held upright on a phone. There the word gets smaller to stay inside.
+      size.width < dimensions.squareMin ? dimensions.wordSmallest : layout.wordMin,
       Math.floor(
         Math.min(size.height * layout.wordShare, size.width * layout.wordShareWidth),
       ),
