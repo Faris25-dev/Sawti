@@ -72,6 +72,8 @@ export function ListenerSwitch({ listener, layout, onChange }: Props) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: dimensions.gap },
   button: {
+    minWidth: dimensions.touchTarget,
+    flexShrink: 1,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: dimensions.controlBorder,

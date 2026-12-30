@@ -62,6 +62,10 @@ Keep the whole `word` in the sentence bar, not only its text. That way the recor
 | Edits quick phrases | `addPhrase`, `changePhrase`, `deletePhrase` |
 | Manages profiles | `profiles`, `addProfile`, `copyProfile`, `openProfile`, `deleteProfile`, `updateProfile` |
 | Searches | `matchesSearch(word.text, query)` from `domain/search` |
+| Chooses from every word | `sawti.words()` |
+| Sees every folder, with hidden ones | `sawti.pages()` |
+| Sees what was changed in a word | `sawti.wordChange('bread')`, to offer the original again |
+| Looks at a size before choosing it | `sawti.previewBoard({ gridSize })`. It saves nothing |
 
 **A picture from the gallery**
 
@@ -93,10 +97,18 @@ if (!result.canceled) {
 
 ## Folder words, pages and phrases (Faris)
 
-Put the words of section 4.4 in `data/` with the types `SymbolItem[]`, `BuiltInPage[]` and `Phrase[]` from `domain/types`. Then ask Hashim to pass them to `createCatalogue` in `domain/catalogue.ts`. Folders, small boards and recordings then work with no other change.
+| File in `data/` | What it has |
+|---|---|
+| `mainBoard.ts` | The 24 main words, and the page each one opens (`opensPage`) |
+| `folderWords.ts` | The words on the folder pages |
+| `pages.ts` | The folders and the order of their words |
+| `libraryWords.ts` | Extra words with pictures. They are on no page until an adult adds them in the editor |
+| `bodyParts.ts` | The body page and its full sentences |
+
+`domain/catalogue.ts` joins them. To add a word: add it to `folderWords.ts`, put its ID at the end of its page in `pages.ts`, save its picture as `assets/symbols/<word id>.png`, and add that picture to `components/symbolPictures.ts` and `CREDITS.md`. `pnpm test` finds a missing one.
 
 - Page IDs must be the ones in section 4.4, such as `food` and `people`.
-- `food` and `drinks` have `inFolderRow: false`, because only a word opens them.
+- `food`, `drinks` and `do` have `inFolderRow: false`, because only a word opens them.
 - After a release, add new words only at the end of a page, so no word moves (W11).
 
 ## Online Jordanian voice (Faris)

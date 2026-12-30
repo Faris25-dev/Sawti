@@ -16,6 +16,7 @@ import {
   deleteWord,
   folderWords,
   newProfileData,
+  profilePages,
   reorderPages,
   restorePage,
   restoreWord,
@@ -31,6 +32,7 @@ import type {
   Catalogue,
   FolderWord,
   Orientation,
+  Page,
   Placement,
   Profile,
   ProfileSettings,
@@ -41,7 +43,9 @@ import {
   viewPage,
   viewPainPhrases,
   viewQuickPhrases,
+  viewWords,
   type BoardView,
+  type BoardWord,
   type PageView,
   type PhraseView,
 } from '../domain/view.ts';
@@ -174,6 +178,27 @@ export class AppStore {
 
   folderWords(pageId: string): FolderWord[] {
     return folderWords(this.data, this.options.catalogue, pageId);
+  }
+
+  /** Every page, with hidden ones, for the folder editor. */
+  pages(): Page[] {
+    return profilePages(this.data, this.options.catalogue);
+  }
+
+  /** Every word that can go in a square or a folder. */
+  words(): BoardWord[] {
+    return viewWords(this.data, this.options.catalogue);
+  }
+
+  /** What the adult changed in a word, to offer the original again (S11). */
+  wordChange(symbolId: string): UserChange {
+    return this.data.changes[symbolId] ?? {};
+  }
+
+  /** The board as it would look with these settings. Saves nothing (W3). */
+  previewBoard(changes: Partial<ProfileSettings>): BoardView {
+    const { catalogue } = this.options;
+    return viewBoard(changeSettings(this.data, changes, catalogue), catalogue);
   }
 
   // Opening ----------------------------------------------------------------

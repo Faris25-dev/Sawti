@@ -1,4 +1,8 @@
+import { painPhrases } from '../data/bodyParts.ts';
+import { folderWords } from '../data/folderWords.ts';
+import { libraryWords } from '../data/libraryWords.ts';
 import { mainBoard, type MainBoardSymbol } from '../data/mainBoard.ts';
+import { pages } from '../data/pages.ts';
 import type {
   BuiltInPage,
   Catalogue,
@@ -52,8 +56,9 @@ export function createCatalogue(content: {
   };
 }
 
-/**
- * What ships today: the 24 main words. When data/ has the folder words, pages
- * and phrases of section 4.4, pass them here. Nothing else needs to change.
- */
-export const builtInCatalogue: Catalogue = createCatalogue({});
+/** Everything that ships with the app (sections 4.2 and 4.4). */
+export const builtInCatalogue: Catalogue = createCatalogue({
+  folderWords: [...folderWords, ...libraryWords],
+  pages,
+  phrases: [...painPhrases],
+});

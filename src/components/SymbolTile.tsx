@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ProfileSettings } from '../domain/types';
 import { colors, dimensions, fills, type Layout } from '../theme/tokens';
@@ -16,21 +16,47 @@ type Props = {
 
 /** One square. The word keeps its size, and the picture takes the rest (D6). */
 export function SymbolTile({ word, layout, settings, speaking, onPress }: Props) {
-  const [height, setHeight] = useState<number>(dimensions.squareMin);
+  const [size, setSize] = useState<{ width: number; height: number }>({
+    width: dimensions.squareMin,
+    height: dimensions.squareMin,
+  });
   const wordSize = Math.min(
     layout.wordMax,
-    Math.max(layout.wordMin, Math.floor(height * layout.wordShare)),
+    // Both sides count, so a long word fits in a tall, narrow square.
+    Math.max(
+      layout.wordMin,
+      Math.floor(
+        Math.min(size.height * layout.wordShare, size.width * layout.wordShareWidth),
+      ),
+    ),
   );
   const pictured = hasPicture(word.image, word.symbolId);
   const showPicture = pictured && settings.labels !== 'word';
   const showWord = settings.labels !== 'picture' || !pictured;
-  const press =
-    settings.touch === 'hold' ? { onLongPress: onPress } : { onPress };
+  const pressedIn = useRef(false);
+  const press = {
+    hold: { onLongPress: onPress },
+    release: { onPress },
+    press: {
+      onPressIn: () => {
+        pressedIn.current = true;
+        onPress();
+      },
+      // A screen reader taps without a touch, so only this one is called.
+      onPress: () => {
+        if (!pressedIn.current) onPress();
+        pressedIn.current = false;
+      },
+    },
+  }[settings.touch];
 
   return (
     <Pressable
       {...press}
-      onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
+      onLayout={(event) => {
+        const { width, height } = event.nativeEvent.layout;
+        setSize({ width, height });
+      }}
       accessibilityRole="button"
       accessibilityLabel={word.text}
       style={({ pressed }) => [

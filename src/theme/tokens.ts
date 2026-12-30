@@ -6,6 +6,8 @@ export const colors = {
   border: '#7A8790',
   neutral: '#56646D',
   pressed: '#DDE3E6',
+  painMark: 'rgba(198, 40, 40, 0.35)',
+  shade: 'rgba(27, 42, 51, 0.55)',
   accent: '#2E7D32',
   person: '#8F7A00',
   verb: '#2E7D32',
@@ -43,6 +45,29 @@ export const dimensions = {
   speakingRing: 4,
   textLineHeight: 1.3,
   largeTextPadding: 32,
+
+  // Below this width, a tablet puts the buttons under the sentence bar.
+  wideSentenceBar: 900,
+
+  // The adult area.
+  adultHold: 3000,
+  adultText: 18,
+  adultGridText: 16,
+  adultTitle: 24,
+  adultPadding: 16,
+  adultPanel: 360,
+  adultList: 900,
+  adultPicture: 56,
+  adultPreview: 420,
+  adultDialog: 520,
+  adultDialogPicture: 240,
+  adultPickerTile: 116,
+  typingHeight: 160,
+
+  // The drawn body, and how tall it must be for its parts to be touched.
+  bodyRatio: 0.5,
+  bodyTouchHeight: 384,
+  bodyMinHeight: 200,
 
   // Shapes of the drawn icons, as parts of the icon's size.
   iconStroke: 0.1,
@@ -93,10 +118,16 @@ export type Layout = {
   squareBorder: number;
   /** The word's size, as a part of the square's height. */
   wordShare: number;
+  /** The same for its width. The smaller of the two is used. */
+  wordShareWidth: number;
   wordMin: number;
   wordMax: number;
   folderMark: number;
   backWidth: number;
+  /** The next and previous buttons of a long folder. */
+  turnWidth: number;
+  moreFolderWidth: number;
+  moreFolderHeight: number;
   backText: number;
   largeText: number;
 };
@@ -120,10 +151,14 @@ export const tabletLayout: Layout = {
   folderTabHeight: 12,
   squareBorder: 5,
   wordShare: 0.21,
+  wordShareWidth: 0.21,
   wordMin: 16,
   wordMax: 34,
   folderMark: 30,
-  backWidth: 380,
+  backWidth: 200,
+  turnWidth: 120,
+  moreFolderWidth: 200,
+  moreFolderHeight: 160,
   backText: 28,
   largeText: 72,
 };
@@ -141,16 +176,20 @@ export const phoneLayout: Layout = {
   speakText: 19,
   speakWidth: 140,
   controlWidth: 100,
-  folderHeight: 88,
+  folderHeight: 60,
   folderText: 16,
   folderTabWidth: 26,
   folderTabHeight: 7,
   squareBorder: 3,
   wordShare: 0.21,
+  wordShareWidth: 0.21,
   wordMin: 17,
   wordMax: 24,
   folderMark: 20,
-  backWidth: 210,
+  backWidth: 104,
+  turnWidth: 78,
+  moreFolderWidth: 104,
+  moreFolderHeight: 104,
   backText: 20,
   largeText: 44,
 };

@@ -142,6 +142,17 @@ export function viewQuickPhrases(
   );
 }
 
+/** Every word an adult can place: built-in ones and the ones they added. */
+export function viewWords(data: ProfileData, catalogue: Catalogue): BoardWord[] {
+  return [
+    ...catalogue.symbols.keys(),
+    ...data.addedWords.map((word) => word.id),
+  ].flatMap((symbolId) => {
+    const word = boardWord(data, catalogue, symbolId, false);
+    return word ? [word] : [];
+  });
+}
+
 /** Full stored sentences for the body picture (B13). */
 export function viewPainPhrases(
   data: ProfileData,

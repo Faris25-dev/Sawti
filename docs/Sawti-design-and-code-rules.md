@@ -138,7 +138,7 @@ The rows and columns in this table are for the **upright** board. The sideways b
 | 3 | 2 | `drink` | أشرب | verb | | | `drinks` |
 | 3 | 3 | `play` | ألعب | verb | | | |
 | 3 | 4 | `more` | كمان | describe | | | |
-| 4 | 1 | `do` | أعمل | verb | | | |
+| 4 | 1 | `do` | أعمل | verb | | | `do` |
 | 4 | 2 | `look` | شوف | verb | شوفي | شوفوا | |
 | 4 | 3 | `open` | افتح | verb | افتحي | افتحوا | |
 | 4 | 4 | `come` | تعال | verb | تعالي | تعالوا | |
@@ -190,6 +190,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 |---|---|---|
 | `food` | الأكل | خبز، رز، جاج، بيض، جبنة، شوربة، تفاح، موز، شوكولاتة |
 | `drinks` | المشروبات | مي، حليب، عصير، شاي |
+| `do` | أعمل (agreed for now, may change) | كيك، رسمة، واجب، شاي، ساندويش، بازل، تلفون، زيارة، حفلة |
 | `verbs` | أفعال | أعطيني، آخذ، أحط، أقعد، أنام، أحكي، أسمع، أقرا، ألبس، أغسل |
 | `feelings` | مشاعر ووصف | مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش، مش عاجبني، بردان، مشوّب، كبير، صغير |
 | `people` | أشخاص | ماما، بابا، أخوي، أختي، تيتا، سيدو، صاحبي، المعلمة |
@@ -219,7 +220,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 
 ### 5.2 Words that open a page
 
-- **B6.** "آكل", "أشرب", "أروح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
+- **B6.** "آكل", "أشرب", "أروح", "أعمل" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener
@@ -271,7 +272,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Profiles | One board per user. Copy a profile as a start. | One profile |
 | Folders | Any number: add, rename, reorder, hide, choose a picture | The pages in 4.4 |
 | Words | Add, edit, hide, move | The words in 4.2 and 4.4 |
-| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `hurts` |
+| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `do`, `hurts` |
 | Board size | 2, 4, 6, 12, 16, 24, or custom columns and rows | 24 |
 | Word in each square | Any word, hidden, or empty | The layouts in section 4 |
 | Orientation | Sideways, upright | Sideways on a tablet, upright on a phone |

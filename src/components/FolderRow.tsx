@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Page, WordType } from '../domain/types';
+import { boardCopy } from '../strings/ar';
 import { colors, dimensions, fills, type Layout } from '../theme/tokens';
 import { hasPicture, WordPicture } from './WordPicture';
 
@@ -14,19 +15,25 @@ const folderTypes: Readonly<Record<string, WordType>> = {
 
 type RowProps = {
   shown: readonly Page[];
+  /** True when other folders are behind "more" (D1). */
+  more: boolean;
   layout: Layout;
   fullColour: boolean;
   onPage: (pageId: string) => void;
+  onMore: () => void;
+  onTyping: () => void;
 };
 
 /** The folders under the board (D1). */
 export function FolderRow({
   shown,
+  more,
   layout,
   fullColour,
   onPage,
+  onMore,
+  onTyping,
 }: RowProps) {
-  if (shown.length === 0) return null;
   return (
     <View style={[styles.row, { minHeight: layout.folderHeight }]}>
       {shown.map((page) => (
@@ -38,22 +45,44 @@ export function FolderRow({
           onPress={() => onPage(page.id)}
         />
       ))}
+      {more ? (
+        <FolderButton
+          page={{ id: 'more', title: boardCopy.more }}
+          layout={layout}
+          fullColour={fullColour}
+          onPress={onMore}
+        />
+      ) : null}
+      <FolderButton
+        page={{ id: 'typing', title: boardCopy.typing }}
+        layout={layout}
+        fullColour={fullColour}
+        onPress={onTyping}
+      />
     </View>
   );
 }
 
 type ButtonProps = {
-  page: Page;
+  page: Pick<Page, 'id' | 'title' | 'image'>;
   layout: Layout;
   fullColour: boolean;
+  /** Shows the picture on a phone too. The folder row is too low for it. */
+  roomy?: boolean;
   onPress: () => void;
 };
 
 /** Shaped like a paper folder, so it does not look like a word. */
-export function FolderButton({ page, layout, fullColour, onPress }: ButtonProps) {
+export function FolderButton({
+  page,
+  layout,
+  fullColour,
+  roomy = false,
+  onPress,
+}: ButtonProps) {
   const type = folderTypes[page.id];
   const color = type ? colors[type] : colors.neutral;
-  const pictureId = `folder-${page.id}`;
+  const pictureId = `folder_${page.id}`;
   return (
     <Pressable
       onPress={onPress}
@@ -83,7 +112,7 @@ export function FolderButton({ page, layout, fullColour, onPress }: ButtonProps)
               pressed && styles.pressed,
             ]}
           >
-            {hasPicture(page.image, pictureId) ? (
+            {(layout.wide || roomy) && hasPicture(page.image, pictureId) ? (
               <View style={styles.picture}>
                 <WordPicture image={page.image} id={pictureId} />
               </View>

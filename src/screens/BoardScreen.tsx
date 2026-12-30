@@ -1,27 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { Dialog } from '../components/adult/Dialog';
+import { RestoreBackup } from '../components/adult/RestoreBackup';
+import { ControlButton } from '../components/ControlButton';
 import { FolderRow } from '../components/FolderRow';
 import { LargeSentence } from '../components/LargeSentence';
 import { ListenerSwitch } from '../components/ListenerSwitch';
 import { SentenceBar } from '../components/SentenceBar';
 import type { TileSquare, TileWord } from '../components/tileWord';
 import { WordGrid } from '../components/WordGrid';
-import type { BoardSquare, BoardWord } from '../domain/view';
-import { speak, type SpeechRequest } from '../speech/speech';
+import { bodyPageId, phrasesPageId } from '../data/pages';
+import type { BoardSquare, BoardWord, PhraseView } from '../domain/view';
+import { speak, stop, type SpeechRequest } from '../speech/speech';
 import { sawti, useSawti } from '../storage/sawti';
-import { boardCopy } from '../strings/ar';
+import { adultCopy, boardCopy } from '../strings/ar';
 import { previewFrameSpace } from '../theme/previewFrame';
 import { colors, dimensions, phoneLayout, tabletLayout } from '../theme/tokens';
+import { AdultScreen } from './adult/AdultScreen';
+import { BodyScreen } from './BodyScreen';
+import { MoreScreen } from './MoreScreen';
 import { PageScreen } from './PageScreen';
 import { addPhrases } from './phrasesPage';
+import { TypingScreen } from './TypingScreen';
 
-const phrasesPageId = 'phrases';
 /** Time to see the pressed square before its page opens (B4, B6). */
 const pageDelay = 700;
 const doubleTapTime = 400;
 
-type Place = { name: 'board' } | { name: 'page'; pageId: string };
+type Place =
+  | { name: 'board' | 'more' | 'typing' | 'adult' }
+  | { name: 'page'; pageId: string };
 
 const boardView: Place = { name: 'board' };
 
@@ -36,7 +45,8 @@ export function BoardScreen() {
 }
 
 function Board() {
-  const { board, settings, profile, quickPhrases, onlineVoiceAllowed } = useSawti();
+  const { board, settings, profile, quickPhrases, painPhrases, onlineVoiceAllowed, firstOpen, backup } =
+    useSawti();
   const window = useWindowDimensions();
   const [space, setSpace] = useState({ width: window.width, height: window.height });
   const layout =
@@ -48,9 +58,13 @@ function Board() {
   const [sentence, setSentence] = useState<readonly TileWord[]>([]);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [speechFailed, setSpeechFailed] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [holdHint, setHoldHint] = useState(false);
+  const [boardArea, setBoardArea] = useState({ width: 0, height: 0 });
   const [largeText, setLargeText] = useState<string | null>(null);
   const latestRequest = useRef<object | null>(null);
   const opening = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastTap = useRef({ id: '', time: 0 });
 
   const show = (next: Place) => {
@@ -61,10 +75,17 @@ function Board() {
   // Another profile has its own folders and its own conversation.
   useEffect(() => {
     clearTimeout(opening.current);
-    setView(boardView);
+    setView((now) => (now.name === 'adult' ? now : boardView));
     setSentence([]);
+    setTyped('');
   }, [profile.id]);
-  useEffect(() => () => clearTimeout(opening.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(opening.current);
+      clearTimeout(hintTimer.current);
+    },
+    [],
+  );
 
   // Speaking ---------------------------------------------------------------
 
@@ -121,6 +142,20 @@ function Board() {
     }
   };
 
+  const sayPhrase = (phrase: PhraseView, squareId: string) =>
+    say([phrase], { squareId, showIfSilent: phrase.text });
+
+  // Typed text uses the same voice, volume and speed as the squares (B5).
+  const typedWord = (): TileWord => ({
+    symbolId: 'typed',
+    text: typed.trim(),
+    spoken: typed.trim(),
+    type: 'social',
+    hidden: false,
+    opensPage: null,
+    joinsSentence: true,
+  });
+
   const clearAll = () => {
     setSentence([]);
     setSpeechFailed(false);
@@ -129,11 +164,15 @@ function Board() {
   // Words ------------------------------------------------------------------
 
   /** A word with no page, or an empty page, must not lead to a blank screen. */
-  const hasWords = (pageId: string) =>
-    (sawti.page(pageId)?.screens ?? []).some((squares) => squares.length > 0) ||
-    (pageId === phrasesPageId &&
-      sawti.page(pageId) !== null &&
-      quickPhrases.some((phrase) => !phrase.hidden));
+  const hasWords = (pageId: string) => {
+    const found = sawti.page(pageId);
+    if (!found || found.page.hidden) return false;
+    if (pageId === bodyPageId) return painPhrases.length > 0;
+    return (
+      found.screens.some((squares) => squares.length > 0) ||
+      (pageId === phrasesPageId && quickPhrases.some((phrase) => !phrase.hidden))
+    );
+  };
 
   const tileWord = (word: BoardWord): TileWord => ({
     ...word,
@@ -151,15 +190,55 @@ function Board() {
   const page = view.name === 'page' ? sawti.page(view.pageId) : null;
 
   const drawPage = () => {
+    if (view.name === 'more') {
+      return (
+        <MoreScreen
+          folders={board.folders.more}
+          layout={layout}
+          fullColour={settings.fullColour}
+          onPage={(pageId) => show({ name: 'page', pageId })}
+          onBack={() => show(boardView)}
+        />
+      );
+    }
+    if (view.name === 'typing') {
+      return (
+        <TypingScreen
+          text={typed}
+          layout={layout}
+          onText={setTyped}
+          onSpeak={() => say([typedWord()], { showIfSilent: typed.trim() })}
+          onAdd={() => {
+            setSentence((current) => [...current, typedWord()]);
+            setTyped('');
+          }}
+          onBack={() => show(boardView)}
+        />
+      );
+    }
     if (!page) return null;
+    if (page.page.id === bodyPageId) {
+      return (
+        <BodyScreen
+          title={page.page.title}
+          phrases={painPhrases}
+          beside={space.width > space.height}
+          layout={layout}
+          settings={settings}
+          speakingId={speakingId}
+          onPhrase={sayPhrase}
+          onBack={() => show(boardView)}
+        />
+      );
+    }
     const words = page.screens.map((squares) => squares.map(tileSquare));
     return (
       <PageScreen
         key={page.page.id}
         title={page.page.title}
         grid={page.grid}
-        squares={
-          (page.page.id === phrasesPageId
+        screens={
+          page.page.id === phrasesPageId
             ? addPhrases(
                 words,
                 quickPhrases.map((phrase) => ({
@@ -172,7 +251,6 @@ function Board() {
                 settings.folderOverflow === 'basic',
               )
             : words
-          )[0] ?? []
         }
         {...grid}
         onBack={() => show(boardView)}
@@ -182,12 +260,20 @@ function Board() {
 
   const drawBoard = () => (
     <>
-      <WordGrid
-        grid={board.grid}
-        squares={board.squares.map(tileSquare)}
-        label={boardCopy.mainBoard}
-        {...grid}
-      />
+      <View
+        style={styles.board}
+        onLayout={(event) => {
+          const { width, height } = event.nativeEvent.layout;
+          setBoardArea({ width, height });
+        }}
+      >
+        <WordGrid
+          grid={board.grid}
+          squares={board.squares.map(tileSquare)}
+          label={boardCopy.mainBoard}
+          {...grid}
+        />
+      </View>
       {board.urgentRow.length > 0 ? (
         <View style={styles.urgentRow}>
           <WordGrid
@@ -204,12 +290,46 @@ function Board() {
       ) : null}
       <FolderRow
         shown={board.folders.shown}
+        more={board.folders.more.length > 0}
         layout={layout}
         fullColour={settings.fullColour}
         onPage={(pageId) => show({ name: 'page', pageId })}
+        onMore={() => show({ name: 'more' })}
+        onTyping={() => show({ name: 'typing' })}
       />
     </>
   );
+
+  // A short press only says how to open it, so the board is never covered (H7).
+  const settingsButton = (
+    <ControlButton
+      label={holdHint ? boardCopy.holdHint : boardCopy.settings}
+      icon="settings"
+      iconOnly={!layout.wide && !holdHint}
+      layout={layout}
+      width={layout.wide ? layout.controlWidth : layout.turnWidth}
+      onPress={() => {
+        setHoldHint(true);
+        clearTimeout(hintTimer.current);
+        hintTimer.current = setTimeout(() => setHoldHint(false), dimensions.adultHold);
+      }}
+      longPressDelay={dimensions.adultHold}
+      onLongPress={() => {
+        void stop();
+        setSpeakingId(null);
+        setHoldHint(false);
+        show({ name: 'adult' });
+      }}
+    />
+  );
+
+  if (view.name === 'adult') {
+    return (
+      <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
+        <AdultScreen boardArea={boardArea} onClose={() => show(boardView)} />
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.screen, previewFrameSpace(window.width, window.height)]}>
@@ -233,6 +353,8 @@ function Board() {
           }
           onUndo={() => setSentence((current) => current.slice(0, -1))}
           onClear={clearAll}
+          stacked={space.width < dimensions.wideSentenceBar}
+          settingsButton={settingsButton}
         >
           <ListenerSwitch
             listener={profile.listener}
@@ -242,6 +364,16 @@ function Board() {
         </SentenceBar>
         {drawPage() ?? drawBoard()}
       </ScrollView>
+      {/* The first time only: start new, or bring back a copy (S10). */}
+      {firstOpen && backup.supported ? (
+        <Dialog
+          title={adultCopy.firstOpen}
+          cancelLabel={adultCopy.startNew}
+          onClose={() => void sawti.updateSettings({})}
+        >
+          <RestoreBackup />
+        </Dialog>
+      ) : null}
       {largeText === null ? null : (
         <LargeSentence
           text={largeText}
@@ -255,6 +387,7 @@ function Board() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.page },
+  board: { flexGrow: 1, flexShrink: 0 },
   content: { flexGrow: 1, gap: dimensions.gap },
   urgentRow: { height: dimensions.urgentRowHeight },
 });

@@ -14,6 +14,10 @@ type Props = {
   disabled?: boolean;
   width?: number;
   textSize?: number;
+  /** Shows only the icon. Screen readers still read the label. */
+  iconOnly?: boolean;
+  onLongPress?: () => void;
+  longPressDelay?: number;
 };
 
 /** The buttons around the board. Icon above the word, or beside it. */
@@ -27,11 +31,16 @@ export function ControlButton({
   disabled = false,
   width,
   textSize = layout.controlText,
+  iconOnly = false,
+  onLongPress,
+  longPressDelay,
 }: Props) {
   const color = strong ? colors.surface : colors.heading;
   return (
     <Pressable
       onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={longPressDelay}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -47,7 +56,9 @@ export function ControlButton({
       ]}
     >
       {icon ? <Icon name={icon} size={layout.controlIcon} color={color} /> : picture}
-      <Text style={[styles.text, { color, fontSize: textSize }]}>{label}</Text>
+      {iconOnly ? null : (
+        <Text style={[styles.text, { color, fontSize: textSize }]}>{label}</Text>
+      )}
     </Pressable>
   );
 }
@@ -55,6 +66,7 @@ export function ControlButton({
 const styles = StyleSheet.create({
   button: {
     minWidth: dimensions.touchTarget,
+    flexShrink: 1,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: dimensions.controlBorder,

@@ -2,10 +2,11 @@ import { Image, StyleSheet } from 'react-native';
 import { fileUri } from '../storage/files';
 import { builtInPicture } from './symbolPictures';
 
-/** The family's own picture if it can be read, or else the built-in one. */
+/** The family's own picture, a chosen built-in one, or the word's own. */
 function pictureSource(image: string | undefined, id: string) {
   const own = image && /^(media|data):/.test(image) ? fileUri(image) : null;
-  return own ? { uri: own } : builtInPicture(id);
+  if (own) return { uri: own };
+  return (image ? builtInPicture(image) : undefined) ?? builtInPicture(id);
 }
 
 export function hasPicture(image: string | undefined, id: string) {

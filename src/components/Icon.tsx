@@ -1,7 +1,7 @@
 import { View, type ViewStyle } from 'react-native';
 import { dimensions } from '../theme/tokens';
 
-export type IconName = 'speak' | 'undo' | 'clear' | 'home' | 'folder';
+export type IconName = 'speak' | 'undo' | 'clear' | 'home' | 'folder' | 'settings' | 'next' | 'previous';
 
 type Props = { name: IconName; size: number; color: string; fill?: string };
 
@@ -39,7 +39,8 @@ export function Icon({ name, size, color, fill = 'transparent' }: Props) {
     <View
       accessible={false}
       pointerEvents="none"
-      style={{ width: size, height: size }}
+      // Drawn from the left on every platform, so no icon is mirrored.
+      style={{ width: size, height: size, direction: 'ltr' }}
     >
       {name === 'speak' ? (
         <>
@@ -89,6 +90,22 @@ export function Icon({ name, size, color, fill = 'transparent' }: Props) {
           {box(0.46, 0.2, 0.6, 0.44, { ...outlined, borderTopWidth: 0 })}
         </>
       ) : null}
+      {name === 'settings' ? (
+        <>
+          {[0.2, 0.46, 0.72].map((top, index) => (
+            <View key={top}>
+              {box(top, 0.08, 0.84, 0.08, filled)}
+              {box(top - 0.08, index === 1 ? 0.22 : 0.56, 0.24, 0.24, {
+                backgroundColor: color,
+                borderRadius: 0.12 * size,
+              })}
+            </View>
+          ))}
+        </>
+      ) : null}
+      {/* Reading goes to the left, so "next" points to the left. */}
+      {name === 'next' ? box(0.25, 0.3, 0.5, 0.5, arrow('-45deg')) : null}
+      {name === 'previous' ? box(0.25, 0.2, 0.5, 0.5, arrow('135deg')) : null}
       {name === 'folder' ? (
         <>
           {box(0.12, 0.06, 0.42, 0.24, { ...outlined, borderRadius: line })}

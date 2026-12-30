@@ -13,6 +13,10 @@ type Props = {
   onSpeak: () => void;
   onUndo: () => void;
   onClear: () => void;
+  /** A narrow tablet puts the buttons under the sentence, so it has room. */
+  stacked: boolean;
+  /** The button that opens the adult area. */
+  settingsButton: ReactNode;
   /** The listener switch (B9). */
   children: ReactNode;
 };
@@ -24,6 +28,8 @@ export function SentenceBar({
   onSpeak,
   onUndo,
   onClear,
+  stacked,
+  settingsButton,
   children,
 }: Props) {
   const empty = sentence.length === 0;
@@ -31,7 +37,7 @@ export function SentenceBar({
     <View
       style={[
         styles.box,
-        layout.wide ? styles.grow : null,
+        layout.wide && !stacked ? styles.grow : null,
         { height: layout.sentenceHeight },
       ]}
     >
@@ -78,11 +84,22 @@ export function SentenceBar({
   );
 
   if (layout.wide) {
-    return (
-      <View style={styles.row}>
-        {box}
+    const controls = (
+      <>
         {children}
         {buttons}
+        {settingsButton}
+      </>
+    );
+    return stacked ? (
+      <View style={styles.column}>
+        {box}
+        <View style={[styles.row, styles.spread]}>{controls}</View>
+      </View>
+    ) : (
+      <View style={styles.row}>
+        {box}
+        {controls}
       </View>
     );
   }
@@ -90,7 +107,10 @@ export function SentenceBar({
     <View style={styles.column}>
       {box}
       <View style={styles.row}>{buttons}</View>
-      {children}
+      <View style={styles.row}>
+        <View style={styles.grow}>{children}</View>
+        {settingsButton}
+      </View>
     </View>
   );
 }
@@ -138,6 +158,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: dimensions.gap },
   column: { gap: dimensions.gap },
   grow: { flex: 1 },
+  spread: { justifyContent: 'space-between' },
   box: {
     overflow: 'hidden',
     borderWidth: dimensions.controlBorder,

@@ -150,11 +150,18 @@ export function changeSettings(
   const kept = keepCurrentBoard(data, catalogue);
   const settings = { ...kept.settings, ...changes };
   const resized = !sameGrid(settings.gridSize, kept.settings.gridSize);
+  // Turning the board is not a change of size. The old size would not fit it.
+  const turned = settings.orientation !== kept.settings.orientation;
+  const { previousGrid } = kept;
   return keepCurrentBoard(
     {
       ...kept,
       settings,
-      ...(resized ? { previousGrid: kept.settings.gridSize } : {}),
+      previousGrid: turned
+        ? undefined
+        : resized
+          ? kept.settings.gridSize
+          : previousGrid,
     },
     catalogue,
   );
