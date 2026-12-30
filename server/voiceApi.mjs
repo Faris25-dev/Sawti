@@ -89,8 +89,9 @@ export function createVoiceApi({
     if (!key) throw new Refused(503, 'The key is missing.');
     countCharacters(text);
 
+    // At a lower quality, a browser waits for most of the sound before it plays.
     const response = await fetch(
-      `${service}/v1/text-to-speech/${voices[voice]}/stream?output_format=mp3_44100_64`,
+      `${service}/v1/text-to-speech/${voices[voice]}/stream?output_format=mp3_44100_128`,
       {
         method: 'POST',
         headers: { 'xi-api-key': key, 'content-type': 'application/json' },

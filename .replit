@@ -26,28 +26,14 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm exec expo start --web --host lan --port 5000"
+args = "pnpm install --frozen-lockfile && pnpm exec expo start --web --host lan --port 5000"
 waitForPort = 5000
 
 [[ports]]
 localPort = 5000
 externalPort = 80
 
-[[ports]]
-localPort = 5001
-externalPort = 3000
-
 [deployment]
-deploymentTarget = "static"
+deploymentTarget = "autoscale"
 build = "pnpm install --frozen-lockfile && pnpm build:web"
-publicDir = "dist"
-
-[[deployment.responseHeaders]]
-path = "/*"
-name = "Cross-Origin-Embedder-Policy"
-value = "credentialless"
-
-[[deployment.responseHeaders]]
-path = "/*"
-name = "Cross-Origin-Opener-Policy"
-value = "same-origin"
+run = "node server/start.mjs"
