@@ -109,7 +109,7 @@ if (!result.canceled) {
 `domain/catalogue.ts` joins them. To add a word: add it to `folderWords.ts`, put its ID at the end of its page in `pages.ts`, save its picture as `assets/symbols/<word id>.png`, and add that picture to `components/symbolPictures.ts` and `CREDITS.md`. `pnpm test` finds a missing one.
 
 - Page IDs must be the ones in section 4.4, such as `food` and `people`.
-- `food` and `drinks` have `inFolderRow: false`, because only a word opens them.
+- `food`, `drinks` and `toys` have `inFolderRow: false`, because only a word opens them.
 - After a release, add new words only at the end of a page, so no word moves (W11).
 
 ## Online Jordanian voice (Faris)

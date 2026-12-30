@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.10, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.11, 30 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -93,7 +93,7 @@ Right to left. From top to bottom:
 
 ### 3.4 Motion and sound
 
-- **D13.** No surprise sounds, flashing, autoplay or confetti. Animation is off by default.
+- **D13.** No surprise sounds, flashing, autoplay or confetti. The user's own sentence (B19) is the only sound that starts without a tap. Animation is off by default.
 - **D14.** No action needs a swipe, a drag or two fingers. The only exception is a folder that an adult sets to scroll (W12).
 
 ---
@@ -136,7 +136,7 @@ The rows and columns in this table are for the **upright** board. The sideways b
 | 2 | 4 | `where` | وين | question | | | |
 | 3 | 1 | `eat` | آكل | verb | | | `food` |
 | 3 | 2 | `drink` | أشرب | verb | | | `drinks` |
-| 3 | 3 | `play` | ألعب | verb | | | |
+| 3 | 3 | `play` | ألعب | verb | | | `toys` |
 | 3 | 4 | `more` | كمان | describe | | | |
 | 4 | 1 | `give_me` | أعطيني | verb | | أعطوني | |
 | 4 | 2 | `look` | شوف | verb | شوفي | شوفوا | |
@@ -194,6 +194,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 | `feelings` | مشاعر ووصف | مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش، مش عاجبني، بردان، مشوّب، كبير، صغير |
 | `people` | أشخاص | ماما، بابا، أخوي، أختي، تيتا، سيدو، صاحبي، المعلمة |
 | `places` | أماكن | هون، هناك، البيت، المدرسة، الدكان، الحديقة، المستشفى |
+| `toys` | ألعاب | طابة، عروسة، سيارة لعبة، مكعبات، دبدوب، بازل، فقاعات، بالون، مرجيحة، سحسيلة، بسكليت، موسيقى، ألوان |
 | `phrases` | أسئلة وجمل | مين، متى، ليش، كيف, then the quick phrases |
 
 **Quick phrases:** أعطيني وقت، ما فهمت، عيدها لو سمحت، مش هيك قصدي، بدي دواي، بدي أرتاح، احكي مع أهلي.
@@ -217,10 +218,11 @@ Sizes 2, 4 and 16 are the same in both orientations.
 - **B3.** **انطق** speaks the chosen words exactly as they are, in order, and can be pressed again. The sentence stays until the user clears it.
 - **B4.** The pressed square shows a thick outline while it speaks.
 - **B5.** Typed text speaks the same way as symbols.
+- **B19.** When a sentence has two words or more and nobody touches the screen for 3 seconds, the app speaks the whole sentence by itself. Every touch starts the wait again. It speaks a sentence once, until a word is added. It never starts while another sound plays, after a quick phrase, in the adult area, or when the app is in the background. **انطق** works at any time. The adult can choose 2, 3, 5 or 10 seconds, or turn it off. It does not run when words speak only with **انطق**.
 
 ### 5.2 Words that open a page
 
-- **B6.** "آكل", "أشرب", "أروح" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
+- **B6.** "آكل", "أشرب", "أروح", "ألعب" and "بوجعني" speak, join the sentence, and **then** open their page. Opening a page never cuts off the sound. These squares show a small folder mark. An adult can turn this off for any word in each profile, because some users cannot move between pages.
 - **B7.** After a word is chosen in a folder, stay in that folder. A setting can return to the main board instead.
 
 ### 5.3 Speaker and listener
@@ -272,7 +274,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Profiles | One board per user. Copy a profile as a start. | One profile |
 | Folders | Any number: add, rename, reorder, hide, choose a picture | The pages in 4.4 |
 | Words | Add, edit, hide, move | The words in 4.2 and 4.4 |
-| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `hurts` |
+| Page a word opens | Any page, or none | `eat`, `drink`, `go`, `play`, `hurts` |
 | Board size | 2, 4, 6, 12, 16, 24, or custom columns and rows | 24 |
 | Word in each square | Any word, hidden, or empty | The layouts in section 4 |
 | Orientation | Sideways, upright | Sideways on a tablet, upright on a phone |
@@ -280,6 +282,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Folder with more words than fit | Basic words only, **التالي** button, scroll | Basic words only |
 | After choosing a word | Stay in the folder, return to the board | Stay |
 | Speak on | Every tap, only **انطق** | Every tap |
+| Speak the whole sentence by itself | Off, or after 2, 3, 5 or 10 quiet seconds | After 3 seconds |
 | Touch | On touch, after a hold, on release. Ignore double taps. | On touch |
 | Square shows | Picture and word, picture only, word only | Picture and word |
 | Square colour | Border, full colour | Border |
@@ -298,6 +301,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 - **S9.** **Backup on this device** keeps a copy that stays after the app is deleted. The adult chooses a folder once, such as one inside Documents. After that, the app updates the copy after every change. After the first edit, remind the adult once if backup is off.
 - **S10.** On first open, offer **ابدأ من جديد** (start new) and **رجّع نسخة محفوظة** (restore a backup). Restoring is also in the adult area. The adult chooses the folder, sees the profile names and the backup date, then confirms. Restoring never replaces an existing profile without asking.
 - **S11.** **صورة من المعرض** (picture from the gallery) is in the word editor and the folder editor. The adult chooses a picture, crops it to a square, sees a preview and saves. It replaces the default symbol in that profile only. The word, voice and position do not change. **رجّع الصورة الأصلية** (restore the original picture) brings the default back.
+- **S12.** The settings button is easy to find. A short press shows how to open it, and the button fills while it is held.
 
 ---
 
@@ -414,6 +418,7 @@ type ProfileSettings = {
   folderOverflow: 'basic' | 'next' | 'scroll';
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
+  speakAfter: number;          // seconds, 0 = off (B19)
   touch: 'press' | 'hold' | 'release';
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';
@@ -525,10 +530,11 @@ A build is ready for a tester when all of these pass. Check sizes and layout in 
 - [ ] In airplane mode, open the app, build "بدي مي" and hear it.
 - [ ] A Jordanian speaker approved every built-in word and recording.
 - [ ] Tapping quickly 20 times does not crash, freeze or build a queue of sounds.
-- [ ] "آكل" speaks in full, then opens food. "أشرب" opens drinks. "أروح" opens places.
+- [ ] "آكل" speaks in full, then opens food. "أشرب" opens drinks. "أروح" opens places. "ألعب" opens toys.
 - [ ] With page opening turned off for "أروح", it speaks and the main board stays open.
 - [ ] "أنا، بدي، أروح، البيت" is spoken exactly as chosen, with no word added or changed.
 - [ ] "بوجعني" speaks, then opens the body picture, and "إيدي بتوجعني" is said correctly.
+- [ ] Tap "بدي" then "مي" and wait: the sentence is spoken once after 3 seconds. A tap during the wait starts it again.
 - [ ] A quick phrase speaks with one tap.
 - [ ] Switching the listener changes "ساعدني" to "ساعديني" in text and voice, and nothing moves.
 

@@ -14,8 +14,8 @@ The 24-word board, folders, typing and the body page speak. An adult holds **Ø¥Ø
 |---|---|
 | [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Current source of truth for screen, word, privacy and code rules. Read this first. The team has agreed on it for now, and it may still change. No therapist has approved it. |
 | [docs/how-to-use-the-data.md](docs/how-to-use-the-data.md) | How the screens use saved data, speech and backup. |
-| [docs/Sawti-design-and-code-rules-v0.10.pdf](docs/Sawti-design-and-code-rules-v0.10.pdf) | PDF reference copy of the current rules. The Markdown file is authoritative. |
-| [docs/Sawti-design-and-code-rules-v0.8.pdf](docs/Sawti-design-and-code-rules-v0.8.pdf) | Previous rules, superseded by v0.10. |
+| [docs/Sawti-design-and-code-rules-v0.11.pdf](docs/Sawti-design-and-code-rules-v0.11.pdf) | PDF reference copy of the current rules. The Markdown file is authoritative. |
+| [docs/Sawti-design-and-code-rules-v0.8.pdf](docs/Sawti-design-and-code-rules-v0.8.pdf) | Previous rules, superseded by v0.11. |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants. |
 
 The app is tablet-first: Android tablets, then iPad, then phones. It uses Expo SDK 58 with strict TypeScript. To start the web preview, run `pnpm install` once, then `pnpm web`. The Replit **Start application** workflow runs the web preview on port 5000. Use `pnpm start` to open the Expo development server for Android or tablet testing.

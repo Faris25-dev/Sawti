@@ -17,6 +17,8 @@ type Props = {
   stacked: boolean;
   /** The button that opens the adult area. */
   settingsButton: ReactNode;
+  /** Shown under the settings button for a moment. */
+  hint: string | null;
   /** The listener switch (B9). */
   children: ReactNode;
 };
@@ -30,6 +32,7 @@ export function SentenceBar({
   onClear,
   stacked,
   settingsButton,
+  hint,
   children,
 }: Props) {
   const empty = sentence.length === 0;
@@ -84,7 +87,19 @@ export function SentenceBar({
     </>
   );
 
-  if (layout.wide) {
+  const drawBar = () => {
+    if (!layout.wide) {
+      return (
+        <View style={styles.column}>
+          {box}
+          <View style={styles.row}>{buttons}</View>
+          <View style={styles.row}>
+            <View style={styles.grow}>{children}</View>
+            {settingsButton}
+          </View>
+        </View>
+      );
+    }
     const controls = (
       <>
         {children}
@@ -103,15 +118,23 @@ export function SentenceBar({
         {controls}
       </View>
     );
-  }
+  };
+
   return (
-    <View style={styles.column}>
-      {box}
-      <View style={styles.row}>{buttons}</View>
-      <View style={styles.row}>
-        <View style={styles.grow}>{children}</View>
-        {settingsButton}
-      </View>
+    <View style={styles.bar}>
+      {drawBar()}
+      {/* It lets touches through, so the words under it still work (H7). */}
+      {hint ? (
+        <View pointerEvents="none" style={styles.hintRow}>
+          <Text
+            accessibilityLiveRegion="polite"
+            maxFontSizeMultiplier={dimensions.maxTextScale}
+            style={[styles.settingsHint, { fontSize: layout.controlText }]}
+          >
+            {hint}
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -160,6 +183,26 @@ function Words({
 }
 
 const styles = StyleSheet.create({
+  bar: { zIndex: 1 },
+  hintRow: {
+    position: 'absolute',
+    top: '100%',
+    start: 0,
+    end: 0,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  },
+  settingsHint: {
+    width: dimensions.hintWidth,
+    marginTop: dimensions.gap,
+    padding: dimensions.gap * 2,
+    overflow: 'hidden',
+    borderRadius: dimensions.radius,
+    backgroundColor: colors.heading,
+    color: colors.surface,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
   row: { flexDirection: 'row', gap: dimensions.gap },
   column: { gap: dimensions.gap },
   grow: { flex: 1 },
