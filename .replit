@@ -1,0 +1,53 @@
+modules = ["nodejs-26"]
+[nix]
+channel = "stable-25_05"
+
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm exec expo start --web --host lan --port 5000"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3000
+
+[deployment]
+deploymentTarget = "static"
+build = "pnpm install --frozen-lockfile && pnpm build:web"
+publicDir = "dist"
+
+[[deployment.responseHeaders]]
+path = "/*"
+name = "Cross-Origin-Embedder-Policy"
+value = "credentialless"
+
+[[deployment.responseHeaders]]
+path = "/*"
+name = "Cross-Origin-Opener-Policy"
+value = "same-origin"

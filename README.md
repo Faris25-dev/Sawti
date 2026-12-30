@@ -6,17 +6,25 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 
 ## Where things stand
 
-We are starting the app from scratch, so there is no app code here yet. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
+The 24-word board, folders, typing and the body page speak. An adult holds **إعدادات** for 3 seconds to edit words, pictures, folders, board size and profiles, and to make a backup. Sara and Majdi's Jordanian sounds are in the app for the main board and quick phrases. The other words use the device's voice for now. Everything works without internet, also on the web page after its first visit. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
 
 ## What is in this repo
 
 | Path | What it is |
 |---|---|
-| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Screen design, user needs, first words, privacy and code rules. Read this first. The team has agreed on it for now, and it may still change. No therapist has approved it. |
+| [docs/Sawti-design-and-code-rules.md](docs/Sawti-design-and-code-rules.md) | Current source of truth for screen, word, privacy and code rules. Read this first. The team has agreed on it for now, and it may still change. No therapist has approved it. |
+| [docs/how-to-use-the-data.md](docs/how-to-use-the-data.md) | How the screens use saved data, speech and backup. |
+| [docs/Sawti-design-and-code-rules-v0.9.pdf](docs/Sawti-design-and-code-rules-v0.9.pdf) | PDF reference copy of the current rules. The Markdown file is authoritative. |
+| [docs/Sawti-design-and-code-rules-v0.8.pdf](docs/Sawti-design-and-code-rules-v0.8.pdf) | Previous rules, superseded by v0.9. |
 | [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants. |
-| `Faris` branch | The old prototype, kept only as a reference. Do not merge it. |
 
-The new app is for tablets: Android first, then iPad. It uses Expo with TypeScript, as described in section 7 of the rules.
+The app is tablet-first: Android tablets, then iPad, then phones. It uses Expo SDK 58 with strict TypeScript. To start the web preview, run `pnpm install` once, then `pnpm web`. The Replit **Start application** workflow runs the web preview on port 5000. Use `pnpm start` to open the Expo development server for Android or tablet testing.
+
+## Check, build and publish
+
+- `pnpm check` runs the type check and the tests.
+- `pnpm build:web` builds the web page into `dist/`. Publish it as a **Static** site.
+- `pnpm build:apk` builds the Android app on a laptop with Android Studio and `ANDROID_HOME` set. The file is `android/app/build/outputs/apk/release/app-release.apk`. It is for testers, not for Google Play. On Windows, run `pnpm exec expo prebuild --platform android --clean`, then `gradlew.bat assembleRelease` in the `android` folder.
 
 ## How we work
 

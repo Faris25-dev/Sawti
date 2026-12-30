@@ -138,7 +138,7 @@ The rows and columns in this table are for the **upright** board. The sideways b
 | 3 | 2 | `drink` | أشرب | verb | | | `drinks` |
 | 3 | 3 | `play` | ألعب | verb | | | |
 | 3 | 4 | `more` | كمان | describe | | | |
-| 4 | 1 | `do` | أعمل | verb | | | |
+| 4 | 1 | `give_me` | أعطيني | verb | | أعطوني | |
 | 4 | 2 | `look` | شوف | verb | شوفي | شوفوا | |
 | 4 | 3 | `open` | افتح | verb | افتحي | افتحوا | |
 | 4 | 4 | `come` | تعال | verb | تعالي | تعالوا | |
@@ -163,7 +163,7 @@ Row 1 is the top. The first word in each cell is the right-most square.
 |---|---|---|---|---|
 | 6 | أنا، إنت، كمان | بدي، أروح، ساعدني |  |  |
 | 12 | أنا، إنت، كمان، ساعدني | بدي، أروح، آكل، أشرب | لا، حمّام، خلص، بوجعني |  |
-| 24 | أنا، إنت، هاد، شو، وين، كمان | بدي، بحب، أروح، آكل، أشرب، ألعب | أعمل، شوف، افتح، تعال، ساعدني، استنى | لا، ما، خلص، حمّام، آه، بوجعني |
+| 24 | أنا، إنت، هاد، شو، وين، كمان | بدي، بحب، أروح، آكل، أشرب، ألعب | أعطيني، شوف، افتح، تعال، ساعدني، استنى | لا، ما، خلص، حمّام، آه، بوجعني |
 
 Sizes 2, 4 and 16 are the same in both orientations.
 
@@ -190,7 +190,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 |---|---|---|
 | `food` | الأكل | خبز، رز، جاج، بيض، جبنة، شوربة، تفاح، موز، شوكولاتة |
 | `drinks` | المشروبات | مي، حليب، عصير، شاي |
-| `verbs` | أفعال | أعطيني، آخذ، أحط، أقعد، أنام، أحكي، أسمع، أقرا، ألبس، أغسل |
+| `verbs` | أفعال | آخذ، أحط، أقعد، أنام، أحكي، أسمع، أقرا، ألبس، أغسل، أطبخ، أرسم، أكتب |
 | `feelings` | مشاعر ووصف | مبسوط، زعلان، خايف، تعبان، معصّب، ممل، حلو، مش، مش عاجبني، بردان، مشوّب، كبير، صغير |
 | `people` | أشخاص | ماما، بابا، أخوي، أختي، تيتا، سيدو، صاحبي، المعلمة |
 | `places` | أماكن | هون، هناك، البيت، المدرسة، الدكان، الحديقة، المستشفى |
@@ -201,6 +201,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
 ### 4.5 Wording
 
 - **W8.** Write what people in Jordan say: "بدي مي", not "أريد ماء". Focus on words that differ between formal Arabic and the dialect, such as "أريد" and "بدي". A Jordanian speaker checks every built-in word and recording.
+- **W17.** Use the verb people really say with each thing: أطبخ كيك، أرسم رسمة، أكتب الواجب. Never use a general "أعمل" for all of them. The ID `do` is retired and never used again.
 - **W9.** One meaning is one symbol with one ID. Its wording changes by dialect: مي in Jordan, موية in Saudi Arabia, مية in Egypt.
 - **W10.** Words and positions may still change after testing with users. Keep them in data files, never in components.
 - **W11.** Once a layout is released, a new version never moves words for an existing profile unless the adult accepts it.

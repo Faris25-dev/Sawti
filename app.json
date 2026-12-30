@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "صوتي",
+    "slug": "sawti",
+    "scheme": "sawti",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "deploymentTarget": "16.4",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sawti.app"
+    },
+    "android": {
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sawti.app",
+      "versionCode": 1
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "صوتي",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true
+        }
+      ],
+      "expo-sqlite",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "يستخدم صوتي الميكروفون لتسجيل صوت العائلة للكلمات.",
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false,
+          "microphonePermission": "يستخدم صوتي الميكروفون لتسجيل صوت العائلة للكلمات.",
+          "photosPermission": false
+        }
+      ]
+    ]
+  }
+}
