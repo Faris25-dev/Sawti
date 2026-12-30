@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Platform, StatusBar, StyleSheet, View } from 'react-native';
 import { BoardScreen } from './src/screens/BoardScreen';
-import { preloadWords } from './src/speech/speech';
+import { preloadWords, voiceFor } from './src/speech/speech';
 import { sawti, useSawti } from './src/storage/sawti';
 import { colors } from './src/theme/tokens';
 
@@ -17,13 +17,14 @@ export default function App() {
     void sawti.start();
   }, []);
 
-  const { board } = useSawti();
+  const { board, profile } = useSawti();
+  const voice = voiceFor(profile);
   useEffect(() => {
-    preloadWords([
-      ...board.squares.map((square) => square.word),
-      ...board.urgentRow,
-    ]);
-  }, [board]);
+    preloadWords(
+      [...board.squares.map((square) => square.word), ...board.urgentRow],
+      voice,
+    );
+  }, [board, voice]);
 
   return (
     <View style={styles.container}>

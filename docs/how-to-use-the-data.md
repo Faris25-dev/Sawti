@@ -35,6 +35,7 @@ void speak(
   {
     words: [word], // or every word in the sentence bar, in order
     dialect: profile.dialect,
+    voice: voiceFor(profile), // from speech/speech: girl or boy
     volume: settings.volume,
     speed: settings.speed,
     onlineAllowed: onlineVoiceAllowed,
@@ -117,7 +118,7 @@ The app never calls the voice company. It calls our small server, which holds th
 
 ```ts
 setOnlineVoice({
-  getAudio: async (text, { dialect, signal }) => {
+  getAudio: async (text, { dialect, voice, signal }) => {
     // Call our server with fetch(url, { signal }) and return a link to the
     // sound, or a data: URI.
   },
@@ -126,7 +127,7 @@ setOnlineVoice({
 
 `speak` already does the rest: it uses recordings first, asks the server only after an adult agreed (`sawti.allowOnlineVoice`), and moves to the device's voice after 2 seconds.
 
-Sounds that are made in advance and checked by a Jordanian listener are better, because they work offline. Put them in `assets/audio/generated/jo/`.
+Sounds that are made in advance and checked by a Jordanian listener are better, because they work offline. Put them in `assets/audio/generated/girl/jo/` and `assets/audio/generated/boy/jo/`, named like the recordings below, then run `pnpm audio:index`. When a word sounds wrong, change its spelling in `src/data/pronunciation.ts` and make its sound again.
 
 ## Recordings
 

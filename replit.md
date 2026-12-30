@@ -29,6 +29,7 @@ Arabic AAC app (Jordanian). Expo SDK 58, React Native, strict TypeScript, pnpm, 
 
 ## Do not
 
+- Do not change `.replit`, `pnpm-lock.yaml` or the build command. Publishing needs no fixes: see "Publish from Replit" in `README.md`.
 - Do not add packages, upgrade Expo, or turn on databases, AI Integrations, or Autoscale and Reserved VM publishing.
 - Do not save data anywhere but `sawti` in `src/storage/sawti.ts`, or play sound anywhere but `src/speech/speech.ts`.
 - Do not put Arabic text in components or screens. It goes in `src/strings/` or `src/data/`.

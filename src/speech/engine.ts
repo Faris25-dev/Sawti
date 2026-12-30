@@ -1,5 +1,6 @@
 // Chooses and plays one voice at a time. The sound itself is behind small
 // interfaces, so this order is tested without a device (C26).
+import { withDiacritics } from '../domain/pronunciation.ts';
 import type { Dialect } from '../domain/types.ts';
 import { planVoices, type Voice } from '../domain/voice.ts';
 import type { SpokenWord } from '../domain/wording.ts';
@@ -13,9 +14,14 @@ export type SpeechCallbacks = {
   onVoice?: (voice: Voice) => void;
 };
 
+/** Which generated voice speaks. An adult's own recording always comes first. */
+export type VoiceName = 'girl' | 'boy';
+
 export type SpeechRequest = {
   words: readonly SpokenWord[];
   dialect: Dialect;
+  /** From voiceFor(profile). */
+  voice?: VoiceName;
   volume?: number;
   speed?: number;
   /** AppState.onlineVoiceAllowed. Without it, nothing leaves the device. */
@@ -37,13 +43,13 @@ export type PlayOptions = {
 export interface OnlineVoice {
   getAudio(
     text: string,
-    options: { dialect: Dialect; signal: AbortSignal },
+    options: { dialect: Dialect; voice: VoiceName; signal: AbortSignal },
   ): Promise<string>;
 }
 
 export type SoundOutput = {
   recorded: (recording: string) => string | undefined;
-  generated: (recording: string) => string | undefined;
+  generated: (recording: string, voice: VoiceName) => string | undefined;
   /** Each one finishes when the sound ends, and fails if it cannot play. */
   playClip: (clip: string, options: PlayOptions) => Promise<void>;
   playDevice: (
@@ -73,10 +79,11 @@ export class SpeechEngine {
     const controller = new AbortController();
     const { signal } = controller;
     this.current = controller;
+    const voiceName = request.voice ?? 'boy';
 
     const attempts = planVoices(request.words, {
       recorded: this.output.recorded,
-      generated: this.output.generated,
+      generated: (name) => this.output.generated(name, voiceName),
       online: Boolean(request.onlineAllowed && this.online),
     });
     let started = false;
@@ -103,11 +110,16 @@ export class SpeechEngine {
             if (signal.aborted) return;
           }
         } else if (attempt.kind === 'online') {
-          const clip = await this.fetchOnline(attempt.text, request.dialect, signal);
+          const clip = await this.fetchOnline(
+            withDiacritics(attempt.text, request.dialect),
+            request.dialect,
+            voiceName,
+            signal,
+          );
           if (signal.aborted) return;
           await this.output.playClip(clip, options);
         } else {
-          await this.output.playDevice(attempt.text, {
+          await this.output.playDevice(withDiacritics(attempt.text, request.dialect), {
             ...options,
             dialect: request.dialect,
           });
@@ -130,6 +142,7 @@ export class SpeechEngine {
   private async fetchOnline(
     text: string,
     dialect: Dialect,
+    voice: VoiceName,
     signal: AbortSignal,
   ): Promise<string> {
     const { online } = this;
@@ -146,7 +159,7 @@ export class SpeechEngine {
     });
     try {
       return await Promise.race([
-        online.getAudio(text, { dialect, signal: request.signal }),
+        online.getAudio(text, { dialect, voice, signal: request.signal }),
         tooSlow,
       ]);
     } finally {

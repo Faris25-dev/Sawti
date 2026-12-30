@@ -3,7 +3,7 @@ import type { ProfileSettings } from '../domain/preferences.ts';
 export const defaultProfileSettings: ProfileSettings = {
   gridSize: 24,
   orientation: 'upright',
-  urgentRow: false,
+  urgentRow: true,
   afterWord: 'stay',
   speakOn: 'everyTap',
   touch: 'press',

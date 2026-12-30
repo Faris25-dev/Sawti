@@ -6,7 +6,7 @@ Sawti is an Arabic communication app (AAC) for children and adults who have diff
 
 ## Where things stand
 
-The 24-word board, folders, typing and the body page speak. An adult holds **إعدادات** for 3 seconds to edit words, pictures, folders, board size and profiles, and to make a backup. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
+The 24-word board, folders, typing and the body page speak. An adult holds **إعدادات** for 3 seconds to edit words, pictures, folders, board size and profiles, and to make a backup. Sara and Majdi's Jordanian sounds are in the app for the main board and quick phrases. The other words use the device's voice for now. Everything works without internet, also on the web page after its first visit. The build runs from 27 December 2026 to 10 January 2027. The live link and 2-minute video are due on 11 January.
 
 ## What is in this repo
 
@@ -23,8 +23,20 @@ The app is tablet-first: Android tablets, then iPad, then phones. It uses Expo S
 ## Check, build and publish
 
 - `pnpm check` runs the type check and the tests.
-- `pnpm build:web` builds the web page into `dist/`. Publish it as a **Static** site.
+- `pnpm build:web` builds the web page into `dist/`, with everything it needs to work offline.
 - `pnpm build:apk` builds the Android app on a laptop with Android Studio and `ANDROID_HOME` set. The file is `android/app/build/outputs/apk/release/app-release.apk`. It is for testers, not for Google Play. On Windows, run `pnpm exec expo prebuild --platform android --clean`, then `gradlew.bat assembleRelease` in the `android` folder.
+
+### Publish from Replit
+
+`.replit` already holds the commands, the port and the page headers, so nothing needs setting by hand.
+
+1. The first time: open [replit.com/import](https://replit.com/import), choose **GitHub**, pick this repository and import the `main` branch. If Agent offers to change or migrate the code, decline. That costs credits and is not needed.
+2. Press **Run**. It installs the packages and shows the app. Try one word.
+3. Choose **Publish**, then **Static**. The build command is `pnpm install --frozen-lockfile && pnpm build:web` and the public directory is `dist`. Static hosting is free, and only data transfer is charged.
+4. Open the live link once on each tablet with internet and wait a minute. After that it also opens offline.
+5. For a new version: pull `main` in Replit's **Git** pane, then **Publish** again. Close Sawti on the tablet and open it again to get it.
+
+Stop the workflow when you finish. Edit and test on a laptop or in GitHub when you can, because Replit Agent is what uses most of the credit.
 
 ## How we work
 

@@ -132,7 +132,7 @@ export const libraryWords = [
   word('surprised', 'describe', 'متفاجئ', { speakerWoman: 'متفاجئة' }),
   word('hello', 'social', 'مرحبا'),
   word('bye', 'social', 'باي'),
-  word('please', 'social', 'لو سمحت', { woman: 'لو سمحتِ', group: 'لو سمحتوا' }),
+  word('please', 'social', 'لو سمحت', { woman: 'لو سمحتي', group: 'لو سمحتوا' }),
   word('thanks', 'social', 'شكرا'),
 
   // Parts of the body

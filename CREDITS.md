@@ -256,6 +256,10 @@ Shared under the Creative Commons Attribution-ShareAlike 4.0 License.
 | more.png |
 | not.png |
 
+## Voices
+
+The sounds in `assets/audio/generated/` were made with ElevenLabs, from its voice library: Sara (girl) and Majdi (boy). ElevenLabs agreed in writing to their use in Sawti, stored in the app for offline use.
+
 # Credits: words
 
 The main word list uses the Universal Core vocabulary of Project Core, Center for Literacy and Disability Studies, University of North Carolina at Chapel Hill, as a reference. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). See https://www.project-core.com.

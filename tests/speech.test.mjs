@@ -91,3 +91,37 @@ test('online speech needs consent and gives up after two seconds', async () => {
   await speak([word('a')], { onlineAllowed: true });
   assert.equal(played.at(-1), 'clip:https://example.test/a.mp3');
 });
+
+test('the generated sound matches the voice of the profile', async () => {
+  const played = [];
+  const engine = new SpeechEngine({
+    recorded: () => undefined,
+    generated: (name, voice) => `${voice}/${name}`,
+    playClip: async (clip) => { played.push(clip); },
+    playDevice: async () => { played.push('device'); },
+  });
+  const say = (voice) =>
+    engine.speak({ words: [word('a')], dialect: 'jo', voice }, { onError: assert.fail });
+  await say('girl');
+  await say('boy');
+  assert.deepEqual(played, ['girl/a', 'boy/a']);
+});
+
+test('both voices have a sound for every main word and quick phrase', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const { builtInCatalogue } = await import('../src/domain/catalogue.ts');
+  const { quickPhrases } = await import('../src/data/quickPhrases.ts');
+  const items = [
+    ...builtInCatalogue.mainWords.map((id) => builtInCatalogue.symbols.get(id)),
+    ...quickPhrases,
+  ];
+  for (const voice of ['girl', 'boy']) {
+    const files = new Set(await readdir(`assets/audio/generated/${voice}/jo`));
+    const missing = items.flatMap(({ id, wording: { jo } }) =>
+      ['base', 'feminine', 'plural'].filter(
+        (form) => jo[form] && !files.has(`${id}.${form}.mp3`),
+      ).map((form) => `${voice}/${id}.${form}`),
+    );
+    assert.deepEqual(missing, []);
+  }
+});
