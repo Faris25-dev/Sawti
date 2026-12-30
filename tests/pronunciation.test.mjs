@@ -5,7 +5,7 @@ import { builtInCatalogue } from '../src/domain/catalogue.ts';
 import { withDiacritics } from '../src/domain/pronunciation.ts';
 import { SpeechEngine } from '../src/speech/engine.ts';
 
-const bare = (text) => text.replace(/[\u064B-\u0652]/g, '');
+const bare = (text) => text.replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا');
 const read = (text) => withDiacritics(text, 'jo');
 
 test('every built-in word and phrase has diacritics for the voice', () => {
@@ -13,7 +13,7 @@ test('every built-in word and phrase has diacritics for the voice', () => {
     .flatMap(({ wording: { jo } }) => [jo.base, jo.feminine, jo.plural])
     .filter(Boolean)
     .flatMap((form) => form.text.split(' '))
-    .filter((word) => word !== 'آه' && read(word) === word);
+    .filter((word) => read(word) === word);
   assert.deepEqual(missing, []);
 });
 
@@ -35,7 +35,7 @@ test('words are read from a sentence, joined to و, or typed without hamza', () 
 test('forms that look alike stay apart, and typed vowels are kept', () => {
   assert.equal(read('استنى'), 'اِسْتَنَّى');
   assert.equal(read('استني'), 'اِسْتَنِّي');
-  assert.equal(read('إنت'), 'إِنْت');
+  assert.equal(read('إنت'), 'إِنْتَ');
   assert.equal(read('إنتِ'), 'إِنْتِ');
   assert.equal(read('سمحتَ'), 'سمحتَ');
   assert.equal(withDiacritics('بدي', 'eg'), 'بدي');

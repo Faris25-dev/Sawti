@@ -12,7 +12,7 @@ import type { TileSquare, TileWord } from '../components/tileWord';
 import { WordGrid } from '../components/WordGrid';
 import { bodyPageId, phrasesPageId } from '../data/pages';
 import type { BoardSquare, BoardWord, PhraseView } from '../domain/view';
-import { speak, stop, type SpeechRequest } from '../speech/speech';
+import { speak, voiceFor, stop, type SpeechRequest } from '../speech/speech';
 import { sawti, useSawti } from '../storage/sawti';
 import { adultCopy, boardCopy } from '../strings/ar';
 import { previewFrameSpace } from '../theme/previewFrame';
@@ -107,6 +107,7 @@ function Board() {
       {
         words,
         dialect: profile.dialect,
+        voice: voiceFor(profile),
         volume: settings.volume,
         speed: settings.speed,
         onlineAllowed: onlineVoiceAllowed,

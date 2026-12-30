@@ -255,3 +255,7 @@ Shared under the Creative Commons Attribution-ShareAlike 4.0 License.
 | here.png |
 | more.png |
 | not.png |
+
+## Voices
+
+The sounds in `assets/audio/generated/` were made with ElevenLabs, from its voice library: Sara (girl) and Majdi (boy). ElevenLabs agreed in writing to their use in Sawti, stored in the app for offline use.
