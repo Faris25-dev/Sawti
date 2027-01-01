@@ -124,6 +124,7 @@ The app never calls the voice company. It calls our small server in `server/`, w
 | `server/start.mjs` | Starts everything: `node server/start.mjs` |
 | `server/voiceApi.mjs` | `POST /api/sounds` with `{ text, voice }` answers with a link that starts to play while the rest is still made. `GET /api/voice` says if the key is there |
 | `src/speech/onlineVoice.ts` | The app's side, connected once in `App.tsx` |
+| `src/speech/soundMaker.ts` | Makes and saves a sound for each word an adult writes (B21) |
 
 - `ELEVENLABS_API_KEY` goes in the server's secrets, never in a file. Without it, typed words use the device's voice.
 - `CHARACTERS_PER_DAY` stops a surprise bill. It is 2000 unless you change it.

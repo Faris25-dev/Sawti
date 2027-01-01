@@ -19,6 +19,7 @@ import type {
   UserChange,
   WordType,
 } from './types.ts';
+import { soundKey } from './wordSounds.ts';
 
 export type PageChange = {
   id: string;
@@ -563,6 +564,23 @@ export function copyProfile(
   name: string,
 ): ProfileData {
   return { ...data, profile: { ...data.profile, id, name } };
+}
+
+/** Everything an adult wrote that the board can say. */
+export function writtenTexts(data: ProfileData): string[] {
+  const texts = [
+    ...Object.values(data.changes).map((change) => change.text),
+    ...data.addedWords
+      .filter((word) => data.changes[word.id]?.text === undefined)
+      .map((word) => word.wording.jo?.base.text),
+    ...data.pages.map((page) => page.title),
+    ...data.phrases.map((phrase) => phrase.text),
+  ];
+  return [
+    ...new Set(
+      texts.flatMap((text) => (text?.trim() ? [soundKey(text)] : [])),
+    ),
+  ];
 }
 
 /** Every saved picture and recording this profile uses. */

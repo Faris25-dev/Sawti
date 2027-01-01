@@ -52,6 +52,8 @@ export interface OnlineVoice {
 export type SoundOutput = {
   recorded: (recording: string) => string | undefined;
   generated: (recording: string, voice: VoiceName) => string | undefined;
+  /** A sound that says exactly this text, for a word an adult wrote (B21). */
+  saying?: (text: string, voice: VoiceName) => string | undefined;
   /** Each one finishes when the sound ends, and fails if it cannot play. */
   playClip: (clip: string, options: PlayOptions) => Promise<void>;
   playDevice: (
@@ -86,6 +88,7 @@ export class SpeechEngine {
     const attempts = planVoices(request.words, {
       recorded: this.output.recorded,
       generated: (name) => this.output.generated(name, voiceName),
+      saying: (text) => this.output.saying?.(text, voiceName),
       online: Boolean(request.onlineAllowed && this.online),
       wholeSentence: request.wholeSentence ?? true,
     });

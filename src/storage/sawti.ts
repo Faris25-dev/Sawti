@@ -8,6 +8,7 @@ import { getLocalDatabase } from './database.ts';
 import {
   backupSupported,
   keepFile,
+  keepSound,
   mediaFiles,
   openBackupFolder,
   pickBackupFolder,
@@ -26,6 +27,7 @@ export const sawti = new AppStore({
   },
   media: mediaFiles,
   keepFile,
+  keepSound,
   removeUnusedFiles,
   backupFolders: {
     supported: backupSupported,

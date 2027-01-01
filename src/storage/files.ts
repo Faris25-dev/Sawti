@@ -26,6 +26,14 @@ export async function keepFile(sourceUri: string): Promise<string> {
   return `media:${name}`;
 }
 
+/** Downloads a sound from our server and returns the reference to save. */
+export async function keepSound(link: string): Promise<string> {
+  prepareMediaDirectory();
+  const name = `${newId('file')}.mp3`;
+  await File.downloadFileAsync(link, mediaFile(name));
+  return `media:${name}`;
+}
+
 /** Where a saved file is now, or null if it is missing (C10). */
 export function fileUri(reference: string): string | null {
   if (!reference.startsWith('media:')) return null;

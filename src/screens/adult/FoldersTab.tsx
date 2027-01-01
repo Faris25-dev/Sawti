@@ -16,6 +16,7 @@ import type { Page } from '../../domain/types';
 import { sawti, useSawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
+import { WordSound } from './WordSound';
 
 /** Add, rename, reorder and hide folders, and choose their pictures. */
 export function FoldersTab() {
@@ -53,6 +54,10 @@ export function FoldersTab() {
           />
         </View>
       </View>
+      <WordSound
+        word={{ symbolId: page.id, text: page.title, spoken: page.title }}
+        onlyMissing
+      />
       {underMore.has(page.id) ? <Note>{adultCopy.underMore}</Note> : null}
       <Buttons>
         {index === undefined ? null : (

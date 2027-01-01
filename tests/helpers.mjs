@@ -111,6 +111,7 @@ export function createStore(database, overrides = {}) {
     orientation: () => 'sideways',
     media,
     keepFile: async () => 'media:file-1.jpg',
+    keepSound: async (link) => `media:${link}`,
     removeUnusedFiles: async () => undefined,
     backupFolders: {
       supported: true,

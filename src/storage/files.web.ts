@@ -34,6 +34,14 @@ export async function keepFile(sourceUri: string): Promise<string> {
   return blob.type.startsWith('image/') ? smallPicture(blob) : asDataUri(blob);
 }
 
+export async function keepSound(link: string): Promise<string> {
+  const response = await fetch(link);
+  if (!response.ok) throw new Error(`The sound answered ${response.status}.`);
+  const sound = await response.blob();
+  if (sound.size === 0) throw new Error('The sound is empty.');
+  return asDataUri(sound);
+}
+
 export function fileUri(reference: string): string | null {
   return reference.startsWith('data:') ? reference : null;
 }

@@ -4,7 +4,7 @@ export interface MigrationDatabase {
   withTransactionAsync(task: () => Promise<void>): Promise<void>;
 }
 
-export const currentDatabaseVersion = 7;
+export const currentDatabaseVersion = 8;
 
 // Version 2 stored a board size as a number of words.
 const oldGridColumns = `CASE
@@ -255,6 +255,16 @@ export const migrationSql: Record<number, string> = {
   // How the speak button says a sentence (B18).
   7: `
     ALTER TABLE profile_settings ADD COLUMN speak_sentence TEXT NOT NULL DEFAULT 'whole';
+  `,
+  // Sounds made for words an adult wrote (B21). They can be made again, so they
+  // are not part of a profile or its backup.
+  8: `
+    CREATE TABLE made_sounds (
+      voice TEXT NOT NULL,
+      text TEXT NOT NULL,
+      file TEXT NOT NULL,
+      PRIMARY KEY (voice, text)
+    );
   `,
 };
 

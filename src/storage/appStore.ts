@@ -23,11 +23,13 @@ import {
   saveBoard,
   saveFolder,
   usedMedia,
+  writtenTexts,
   type NewWord,
   type PhraseChange,
   type ProfileData,
 } from '../domain/profileData.ts';
 import { defaultSettings } from '../domain/settings.ts';
+import { soundKey } from '../domain/wordSounds.ts';
 import type {
   Catalogue,
   FolderWord,
@@ -59,7 +61,7 @@ import {
 } from './backup.ts';
 import { createBackup, type Backup } from './backupFormat.ts';
 import { newId } from './ids.ts';
-import type { ProfileStore } from './profileStore.ts';
+import type { MadeSound, ProfileStore } from './profileStore.ts';
 
 export type BackupStatus = {
   /** False on the web page, where the backup buttons must be hidden. */
@@ -90,6 +92,8 @@ export type AppState = {
   quickPhrases: readonly PhraseView[];
   painPhrases: readonly PhraseView[];
   onlineVoiceAllowed: boolean;
+  /** Changes when a sound for an adult's own word is saved (B21). */
+  madeSounds: ReadonlyMap<string, MadeSound>;
   backup: BackupStatus;
 };
 
@@ -103,6 +107,8 @@ export type AppStoreOptions = {
   orientation: () => Orientation;
   media: MediaFiles;
   keepFile: (uri: string) => Promise<string>;
+  /** Downloads a sound from our server and keeps it. */
+  keepSound: (link: string) => Promise<string>;
   removeUnusedFiles: (used: readonly string[]) => Promise<void>;
   backupFolders: {
     supported: boolean;
@@ -133,6 +139,7 @@ export class AppStore {
   private savedData: ProfileData | undefined;
   private profiles: Profile[] = [];
   private consent: VoiceConsent | null = null;
+  private sounds: ReadonlyMap<string, MadeSound> = new Map();
   private backup: BackupStatus;
   private status: AppState['status'] = 'loading';
   private saveFailed = false;
@@ -210,6 +217,9 @@ export class AppStore {
         const store = await this.options.openStore();
         this.profiles = await store.listProfiles();
         await this.loadDeviceState(store);
+        this.sounds = new Map(
+          (await store.listSounds()).map((sound) => [soundName(sound), sound]),
+        );
         const active = await store.getState(stateKeys.activeProfile);
         const first =
           this.profiles.find((profile) => profile.id === active) ??
@@ -432,6 +442,28 @@ export class AppStore {
   /** Copies a picture or recording into the app. Save the result in a word. */
   keepFile(uri: string): Promise<string> {
     return this.options.keepFile(uri);
+  }
+
+  /** What the adult wrote in this profile, so each text can get a sound. */
+  writtenTexts(): string[] {
+    return writtenTexts(this.data);
+  }
+
+  /** The saved sound of a text in one voice. */
+  madeSound(voice: string, text: string): string | undefined {
+    return this.sounds.get(soundName({ voice, text: soundKey(text) }))?.file;
+  }
+
+  /** Downloads a new sound and keeps it, so it plays without internet. */
+  async saveSound(voice: string, text: string, link: string): Promise<void> {
+    await this.start(); // It clears unused files, so a new one comes after it.
+    const file = await this.options.keepSound(link);
+    await this.run(async () => {
+      const sound = { voice, text: soundKey(text), file };
+      await this.requireStore().saveSound(sound);
+      this.sounds = new Map(this.sounds).set(soundName(sound), sound);
+      this.emit();
+    });
   }
 
   /** Save this only after the adult read the explanation and agreed (P2). */
@@ -708,17 +740,28 @@ export class AppStore {
     this.emit();
   }
 
-  /** Removes pictures that no profile uses. Only at start, so undo works. */
+  /** Removes files and sounds that no profile uses. Only at start, so undo works. */
   private async cleanUpFiles(): Promise<void> {
     const store = this.store;
     if (!store) return;
     try {
       const used: string[] = [];
+      const texts = new Set<string>();
       for (const profile of this.profiles) {
         const data = await store.loadProfile(profile.id);
         if (!data) return;
         used.push(...usedMedia(data));
+        for (const text of writtenTexts(data)) texts.add(text);
       }
+      const sounds = new Map(this.sounds);
+      for (const [name, sound] of sounds) {
+        if (texts.has(sound.text)) used.push(sound.file);
+        else {
+          await store.deleteSound(sound);
+          sounds.delete(name);
+        }
+      }
+      this.sounds = sounds;
       await this.options.removeUnusedFiles(used);
     } catch {
       return; // Extra files do no harm, and the next start tries again.
@@ -743,6 +786,7 @@ export class AppStore {
       quickPhrases: viewQuickPhrases(data, catalogue),
       painPhrases: viewPainPhrases(data, catalogue),
       onlineVoiceAllowed: isConsentValid(this.consent, this.now()),
+      madeSounds: this.sounds,
       backup: this.backup,
     };
   }
@@ -752,6 +796,9 @@ export class AppStore {
     for (const listener of this.listeners) listener();
   }
 }
+
+const soundName = ({ voice, text }: Pick<MadeSound, 'voice' | 'text'>) =>
+  `${voice} ${text}`;
 
 function requireName(name: string): string {
   if (!name.trim()) throw new Error('A profile needs a name.');
