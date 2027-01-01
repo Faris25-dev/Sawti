@@ -108,6 +108,9 @@ type PhraseRow = Omit<PageRow, 'title' | 'in_folder_row'> & {
 };
 
 /** Reads and writes whole profiles. Callers must not run two at once. */
+/** A sound made for a word an adult wrote, in one of the two voices. */
+export type MadeSound = { voice: string; text: string; file: string };
+
 export class ProfileStore {
   private readonly database: LocalDatabase;
 
@@ -270,6 +273,29 @@ export class ProfileStore {
        ON CONFLICT (key) DO UPDATE SET value = excluded.value`,
       key,
       value,
+    );
+  }
+
+  async listSounds(): Promise<MadeSound[]> {
+    return this.database.getAllAsync<MadeSound>(
+      'SELECT voice, text, file FROM made_sounds',
+    );
+  }
+
+  async saveSound({ voice, text, file }: MadeSound): Promise<void> {
+    await this.database.runAsync(
+      'INSERT OR REPLACE INTO made_sounds (voice, text, file) VALUES (?, ?, ?)',
+      voice,
+      text,
+      file,
+    );
+  }
+
+  async deleteSound({ voice, text }: MadeSound): Promise<void> {
+    await this.database.runAsync(
+      'DELETE FROM made_sounds WHERE voice = ? AND text = ?',
+      voice,
+      text,
     );
   }
 

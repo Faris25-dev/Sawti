@@ -3,6 +3,7 @@ import { Platform, StatusBar, StyleSheet, View } from 'react-native';
 import { BoardScreen } from './src/screens/BoardScreen';
 import { folderName, moreFolder } from './src/screens/folderNames';
 import { createOnlineVoice } from './src/speech/onlineVoice';
+import { makeMissingSounds, soundMaker } from './src/speech/wordSoundMaker';
 import { preloadWords, setOnlineVoice, voiceFor } from './src/speech/speech';
 import { voiceServer } from './src/speech/voiceServer';
 import { sawti, useSawti } from './src/storage/sawti';
@@ -23,7 +24,21 @@ export default function App() {
     void sawti.start();
   }, []);
 
-  const { board, profile } = useSawti();
+  // Every word an adult writes gets a sound of its own (B21).
+  useEffect(() => {
+    const stop = sawti.subscribe(makeMissingSounds);
+    if (Platform.OS !== 'web' || typeof window === 'undefined' || !soundMaker) {
+      return stop;
+    }
+    const { retry } = soundMaker;
+    window.addEventListener('online', retry);
+    return () => {
+      stop();
+      window.removeEventListener('online', retry);
+    };
+  }, []);
+
+  const { board, profile, madeSounds } = useSawti();
   const voice = voiceFor(profile);
   useEffect(() => {
     preloadWords(
@@ -34,7 +49,7 @@ export default function App() {
       ],
       voice,
     );
-  }, [board, voice]);
+  }, [board, voice, madeSounds]);
 
   return (
     <View style={styles.container}>

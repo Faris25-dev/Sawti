@@ -12,6 +12,8 @@ export type AvailableVoices = {
   /** Where a built-in recording is, or undefined if there is none. */
   recorded: (recording: string) => string | undefined;
   generated: (recording: string) => string | undefined;
+  /** A sound that says exactly this text, for a word an adult wrote (B21). */
+  saying?: (text: string) => string | undefined;
   /** Only true when an adult has agreed and a voice service is set up. */
   online: boolean;
   /** False when the adult chose word by word for this profile. */
@@ -38,7 +40,9 @@ export function planVoices(
   > = {
     family: (word) => word.familyAudio,
     recorded: (word) => word.recording && available.recorded(word.recording),
-    generated: (word) => word.recording && available.generated(word.recording),
+    generated: (word) =>
+      (word.recording && available.generated(word.recording)) ||
+      available.saying?.(word.spoken),
   };
   const voices = ['family', 'recorded', 'generated'] as const;
   const attempts: VoiceAttempt[] = [];

@@ -11,6 +11,7 @@ import {
 import { sawti, useSawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
+import { WordSound } from './WordSound';
 
 /** Quick phrases: change, hide, add, and delete the added ones (B16, S3). */
 export function PhrasesEditor() {
@@ -27,6 +28,7 @@ export function PhrasesEditor() {
             value={phrase.text}
             onChange={(next) => void sawti.changePhrase(phrase.symbolId, { text: next })}
           />
+          <WordSound word={phrase} onlyMissing />
           <Buttons>
             <AdultButton
               label={phrase.hidden ? adultCopy.showPhrase : adultCopy.hidePhrase}

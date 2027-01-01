@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { AdultButton, Buttons, Choice, Note } from '../../components/adult/controls';
-import { Dialog } from '../../components/adult/Dialog';
-import type { VoiceConsent } from '../../domain/consent';
+import { Choice, Note } from '../../components/adult/controls';
 import { isOnlineVoiceReady } from '../../speech/voiceServer';
 import { sawti, useSawti } from '../../storage/sawti';
 import { onlineVoiceCopy } from '../../strings/ar';
+import { OnlineVoiceConsent } from './OnlineVoiceConsent';
 
 /** Off until an adult reads what is sent, and to whom, and agrees (P2, H9). */
 export function OnlineVoiceSetting() {
@@ -23,16 +22,6 @@ export function OnlineVoiceSetting() {
   // When it is on, the adult can always turn it off, also without internet.
   if (!ready && !onlineVoiceAllowed) return null;
 
-  const agree = (givenBy: VoiceConsent['givenBy']) => {
-    void sawti.allowOnlineVoice({
-      agreedAt: new Date().toISOString(),
-      until: null,
-      givenBy,
-      purpose: onlineVoiceCopy.explanation,
-    });
-    setAsking(false);
-  };
-
   return (
     <>
       <Choice
@@ -48,26 +37,7 @@ export function OnlineVoiceSetting() {
         }}
       />
       <Note>{onlineVoiceCopy.note}</Note>
-      {asking ? (
-        <Dialog
-          title={onlineVoiceCopy.question}
-          text={onlineVoiceCopy.explanation}
-          onClose={() => setAsking(false)}
-        >
-          <Buttons>
-            <AdultButton
-              label={onlineVoiceCopy.agreeUser}
-              kind="strong"
-              onPress={() => agree('user')}
-            />
-            <AdultButton
-              label={onlineVoiceCopy.agreeGuardian}
-              kind="strong"
-              onPress={() => agree('guardian')}
-            />
-          </Buttons>
-        </Dialog>
-      ) : null}
+      {asking ? <OnlineVoiceConsent onClose={() => setAsking(false)} /> : null}
     </>
   );
 }
