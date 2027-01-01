@@ -14,6 +14,8 @@ export type AvailableVoices = {
   generated: (recording: string) => string | undefined;
   /** Only true when an adult has agreed and a voice service is set up. */
   online: boolean;
+  /** False when the adult chose word by word for this profile. */
+  wholeSentence: boolean;
 };
 
 /**
@@ -44,7 +46,10 @@ export function planVoices(
   // whole sentence comes before them. They still play when it cannot (B18).
   // A word that the family recorded keeps the family's voice.
   const wholeSentence =
-    available.online && words.length > 1 && !words.some((word) => word.familyAudio);
+    available.online &&
+    available.wholeSentence &&
+    words.length > 1 &&
+    !words.some((word) => word.familyAudio);
 
   if (wholeSentence) attempts.push({ kind: 'online', text });
   for (const voice of voices) {

@@ -176,11 +176,12 @@ test('voices are tried in the agreed order, with one voice per sentence', () => 
   const spoken = (id, familyAudio) => ({
     symbolId: id, text: id, spoken: id, recording: id, ...(familyAudio && { familyAudio }),
   });
-  const plan = (words, recorded, generated, online = false) =>
+  const plan = (words, recorded, generated, online = false, wholeSentence = true) =>
     planVoices(words, {
       recorded: (id) => (recorded.includes(id) ? `r-${id}` : undefined),
       generated: (id) => (generated.includes(id) ? `g-${id}` : undefined),
       online,
+      wholeSentence,
     }).map((a) => (a.kind === 'clips' ? a.clips.join('+') : `${a.kind}:${a.text}`));
 
   assert.deepEqual(plan([spoken('a', 'f-a')], ['a'], ['a'], true), [
@@ -197,6 +198,10 @@ test('voices are tried in the agreed order, with one voice per sentence', () => 
   // Online, a sentence is read as one. Its words play when that fails.
   assert.deepEqual(plan([spoken('a'), spoken('b')], [], ['a', 'b'], true), [
     'online:a b', 'g-a+g-b', 'device:a b',
+  ]);
+  // The adult can choose word by word for a profile.
+  assert.deepEqual(plan([spoken('a'), spoken('b')], [], ['a', 'b'], true, false), [
+    'g-a+g-b', 'online:a b', 'device:a b',
   ]);
   assert.deepEqual(plan([spoken('a', 'f-a'), spoken('b')], [], ['a', 'b'], true), [
     'g-a+g-b', 'online:a b', 'device:a b',

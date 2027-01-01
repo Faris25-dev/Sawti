@@ -6,6 +6,7 @@ export const defaultProfileSettings: ProfileSettings = {
   urgentRow: true,
   afterWord: 'stay',
   speakOn: 'everyTap',
+  speakSentence: 'whole',
   touch: 'press',
   ignoreDoubleTaps: false,
   labels: 'both',

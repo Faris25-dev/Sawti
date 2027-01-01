@@ -60,6 +60,7 @@ test('old data survives the move to columns and rows', async () => {
       folderOverflow: 'basic',
       afterWord: 'return',
       speakOn: 'speakButton',
+      speakSentence: 'whole',
       touch: 'hold',
       ignoreDoubleTaps: true,
       labels: 'word',
