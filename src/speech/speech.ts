@@ -10,7 +10,6 @@ import {
 } from './engine.ts';
 import { playClip, playDevice, preloadClips } from './player';
 import { generated, recorded } from './recordings.ts';
-import { generatedName } from './voiceSet.ts';
 
 export type { OnlineVoice, SpeechCallbacks, SpeechRequest, VoiceName };
 
@@ -21,10 +20,8 @@ export const voiceFor = (profile: Pick<Profile, 'speaker'>): VoiceName =>
 const builtInClip = {
   recorded: (name: string) =>
     name in recorded ? `recorded:${name}` : undefined,
-  generated: (name: string, voice: VoiceName) => {
-    const found = generatedName(generated, name, voice);
-    return found && `generated:${found}`;
-  },
+  generated: (name: string, voice: VoiceName) =>
+    `${voice}/${name}` in generated ? `generated:${voice}/${name}` : undefined,
 };
 
 const engine = new SpeechEngine({ ...builtInClip, playClip, playDevice });

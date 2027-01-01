@@ -7,7 +7,6 @@ const root = path.resolve(import.meta.dirname, '..');
 const name = /^[\w-]+\.(base|feminine|plural)\.(m4a|mp3|wav)$/;
 
 // Generated sounds have one folder for each voice, such as generated/girl/jo.
-// The voices on trial are in generated/telnyx/girl/jo and generated/telnyx/boy/jo.
 async function list(kind, voices = ['']) {
   const lines = [];
   const seen = new Set();
@@ -41,5 +40,5 @@ async function list(kind, voices = ['']) {
 await writeFile(
   path.join(root, 'src/speech/recordings.ts'),
   '// Made by "pnpm audio:index" from assets/audio. Do not edit by hand.\n' +
-    [await list('recorded'), await list('generated', ['girl', 'boy', 'telnyx/girl', 'telnyx/boy'])].join('\n'),
+    [await list('recorded'), await list('generated', ['girl', 'boy'])].join('\n'),
 );
