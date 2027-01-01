@@ -3582,6 +3582,8 @@ Shared under the Creative Commons Attribution-ShareAlike 4.0 License.
 
 The sounds in `assets/audio/generated/` were made with ElevenLabs, from its voice library: Sara (girl) and Majdi (boy). ElevenLabs agreed in writing to their use in Sawti, stored in the app for offline use.
 
+On trial, in `assets/audio/generated/telnyx/`: Lana (girl) and Shaker (boy), made with Telnyx's Bayan voices. They are AI voices. Telnyx has not yet agreed in writing to their use in Sawti. `src/speech/voiceSet.ts` chooses the set.
+
 ## Words
 
 The main word list uses the Universal Core vocabulary of Project Core, Center for Literacy and Disability Studies, University of North Carolina at Chapel Hill, as a reference. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). See https://www.project-core.com.
