@@ -26,6 +26,8 @@ export type SpeechRequest = {
   speed?: number;
   /** AppState.onlineVoiceAllowed. Without it, nothing leaves the device. */
   onlineAllowed?: boolean;
+  /** From the profile's speakSentence setting. Whole unless it is false. */
+  wholeSentence?: boolean;
 };
 
 export type PlayOptions = {
@@ -85,6 +87,7 @@ export class SpeechEngine {
       recorded: this.output.recorded,
       generated: (name) => this.output.generated(name, voiceName),
       online: Boolean(request.onlineAllowed && this.online),
+      wholeSentence: request.wholeSentence ?? true,
     });
     let started = false;
     let lastError: unknown = new Error('There is nothing to say.');

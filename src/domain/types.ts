@@ -104,6 +104,8 @@ export type ProfileSettings = {
   folderOverflow: 'basic' | 'next' | 'scroll';
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
+  /** How انطق says two words or more (B18). */
+  speakSentence: 'whole' | 'words';
   touch: 'press' | 'hold' | 'release';
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';

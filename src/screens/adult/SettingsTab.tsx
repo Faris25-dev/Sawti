@@ -250,6 +250,16 @@ export function SettingsTab({ boardArea }: Props) {
           onChange={(speed) => save({ speed })}
         />
         <Note>{adultCopy.voiceNote}</Note>
+        <Choice
+          label={adultCopy.speakSentence}
+          value={settings.speakSentence}
+          options={[
+            { value: 'whole', label: adultCopy.speakWhole },
+            { value: 'words', label: adultCopy.speakWords },
+          ]}
+          onChange={(speakSentence) => save({ speakSentence })}
+        />
+        <Note>{adultCopy.speakSentenceNote}</Note>
         <OnlineVoiceSetting />
       </Section>
       {hidingRow ? (

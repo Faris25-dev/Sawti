@@ -123,6 +123,7 @@ function Board() {
         volume: settings.volume,
         speed: settings.speed,
         onlineAllowed: onlineVoiceAllowed,
+        wholeSentence: settings.speakSentence === 'whole',
       },
       { onEnd: () => finish(false), onError: () => finish(true) },
     );

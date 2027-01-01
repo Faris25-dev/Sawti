@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.19, 31 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.20, 1 January 2027. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -259,7 +259,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
   3. Jordanian audio generated in advance and checked by a Jordanian listener and stored in the app.
   4. Online Jordanian voice, only if the adult has agreed.
   5. The device's Arabic voice. Tell the adult that it may not sound Jordanian.
-- **B18.** Use one voice for a whole sentence if possible. If not, play the word recordings in order.
+- **B18.** **انطق** reads two words or more as one sentence, or word by word if the adult chose that for the profile. A whole sentence uses the online voice before voices 2 and 3, if the adult has agreed to it, with the same words in the same order (H5). If it does not answer in time (C19), or there is no internet, play the word recordings in order, in one voice if possible. A sentence with a family recording keeps the order in B17.
 
 ### 5.7 Tips for adults
 
@@ -290,6 +290,7 @@ Options sit behind the adult lock: hold for 3 seconds, then a PIN if one is set.
 | Folder with more words than fit | Basic words only, **التالي** button, scroll | Basic words only |
 | After choosing a word | Stay in the folder, return to the board | Stay |
 | Speak on | Every tap, only **انطق** | Every tap |
+| **انطق** reads | Whole sentence, word by word | Whole sentence |
 | Touch | On touch, after a hold, on release. Ignore double taps. | On touch |
 | Square shows | Picture and word, picture only, word only | Picture and word |
 | Square colour | Border, full colour | Border |
@@ -426,6 +427,7 @@ type ProfileSettings = {
   folderOverflow: 'basic' | 'next' | 'scroll';
   afterWord: 'stay' | 'return';
   speakOn: 'everyTap' | 'speakButton';
+  speakSentence: 'whole' | 'words'; // how انطق says a sentence (B18)
   touch: 'press' | 'hold' | 'release';
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';
