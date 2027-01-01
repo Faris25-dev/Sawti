@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ProfileSettings } from '../domain/types';
-import { colors, dimensions, fills, type Layout } from '../theme/tokens';
+import { styledTextSize } from '../domain/tileStyle';
+import { tileLook } from '../theme/tileLook';
+import { colors, dimensions, type Layout } from '../theme/tokens';
 import { Icon } from './Icon';
 import type { TileWord } from './tileWord';
 import { hasPicture, WordPicture } from './WordPicture';
@@ -9,7 +11,7 @@ import { hasPicture, WordPicture } from './WordPicture';
 type Props = {
   word: TileWord;
   layout: Layout;
-  settings: Pick<ProfileSettings, 'labels' | 'fullColour' | 'touch'>;
+  settings: Pick<ProfileSettings, 'labels' | 'fullColour' | 'touch' | 'tileStyle'>;
   speaking: boolean;
   onPress: () => void;
 };
@@ -20,7 +22,8 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
     width: dimensions.squareMin,
     height: dimensions.squareMin,
   });
-  const wordSize = Math.min(
+  const look = tileLook(word, settings, layout.squareBorder);
+  const normalSize = Math.min(
     layout.wordMax,
     // Both sides count, so a long word fits in a tall, narrow square.
     Math.max(
@@ -31,6 +34,13 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
         Math.min(size.height * layout.wordShare, size.width * layout.wordShareWidth),
       ),
     ),
+  );
+  const wordSize = styledTextSize(
+    word.text,
+    normalSize,
+    size.width - 2 * look.borderWidth,
+    layout.wordMin,
+    look.textSize,
   );
   const pictured = hasPicture(word.image, word.symbolId);
   const showPicture = pictured && settings.labels !== 'word';
@@ -64,9 +74,10 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
       style={({ pressed }) => [
         styles.tile,
         {
-          borderWidth: layout.squareBorder,
-          borderColor: colors[word.type],
-          backgroundColor: settings.fullColour ? fills[word.type] : colors.surface,
+          flexDirection: look.textOnTop ? 'column-reverse' : 'column',
+          borderWidth: look.borderWidth,
+          borderColor: look.border,
+          backgroundColor: look.background,
         },
         word.revealed && styles.revealed,
         pressed && styles.pressed,
@@ -82,6 +93,7 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
           maxFontSizeMultiplier={dimensions.maxTextScale}
           style={[
             styles.word,
+            { color: look.text, fontWeight: look.weight },
             { fontSize: wordSize, lineHeight: wordSize * dimensions.textLineHeight },
           ]}
         >
@@ -89,7 +101,7 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
         </Text>
       ) : null}
       {word.opensPage ? (
-        <View style={styles.mark}>
+        <View style={[styles.mark, look.textOnTop ? styles.markBottom : styles.markTop]}>
           <Icon
             name="folder"
             size={layout.folderMark}
@@ -104,10 +116,10 @@ export function SymbolTile({ word, layout, settings, speaking, onPress }: Props)
           style={[
             styles.ring,
             {
-              top: -layout.squareBorder - dimensions.speakingRing,
-              bottom: -layout.squareBorder - dimensions.speakingRing,
-              start: -layout.squareBorder - dimensions.speakingRing,
-              end: -layout.squareBorder - dimensions.speakingRing,
+              top: -look.borderWidth - dimensions.speakingRing,
+              bottom: -look.borderWidth - dimensions.speakingRing,
+              start: -look.borderWidth - dimensions.speakingRing,
+              end: -look.borderWidth - dimensions.speakingRing,
             },
           ]}
         />
@@ -126,8 +138,10 @@ const styles = StyleSheet.create({
   revealed: { borderStyle: 'dashed' },
   pressed: { backgroundColor: colors.pressed },
   picture: { flex: 1, width: '100%', minHeight: 0, paddingTop: 2 },
-  word: { flexShrink: 0, color: colors.heading, fontWeight: '700', textAlign: 'center' },
-  mark: { position: 'absolute', top: 2, end: 4 },
+  word: { flexShrink: 0, textAlign: 'center' },
+  mark: { position: 'absolute', end: 4 },
+  markTop: { top: 2 },
+  markBottom: { bottom: 2 },
   ring: {
     position: 'absolute',
     borderWidth: dimensions.speakingRing + 1,

@@ -266,6 +266,11 @@ export function WordsTab({ onDragging }: Props) {
   };
 
   const beside = window.width > window.height && window.width >= dimensions.wideSentenceBar;
+  // A long panel must not stretch the squares beside it.
+  const gridLimit = Math.max(
+    window.height,
+    grid.rows * (dimensions.squareMin + dimensions.gap),
+  );
   return (
     <>
       <Choice
@@ -313,7 +318,7 @@ export function WordsTab({ onDragging }: Props) {
         </>
       ) : null}
       <View style={[styles.editor, beside && styles.beside]}>
-        <View style={beside ? styles.gridBeside : null}>
+        <View style={beside ? [styles.gridBeside, { maxHeight: gridLimit }] : null}>
           <EditGrid
             grid={grid}
             squares={squares}

@@ -1,6 +1,7 @@
 import type { ProfileData, SavedLayout } from '../domain/profileData.ts';
 import { replaceRetiredWords } from '../domain/retiredWords.ts';
 import { isValidGrid } from '../domain/grid.ts';
+import { readStyle } from '../domain/tileStyle.ts';
 import { repairSettings } from '../domain/settings.ts';
 import type {
   FolderWord,
@@ -52,6 +53,7 @@ type SettingsRow = {
   ignore_double_taps: number;
   labels: string;
   full_colour: number;
+  tile_style: string;
   look: string;
   volume: number;
   speed: number;
@@ -100,6 +102,7 @@ type ChangeRow = {
   text: string | null;
   image: string | null;
   audio: string | null;
+  style: string | null;
 };
 
 type PhraseRow = Omit<PageRow, 'title' | 'in_folder_row'> & {
@@ -107,10 +110,10 @@ type PhraseRow = Omit<PageRow, 'title' | 'in_folder_row'> & {
   audio: string | null;
 };
 
-/** Reads and writes whole profiles. Callers must not run two at once. */
 /** A sound made for a word an adult wrote, in one of the two voices. */
 export type MadeSound = { voice: string; text: string; file: string };
 
+/** Reads and writes whole profiles. Callers must not run two at once. */
 export class ProfileStore {
   private readonly database: LocalDatabase;
 
@@ -218,7 +221,10 @@ export class ProfileStore {
       changes: Object.fromEntries(
         changes.map((row): [string, UserChange] => [
           row.symbol_id,
-          defined({ text: row.text, image: row.image, audio: row.audio }),
+          {
+            ...defined({ text: row.text, image: row.image, audio: row.audio }),
+            ...(row.style ? { style: readStyle(row.style) } : {}),
+          },
         ]),
       ),
       phrases: phrases.map((row) => ({
@@ -339,8 +345,8 @@ export class ProfileStore {
           (profile_id, grid_columns, grid_rows, previous_columns, previous_rows,
            orientation, urgent_row, folder_overflow, after_word, speak_on, touch,
            ignore_double_taps, labels, full_colour, look, volume, speed,
-           speak_sentence)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           speak_sentence, tile_style)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         id,
         settings.gridSize.columns,
         settings.gridSize.rows,
@@ -359,6 +365,7 @@ export class ProfileStore {
         settings.volume,
         settings.speed,
         settings.speakSentence,
+        JSON.stringify(settings.tileStyle),
       );
     }
 
@@ -433,13 +440,14 @@ export class ProfileStore {
       await run('DELETE FROM user_changes WHERE profile_id = ?', id);
       for (const [symbolId, change] of Object.entries(after.changes)) {
         await run(
-          `INSERT INTO user_changes (profile_id, symbol_id, text, image, audio)
-           VALUES (?, ?, ?, ?, ?)`,
+          `INSERT INTO user_changes (profile_id, symbol_id, text, image, audio, style)
+           VALUES (?, ?, ?, ?, ?, ?)`,
           id,
           symbolId,
           change.text ?? null,
           change.image ?? null,
           change.audio ?? null,
+          change.style ? JSON.stringify(change.style) : null,
         );
       }
     }
@@ -564,6 +572,7 @@ function decodeSettings(row: SettingsRow | null) {
           ignoreDoubleTaps: row.ignore_double_taps === 1,
           labels: row.labels,
           fullColour: row.full_colour === 1,
+          tileStyle: readStyle(row.tile_style),
           look: row.look,
           volume: row.volume,
           speed: row.speed,

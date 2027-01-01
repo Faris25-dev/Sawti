@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.21, 1 January 2027. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.22, 1 January 2027. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -80,6 +80,7 @@ Right to left. From top to bottom:
 
 - **D11.** Plain page background. White squares with a coloured border. A fully coloured square is an option, off by default.
 - **D12.** Colour shows the word type. Words of one type sit together. Colour is never the only clue.
+- **D15.** An adult can change the look of one word's square: background, border colour and thickness, text colour, size and weight, and the text above or below the picture. Size, weight, place and thickness can also be set once for every word of the profile. A word's own look wins, then the profile's, then the colour of its type (D12). Offer only colours that stay readable together (D8). Bigger text stops before a word breaks or is cut off (D6). One button brings the original look back.
 
 | Type in code | Words | Border |
 |---|---|---|
@@ -409,6 +410,7 @@ type UserChange = {          // kept apart from built-in words
   text?: string;
   image?: string;
   audio?: string;
+  style?: TileStyle;         // the look of its square (D15)
 };
 
 type Profile = {
@@ -433,6 +435,7 @@ type ProfileSettings = {
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';
   fullColour: boolean;
+  tileStyle: SharedStyle;    // the look of every square (D15)
   look: 'child' | 'adult';
   volume: number;
   speed: number;

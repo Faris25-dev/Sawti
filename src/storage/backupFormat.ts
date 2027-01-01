@@ -2,6 +2,7 @@
 import { isValidGrid } from '../domain/grid.ts';
 import { usedMedia, type ProfileData } from '../domain/profileData.ts';
 import { replaceRetiredWords } from '../domain/retiredWords.ts';
+import { repairStyle } from '../domain/tileStyle.ts';
 import { repairSettings } from '../domain/settings.ts';
 
 export const backupFormatVersion = 1;
@@ -135,7 +136,8 @@ function isProfileData(value: unknown): value is ProfileData {
         isData(change) &&
         optional(change.text, isTextOrEmpty) &&
         optional(change.image, isImage) &&
-        optional(change.audio, isImage),
+        optional(change.audio, isImage) &&
+        optional(change.style, isData),
     ) &&
     listOf(
       value.phrases,
@@ -177,6 +179,12 @@ export function parseBackup(text: string): Backup | BackupProblem {
       replaceRetiredWords({
         ...data,
         settings: repairSettings(data.settings),
+        changes: Object.fromEntries(
+          Object.entries(data.changes).map(([id, { style, ...change }]) => [
+            id,
+            style ? { ...change, style: repairStyle(style) } : change,
+          ]),
+        ),
       }),
     ),
     new Date(value.savedAt),

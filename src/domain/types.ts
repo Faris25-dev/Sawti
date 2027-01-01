@@ -1,4 +1,5 @@
 // The data model from section 7.3 of the design and code rules.
+import type { SharedStyle, TileStyle } from './tileStyle.ts';
 import type {
   Dialect,
   Form,
@@ -95,6 +96,8 @@ export type UserChange = {
   text?: string;
   image?: string;
   audio?: string;
+  /** How its square looks (D15). */
+  style?: TileStyle;
 };
 
 export type ProfileSettings = {
@@ -110,6 +113,8 @@ export type ProfileSettings = {
   ignoreDoubleTaps: boolean;
   labels: 'both' | 'picture' | 'word';
   fullColour: boolean;
+  /** The look of every square, unless a word has its own (D15). */
+  tileStyle: SharedStyle;
   look: 'child' | 'adult';
   volume: number;
   speed: number;

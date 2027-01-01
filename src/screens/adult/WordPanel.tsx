@@ -8,6 +8,7 @@ import type { Page } from '../../domain/types';
 import type { BoardWord } from '../../domain/view';
 import { sawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
+import { WordStyle } from './WordStyle';
 import { WordSound } from './WordSound';
 
 const noPage = 'none';
@@ -58,6 +59,7 @@ export function WordPanel({
         </Buttons>
       )}
       <WordSound word={word} />
+      <WordStyle word={word} />
       <Note>{adultCopy.picture}</Note>
       <PictureButtons
         onPicture={(image) => void sawti.changeWord(symbolId, { image })}
