@@ -11,6 +11,7 @@ import {
   type ProfileData,
 } from './profileData.ts';
 import type { Catalogue, GridSize, Page, WordType } from './types.ts';
+import type { TileStyle } from './tileStyle.ts';
 import { chooseForm, resolveWord, type SpokenWord } from './wording.ts';
 
 export type BoardWord = SpokenWord & {
@@ -24,6 +25,8 @@ export type BoardWord = SpokenWord & {
   opensPage: string | null;
   /** Mark it in edit mode: this is the Jordanian wording (C8). */
   missingDialect: boolean;
+  /** How an adult made its square look (D15). */
+  style?: TileStyle;
   /** Other names an adult may search for. */
   find?: string;
 };
@@ -72,6 +75,7 @@ function boardWord(
     hidden,
     opensPage: opensPage === undefined ? (symbol.opensPage ?? null) : opensPage,
     missingDialect: chooseForm(symbol, data.profile).missingDialect,
+    ...(change?.style ? { style: change.style } : {}),
     ...(symbol.find ? { find: symbol.find } : {}),
   };
 }

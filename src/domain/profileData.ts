@@ -19,6 +19,7 @@ import type {
   UserChange,
   WordType,
 } from './types.ts';
+import { repairStyle } from './tileStyle.ts';
 import { soundKey } from './wordSounds.ts';
 
 export type PageChange = {
@@ -230,6 +231,11 @@ export function changeWord(
     } else if (value !== undefined) {
       next[key] = value;
     }
+  }
+  if (change.style !== undefined) {
+    const style = repairStyle(change.style);
+    if (Object.keys(style).length > 0) next.style = style;
+    else delete next.style;
   }
   const { [symbolId]: _previous, ...others } = data.changes;
   return {

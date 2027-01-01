@@ -65,6 +65,7 @@ test('old data survives the move to columns and rows', async () => {
       ignoreDoubleTaps: true,
       labels: 'word',
       fullColour: true,
+      tileStyle: {},
       look: 'child',
       volume: 0.7,
       speed: 1.2,

@@ -10,8 +10,10 @@ import {
 import { squareAt } from '../../domain/grid';
 import type { GridSize } from '../../domain/types';
 import type { BoardSquare, BoardWord } from '../../domain/view';
+import { useSawti } from '../../storage/sawti';
 import { adultCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
+import { tileLook } from '../../theme/tileLook';
 import { WordPicture } from '../WordPicture';
 import { useDragSurface } from './dragSurface';
 
@@ -59,6 +61,7 @@ export function EditGrid({
   onDragging,
   small = false,
 }: Props) {
+  const { settings } = useSawti();
   const surface = useRef<ComponentRef<typeof View>>(null);
   const drag = useRef<Drag | null>(null);
   const [lifted, setLifted] = useState<Square | null>(null);
@@ -131,6 +134,7 @@ export function EditGrid({
         <View key={row} style={[styles.row, lifted?.row === row && styles.above]}>
           {count(grid.columns).map((column) => {
             const word = words.get(`${row}:${column}`);
+            const look = word && tileLook(word, settings, dimensions.controlBorder);
             const square = { row, column };
             const held = same(square, lifted);
             const chosen =
@@ -173,7 +177,9 @@ export function EditGrid({
                   }
                   style={({ pressed }) => [
                     styles.square,
-                    word ? { borderColor: colors[word.type] } : styles.empty,
+                    look
+                      ? { borderColor: look.border, backgroundColor: look.background }
+                      : styles.empty,
                     pressed && styles.pressed,
                     chosen && styles.chosen,
                   ]}
@@ -184,7 +190,7 @@ export function EditGrid({
                         <WordPicture image={word.image} id={word.symbolId} />
                       </View>
                       {small ? null : (
-                        <Text style={styles.text}>
+                        <Text style={[styles.text, { color: look?.text, fontWeight: look?.weight }]}>
                           {word.hidden ? `${word.text} (${adultCopy.hidden})` : word.text}
                         </Text>
                       )}

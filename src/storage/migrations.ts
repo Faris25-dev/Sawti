@@ -4,7 +4,7 @@ export interface MigrationDatabase {
   withTransactionAsync(task: () => Promise<void>): Promise<void>;
 }
 
-export const currentDatabaseVersion = 8;
+export const currentDatabaseVersion = 9;
 
 // Version 2 stored a board size as a number of words.
 const oldGridColumns = `CASE
@@ -265,6 +265,11 @@ export const migrationSql: Record<number, string> = {
       file TEXT NOT NULL,
       PRIMARY KEY (voice, text)
     );
+  `,
+  // The look of one word's square, and of every square (D15).
+  9: `
+    ALTER TABLE user_changes ADD COLUMN style TEXT;
+    ALTER TABLE profile_settings ADD COLUMN tile_style TEXT NOT NULL DEFAULT '{}';
   `,
 };
 

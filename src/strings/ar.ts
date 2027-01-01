@@ -269,6 +269,43 @@ export const adultTips = [
   'لا تمسك إيده وتختار عنه.',
 ] as const;
 
+export const styleCopy = {
+  open: 'شكل المربع',
+  close: 'سكّر شكل المربع',
+  allTitle: 'شكل كل المربعات',
+  allNote: 'لكل كلمات هالملف الشخصي. إذا كلمة إلها شكل خاص فيها، بتضل عليه. لون كلمة لحالها بتغيّره من الكلمات.',
+  preview: 'هيك رح تطلع:',
+  background: 'لون الخلفية',
+  border: 'لون الإطار',
+  text: 'لون الكتابة',
+  byType: 'حسب نوع الكلمة',
+  likeAll: 'زي الباقي',
+  thickness: 'سماكة الإطار',
+  thicknesses: { none: 'بدون', thin: 'رفيع', normal: 'عادي', thick: 'سميك' },
+  textSize: 'حجم الكتابة',
+  textSizes: { small: 'صغير', normal: 'عادي', big: 'كبير', biggest: 'أكبر' },
+  sizeNote: 'الكلمة الطويلة بتكبر لحد ما تضل كاملة جوّا المربع.',
+  bold: 'خط عريض',
+  boldOn: 'عريض',
+  boldOff: 'عادي',
+  place: 'مكان الكتابة',
+  top: 'فوق الصورة',
+  bottom: 'تحت الصورة',
+  original: 'رجّع الشكل الأصلي',
+  colours: {
+    white: 'أبيض',
+    grey: 'رمادي',
+    black: 'أسود',
+    yellow: 'أصفر',
+    green: 'أخضر',
+    blue: 'أزرق',
+    orange: 'برتقالي',
+    purple: 'بنفسجي',
+    red: 'أحمر',
+    pink: 'زهري',
+  },
+} as const;
+
 export const soundCopy = {
   listen: 'اسمع الكلمة',
   make: 'اعمل إلها صوت',

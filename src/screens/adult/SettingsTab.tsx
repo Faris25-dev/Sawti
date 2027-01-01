@@ -13,9 +13,10 @@ import {
 } from '../../domain/grid';
 import type { GridSize, Orientation, ProfileSettings } from '../../domain/types';
 import { sawti, useSawti } from '../../storage/sawti';
-import { adultCopy } from '../../strings/ar';
+import { adultCopy, styleCopy } from '../../strings/ar';
 import { colors, dimensions } from '../../theme/tokens';
 import { OnlineVoiceSetting } from './OnlineVoiceSetting';
+import { SharedStyleChoices } from './SharedStyleChoices';
 
 const commonSizes: readonly ReadyMadeSize[] = [12, 16, 24]; // W13
 const largeSizes: readonly ReadyMadeSize[] = [2, 4, 6];
@@ -224,6 +225,14 @@ export function SettingsTab({ boardArea }: Props) {
             { value: true, label: adultCopy.colourFull },
           ]}
           onChange={(fullColour) => save({ fullColour })}
+        />
+      </Section>
+
+      <Section title={styleCopy.allTitle}>
+        <Note>{styleCopy.allNote}</Note>
+        <SharedStyleChoices
+          style={settings.tileStyle}
+          onChange={(change) => save({ tileStyle: { ...settings.tileStyle, ...change } })}
         />
       </Section>
 
