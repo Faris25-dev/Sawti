@@ -130,7 +130,7 @@ The app never calls the voice company. It calls our small server in `server/`, w
 - Run only one machine. It keeps each sound in memory for five minutes, and another machine would not have it.
 - For the Android and iPad apps, set `EXPO_PUBLIC_VOICE_SERVER=https://<the live link>` before the build.
 
-`speak` already does the rest: it uses recordings first, asks the server only after an adult agreed (`sawti.allowOnlineVoice`), and moves to the device's voice after 2 seconds.
+`speak` already does the rest: it asks the server only after an adult agreed (`sawti.allowOnlineVoice`). Then a sentence of two words or more is read as one by the server (B18), and its word sounds play if the answer takes more than 2 seconds. A single word uses its own sound first.
 
 Sounds that are made in advance and checked by a Jordanian listener are better, because they work offline. Put them in `assets/audio/generated/girl/jo/` and `assets/audio/generated/boy/jo/`, named like the recordings below, then run `pnpm audio:index`. When a word sounds wrong, change its spelling in `src/data/pronunciation.ts` and make its sound again.
 

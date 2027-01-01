@@ -92,6 +92,14 @@ test('online speech needs consent and gives up after two seconds', async () => {
   assert.equal(played.at(-1), 'clip:https://example.test/a.mp3');
 });
 
+test('without internet, a sentence falls back to its word sounds', async () => {
+  const { engine, played, events, speak } = setup({ clips: ['a', 'b'] });
+  engine.setOnlineVoice({ getAudio: async () => { throw new Error('offline'); } });
+  await speak([word('a'), word('b')], { onlineAllowed: true });
+  assert.deepEqual(played, ['clip:a', 'clip:b']);
+  assert.ok(!events.includes('error'));
+});
+
 test('the generated sound matches the voice of the profile', async () => {
   const played = [];
   const engine = new SpeechEngine({

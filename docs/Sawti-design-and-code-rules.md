@@ -1,6 +1,6 @@
 # Sawti (صوتي): design and code rules
 
-Version 0.19, 31 December 2026. The team has agreed on these rules for now. They may still change, so always use the newest copy.
+Version 0.20, 1 January 2027. The team has agreed on these rules for now. They may still change, so always use the newest copy.
 
 **For coding agents:** read this whole file before writing code. "Must" and "never" are strict. Rules have IDs, such as H1 or C5. If a task would break a rule, stop, name the rule's ID and ask before you write code. If something is not covered here, ask. Do not guess.
 
@@ -259,7 +259,7 @@ Sizes 2, 4 and 16 are the same in both orientations.
   3. Jordanian audio generated in advance and checked by a Jordanian listener and stored in the app.
   4. Online Jordanian voice, only if the adult has agreed.
   5. The device's Arabic voice. Tell the adult that it may not sound Jordanian.
-- **B18.** Use one voice for a whole sentence if possible. If not, play the word recordings in order.
+- **B18.** **انطق** reads two words or more as one sentence, not word by word. When the adult has agreed to the online voice, it comes before voices 2 and 3 for a sentence, with the same words in the same order (H5). If it does not answer in time (C19), or there is no internet, play the word recordings in order, in one voice if possible. A sentence with a family recording keeps the order in B17.
 
 ### 5.7 Tips for adults
 

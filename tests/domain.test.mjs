@@ -194,6 +194,13 @@ test('voices are tried in the agreed order, with one voice per sentence', () => 
   ]);
   assert.deepEqual(plan([spoken('a'), spoken('b')], ['b'], []), ['device:a b']);
   assert.deepEqual(plan([], [], []), []);
+  // Online, a sentence is read as one. Its words play when that fails.
+  assert.deepEqual(plan([spoken('a'), spoken('b')], [], ['a', 'b'], true), [
+    'online:a b', 'g-a+g-b', 'device:a b',
+  ]);
+  assert.deepEqual(plan([spoken('a', 'f-a'), spoken('b')], [], ['a', 'b'], true), [
+    'g-a+g-b', 'online:a b', 'device:a b',
+  ]);
 });
 
 test('the device voice is Arabic and works offline', () => {

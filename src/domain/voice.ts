@@ -40,14 +40,20 @@ export function planVoices(
   };
   const voices = ['family', 'recorded', 'generated'] as const;
   const attempts: VoiceAttempt[] = [];
+  // Words played one after the other sound chopped, so a voice that reads the
+  // whole sentence comes before them. They still play when it cannot (B18).
+  // A word that the family recorded keeps the family's voice.
+  const wholeSentence =
+    available.online && words.length > 1 && !words.some((word) => word.familyAudio);
 
+  if (wholeSentence) attempts.push({ kind: 'online', text });
   for (const voice of voices) {
     const clips = words.map(find[voice]);
     if (clips.every((clip) => clip !== undefined)) {
       attempts.push({ kind: 'clips', voice, mixed: false, clips });
     }
   }
-  if (attempts.length === 0) {
+  if (!attempts.some((attempt) => attempt.kind === 'clips')) {
     const best = words.map((word) => {
       const voice = voices.find((name) => find[name](word) !== undefined);
       return voice && { voice, clip: find[voice](word) };
@@ -62,7 +68,7 @@ export function planVoices(
       });
     }
   }
-  if (available.online) attempts.push({ kind: 'online', text });
+  if (available.online && !wholeSentence) attempts.push({ kind: 'online', text });
   attempts.push({ kind: 'device', text });
   return attempts;
 }
